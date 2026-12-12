@@ -8,7 +8,7 @@ Run `nvidia-smi --query-gpu=name,memory.total,compute_cap,driver_version --forma
 
 - **Supported:** an NVIDIA GPU with at least 12 GB (12,000 MiB) and compute capability 8.6 (RTX 30), 8.9 (RTX 40) or 12.0 (RTX 50).
 - **Not supported:** smaller cards and other architectures. Stop and tell the user.
-- **Disk:** about 25 GB free on the install drive. The download is about 11.5 GB (runtime plus models).
+- **Disk:** allow 5 GB for setup plus 11.00 GB for Inkling, 27.27 GB for Qwen4 Low or 30.57 GB for Qwen4 Mid with vision.
 - **Windows:** native 64-bit Python 3.10 or newer (`py -3 --version`). If it is missing, **ask** before installing it, for example with `winget install Python.Python.3.12`.
 - **Linux/WSL2:** Python 3.12+, `curl` and `zstd`, and glibc 2.39+ (Ubuntu 24.04). If any are missing, **ask** before installing them, for example with `sudo apt-get install curl zstd`.
 
@@ -17,7 +17,7 @@ Run `nvidia-smi --query-gpu=name,memory.total,compute_cap,driver_version --forma
 **Windows (native).** Use the `.cmd` files. They avoid PowerShell execution-policy errors, so never change the user's execution policy.
 
 ```bat
-curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.cmd
+curl.exe -fLO https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.cmd
 .\install.cmd -DryRun
 .\install.cmd -Yes
 ```
@@ -25,17 +25,17 @@ curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-L
 **Linux or WSL2:**
 
 ```bash
-curl -fL -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh
+curl -fL -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.sh
 bash install-l0xre.sh --dry-run
 bash install-l0xre.sh --yes
 ```
 
 Show the user the dry-run summary (GPU, package, download size, install folder) before the real install.
 
-The default model is Inkling Low (V3 polished) with vision. Setup downloads the model, its DFlash2 draft, the sparse map and the vision projector, and checks each file's SHA-256.
+The default model is Inkling V4.1 with vision. Setup downloads the model, its DFlash2 draft and the vision projector, and checks each file's SHA-256.
 
 Other options:
-- Qwen F1 instead of Inkling: `-Profile qwen` / `--profile qwen`.
+- Qwen4 Low: `-Profile qwen` / `--profile qwen`.
 - Text only (skips the vision projector): `-NoVision` / `--no-vision`.
 - Install folder: `-InstallDir` / `--dir`. The defaults are `%LOCALAPPDATA%\L0xRE` and `~/L0xRE`.
 - Reuse model files the user already has: `-ModelsDir` / `--models-dir`.
@@ -50,7 +50,7 @@ The installer verifies every file hash. If it reports a mismatch, stop and repor
 
 The server runs in the foreground and must keep running. Start it in its own window, or as a background process you can monitor. Add `--dry-run` to either start script to print the server command without starting it.
 
-The first startup takes about 1–3 minutes. Poll until it answers:
+Wait for the server to finish loading. Check readiness with the following command.
 
 ```bash
 curl -s http://127.0.0.1:8080/health
@@ -65,11 +65,11 @@ L0xRE is an OpenAI-compatible server:
 | Setting | Value |
 |---|---|
 | Base URL | `http://127.0.0.1:8080/v1` |
-| Model | `Inkling-2-Mini` (Inkling profile) or `L0xRE-27b-Low` (Qwen profile) |
-| API key | any placeholder; none is required |
-| Context window | 1,048,576 tokens (Inkling) or 262,144 tokens (Qwen). These are upper bounds; leave room for the reply. |
+| Model | Read `data[0].id` from `GET /v1/models` after startup |
+| API key | Leave blank for default local access, or use the configured key if authentication is enabled |
+| Context window | 1,048,576 or 524,288 tokens, depending on the selected profile. Reserve room for replies. |
 
-Keep the agent's system prompt and tool definitions shorter than the sparse **sink**: 18,432 tokens for Inkling, 16,384 for Qwen. The sink is always attended; text past it is only reached through sparse selection in long sessions. If your prompt is larger, add `--sink TOKENS` to the start script.
+See [client setup and sample requests](API.md).
 
 Configure yourself, or the app the user named, to use this endpoint, then send one short test message. Check the answer, and report `timings.predicted_per_second` (decode speed) to the user.
 

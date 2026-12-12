@@ -1,25 +1,18 @@
-# Runtime feedback
+# Get help with L0xRE
 
-Report issues in [L0xRE-BeeLLama-Low](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues). Include the archive name, OS/version, GPU model and VRAM, NVIDIA driver version, selected profile, context length, model hashes, exact launch command, expected behavior, and relevant startup error/output.
+Check the [FAQ](FAQ.md) and [existing issues](https://github.com/seanyourhighness/L0xRE-Runtime/issues) first. If a thread matches your release, platform and symptom, add your results there.
 
-First verify the archive against `CHECKSUMS.txt` and the extracted files:
+[Report a problem](https://github.com/seanyourhighness/L0xRE-Runtime/issues/new?template=runtime-problem.yml) · [Share a hardware result](https://github.com/seanyourhighness/L0xRE-Runtime/issues/new?template=hardware-validation-report.yml)
 
-```bash
-# Linux / WSL, from the extracted package directory
-sha256sum -c SHA256SUMS
-nvidia-smi
+## Useful details
+
+- Include the release, OS, native or WSL2, exact GPU, driver and free VRAM before launch. This command works in a terminal on Windows and Linux.
+
+```text
+nvidia-smi --query-gpu=name,memory.total,memory.free,driver_version --format=csv
 ```
 
-```powershell
-# Windows, from the extracted package directory
-powershell -NoProfile -ExecutionPolicy Bypass -File .\verify.ps1
-nvidia-smi
-```
+- Include the shortcut, profile, vision setting and first error. For download problems include the filename and observed SHA-256. For connection failures include the HTTP status from the [API check](API.md).
+- For performance comparisons record prompt length, generated tokens, prefill and decode separately, and whether other applications used the GPU.
 
-Record any `CUDA_VISIBLE_DEVICES` or `L0XRE_ARCH` selection, especially on multi-GPU machines. `--help` shows the supported profiles. The server should become ready at `/health`; the default API base is `http://127.0.0.1:8080/v1`.
-
-For a performance comparison, include input/output token counts, sampling settings, warmup and measured-run counts, acceptance statistics, memory headroom and the exact comparison model/runtime hashes. Separate prefill and decode measurements. The published SM86 numbers are deterministic, workload-specific receipts; Windows GPU performance and the new SM120 non-MTP Low common-CLI path remain unmeasured.
-
-Share prompts or generated output only if you choose to disclose them. The historical SM120 diagnostic tool validates its original checkpoint hashes; use the universal verification steps above for the current model and Windows package.
-
-To roll back, stop the server with Ctrl+C and run the earlier immutable release from its own directory with the unchanged model files. These installation instructions do not replace services or convert model weights.
+GitHub issues are public. Remove personal paths, API keys, private prompts, customer data and machine identifiers. Review commands and logs before sharing excerpts.

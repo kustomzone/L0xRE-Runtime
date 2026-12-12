@@ -1,47 +1,45 @@
 name: Hardware validation report
-description: Share an L0xRE selftest receipt for your GPU and operating system.
-title: "[Hardware validation] GPU / operating system"
+description: Share a successful or failed run on your GPU and OS.
+title: "[Hardware validation] "
 body:
   - type: markdown
     attributes:
       value: |
-        Close GPU apps, browsers and overlays before testing. Run `l0xre selftest` with the same model paths and preset you use for `l0xre serve`.
-        Add `--deep` only if you want the optional 128K depth smoke and your preset supports it.
-        The command writes `receipt.json`, `SUMMARY.txt` and diagnostic logs. It does not submit a report automatically.
+        Start a profile and try [a local chat request](https://github.com/seanyourhighness/L0xRE-Runtime/blob/main/docs/API.md).
+        Include failures. Remove keys, personal paths and private prompts before posting.
   - type: input
     id: hardware
     attributes:
-      label: GPU model and VRAM
-      placeholder: RTX 4070 12GB
+      label: GPU, VRAM and NVIDIA driver
+      placeholder: RTX 4070 Ti 12 GB, driver version
     validations:
       required: true
   - type: dropdown
     id: operating_system
     attributes:
-      label: Operating system
+      label: Environment
       options:
         - Native Windows
         - WSL2
         - Native Linux
     validations:
       required: true
-  - type: textarea
-    id: desktop
+  - type: input
+    id: runtime
     attributes:
-      label: Display setup and background GPU usage
-      description: Include monitor count, resolution, HDR, whether this GPU drives the displays, which GPU apps were closed, and any desktop-reserve override.
+      label: OS version, runtime archive and profile
+      placeholder: Windows 11, L0xRE-v0.1.8-windows-sm89.zip, inkling-1m
     validations:
       required: true
   - type: textarea
-    id: receipt
+    id: results
     attributes:
-      label: Selftest receipt
-      description: Paste the complete receipt.json, or attach it here. Include failures; do not edit scores, hashes or checks.
-      render: json
+      label: Startup and generation results
+      description: Include vision mode, free VRAM before launch, extra flags and whether a short chat worked. Include the first error if it failed.
     validations:
       required: true
   - type: textarea
-    id: summary
+    id: measurements
     attributes:
-      label: Readable summary and additional context
-      description: Paste SUMMARY.txt. Attach server.log or requests.json if a check failed, and describe any extra startup flags.
+      label: Optional measurements
+      description: Include prompt and response lengths, prefill and decode speeds, peak VRAM, and other GPU workloads.

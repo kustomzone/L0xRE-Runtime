@@ -1,5 +1,25 @@
 # L0xRE benchmarks
 
+## v0.1.8
+
+Prompt processing (pp) measures input tokens per second. Decode measures generated tokens per second. The 90K column shows both rates after a long prompt. The profile name gives the configured context limit. Compare rows using the same workload and environment.
+
+Rates below are canonical `bench.sh` / matched A/B measurements (`tok/s`, `ENABLE_THINKING=0` on `bench.sh`):
+
+| GPU & OS | Model & Profile | Narrative / Code decode | 10K pp | 90K pp / decode | Peak VRAM |
+| --- | --- | ---: | ---: | ---: | ---: |
+| RTX 3060 12 GB (Linux) | Qwen4 Low v2.1 `1M` (`n_max=3`) | `69.9` / `106.8` | `1,262` | `1,176` / `90.0` | `11,217 MiB` |
+| RTX 3060 12 GB (Linux) | Inkling V4.1 `s2` `1M` (`n_max=7`) | `55.1` / `90.7` | `904` | `706` / `47.6` | `11,229 MiB` |
+| RTX 3060 12 GB (Linux) | Inkling V4.1 `s2` `512K` (`n_max=7`) | `55.3` / `93.2` | `856` | `769` / `55.0` | `11,081 MiB` |
+| RTX 5090 (Linux WSL2) | Qwen4 Low v2.1 `1M` (`n_max=3`) | `116.8` / `135.5` | `5,020` | `5,436` / `128.9` | `11,612 MiB` |
+| RTX 5090 (Windows WDDM) | Qwen4 Low v2.1 `1M` (`n_max=3`) | `114.6` / `144.9` | `3,834` | `5,404` / `118.8` | `11,650 MiB` |
+| RTX 5090 (Linux WSL2) | Inkling V4.1 `s2` `1M` (`n_max=7`) | `146.3` / `182.0` | `4,608` | `3,245` / `119.2` | `11,752 MiB` |
+| RTX 5090 (Windows WDDM) | Inkling V4.1 `s2` `1M` (`n_max=7`) | `160.7` / `172.0` | `3,766` | `3,524` / `162.4` | `11,812 MiB` |
+
+*Coverage note:* Linux `sm86` & `sm120` and native Windows `sm120` passed live GPU qualification; Linux `sm89` and Windows `sm86`/`sm89` are build-verified (`cuobjdump` cubin + DLL checks passed) awaiting RTX 40 / 30 Windows user validation.
+
+[Release notes and measurement details](V018-RELEASE.md) · [Hardware coverage](FAQ.md#which-gpus-have-been-tested)
+
 ## v0.1.6 Sparse
 
 These runs used the v0.1.6 RC5d runtime with L0xRE-V2-27b-Low, DFlash2 and the 12 GB profile. Prefill and decode rates come from the server's prompt and generation timings. [v0.1.6 release notes](V016-RELEASE.md)
@@ -86,7 +106,7 @@ Both ran on the same RTX 3060 12 GB under native Linux, with the same `bench.sh`
 | Card | Story / chat | Code | 128K prompt in | Decode at 128K | Source |
 |---|---:|---:|---:|---:|---|
 | RTX 3060 12 GB, native Linux, headless | ~44 tok/s | ~77 tok/s | ~400 tok/s | 35.9 tok/s | `bench.sh` as above (v0.1.5, V2); 128K figures from the shipped v0.1.3 deep selftest with v1, not re-measured (130,048-token prompt, 1,023 tokens generated: 394 tok/s in, 35.9 tok/s out; one run). The v0.1.1 release gate, with a different depth workload, measured 395.6 tok/s in and 32.06 tok/s out (10 runs) |
-| RTX 4070 Ti 12 GB, native Windows 11, drives the display, with Hermes, a browser and WhatsApp open | ~67 tok/s | ~100–118 tok/s | ~920 tok/s | ~53 tok/s | v0.1.3.1 selftest at the 1856 MiB desktop arena (192-token samples: 66.9 / 102.2; 130,048-token prompt: 921 tok/s in, 53.4 tok/s out); 117.9 tok/s on a 2,048-token code sample ([report](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/13)) |
+| RTX 4070 Ti 12 GB, native Windows 11, drives the display, with Hermes, a browser and WhatsApp open | ~67 tok/s | ~100–118 tok/s | ~920 tok/s | ~53 tok/s | v0.1.3.1 selftest at the 1856 MiB desktop arena (192-token samples: 66.9 / 102.2; 130,048-token prompt: 921 tok/s in, 53.4 tok/s out); 117.9 tok/s on a 2,048-token code sample ([report](https://github.com/seanyourhighness/L0xRE-Runtime/issues/13)) |
 
 The 4070 Ti numbers are single runs on a working desktop, not a clean benchmark. The 3060 has no display attached.
 

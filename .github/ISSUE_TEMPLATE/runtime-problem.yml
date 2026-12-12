@@ -1,0 +1,37 @@
+name: Runtime or installation problem
+description: Report an installer, download, startup, generation or local API problem.
+title: "[Runtime] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [FAQ](https://github.com/seanyourhighness/L0xRE-Runtime/blob/main/docs/FAQ.md) first.
+        Reports are public. Remove API keys, private prompts, personal paths and machine identifiers.
+  - type: input
+    id: release
+    attributes:
+      label: Release and profile
+      placeholder: v0.1.8, qwen4-512k, vision enabled
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: OS, GPU, VRAM and driver
+      description: Include whether you use native Linux, WSL2 or native Windows.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the shortcut or command, any extra flags and the first step that fails.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Include the first relevant error or HTTP status and whether a previous release worked.
+    validations:
+      required: true

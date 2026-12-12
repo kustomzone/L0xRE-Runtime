@@ -1,22 +1,25 @@
 # Windows quickstart
 
-Allow about two minutes to start setup; model downloads take longer. Use x64 Windows 10/11, a working NVIDIA driver and at least 12GB VRAM. Native Windows RTX 5090 is measured. SM86/SM89 Windows packages remain build-only until matching hardware receipts are reviewed; a compatible 4070 Ti is not automatically certified.
+Use native x64 Windows 10 or 11 with 64-bit Python 3.10+, a CUDA 13.3-compatible driver and [a supported GPU](FAQ.md#which-gpus-have-been-tested). The installer checks access to logical processors 0–7. Open PowerShell in a writable folder.
 
-1. Open a terminal (Command Prompt or PowerShell) in a writable folder, download the installer and preview:
+```powershell
+nvidia-smi
+curl.exe -fL --retry 3 -o install.cmd https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.cmd
+.\install.cmd -DryRun
+```
 
-   ```bat
-   curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.cmd
-   .\install.cmd -DryRun -Vision
-   ```
+Review the GPU, selected package, model directory and `selection.storage`. The default is Inkling with vision. For a different choice, add the same options to both preview and setup, for example `-Profile qwen4-512k -NoVision`.
 
-2. Read the selected GPU, package, model locations and space requirements. Close other GPU applications, then install:
+```powershell
+.\install.cmd
+Set-Location "$env:LOCALAPPDATA\L0xRE"
+.\start.cmd
+```
 
-   ```bat
-   .\install.cmd -Vision
-   ```
+For a custom `-InstallDir`, open that directory instead. Leave the server window open and [test the API](API.md). Stop with **Ctrl+C** before switching models or updating.
 
-   Add `-ModelsDir 'D:\Models'` to reuse existing pinned models. The installer checks hashes and prints the start command. It leaves the service stopped.
+- If PowerShell blocks scripts, use the `.cmd` entry points. They run PowerShell with a process-specific execution policy.
+- If Python cannot be found, check `py -3 --version` or `python --version`. Reopen PowerShell after installing native 64-bit Python.
+- To inspect a launcher, run `.\start.cmd --dry-run`. It may resolve model files first. Use the installer’s `-DryRun` to preview setup before downloading any models.
 
-3. Double-click `start.cmd` in the install folder. Keep the window open while using the server. Stop it before running `update.cmd`. To restore your previous installation, run `update.cmd -Rollback`.
-
-4. For a hardware report, include your GPU model, driver version, package filename, prompt length and server timing lines. The [v0.1.6 release notes](V016-RELEASE.md) list tested hardware and performance.
+[All shortcuts and update commands](../install/README.md) · [Troubleshooting](FAQ.md)

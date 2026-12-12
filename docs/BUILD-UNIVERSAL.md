@@ -14,7 +14,7 @@ Historical retained payload provenance follows.
 
 r3 changes the portable launchers, 12 GB defaults, examples and documentation. It reuses the verified r2 compiled payloads without rebuilding kernels or changing weights. The executable build/commit metadata below describes those retained binaries; configuration provenance is the r3 tag. The new 80K profile is tested on Linux SM86, with other architecture/Windows profile inference still pending.
 
-The [committed SM86 / Windows source](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/tree/be302741801080a4fa2ea713fdf9409e2ef599d5) is `be302741801080a4fa2ea713fdf9409e2ef599d5` preserved by tag `archive/2026-11-01/release/sm86-b84-universal`. It contains the opt-in head128 backend change in `ggml/src/ggml-cuda/lowgpu.cu`, the B74 CUDA bridge and PTX reconstruction inputs, Windows export/build support, and the universal architecture-list build-script fix. The source worktree was clean when published.
+The [committed SM86 / Windows source](https://github.com/seanyourhighness/L0xRE-Runtime/tree/be302741801080a4fa2ea713fdf9409e2ef599d5) is `be302741801080a4fa2ea713fdf9409e2ef599d5` preserved by tag `archive/2026-11-01/release/sm86-b84-universal`. It contains the opt-in head128 backend change in `ggml/src/ggml-cuda/lowgpu.cu`, the B74 CUDA bridge and PTX reconstruction inputs, Windows export/build support, and the universal architecture-list build-script fix. The source worktree was clean when published.
 
 ## Linux / WSL
 

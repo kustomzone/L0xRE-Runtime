@@ -1,55 +1,68 @@
-# L0xRE v0.1.8
+# L0xRE Runtime
 
-Run **[Inkling Low V4.1 (`s2`)](https://huggingface.co/YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA)**, **[Qwen4-35B-A3B Low v2.1](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1)**, or **[Qwen4-35B-A3B Mid](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid)** locally on Linux or Windows with dedicated **1M (`1,048,576`)** and **512K (`524,288`)** profiles, DFlash2 speculative decoding, and on-demand vision.
+Run **Inkling** or **Qwen4** on your own NVIDIA RTX GPU. The guided installer selects a Windows or Linux build, verifies the model files and creates shortcuts for a local OpenAI-compatible server. Each model has **512K** and **1M** context profiles, DFlash2 speculative decoding and optional vision.
 
-[Download v0.1.8](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.8) · [Installer guide](install/README.md) · [Release notes](docs/V018-RELEASE.md)
+[Download v0.1.8](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.1.8) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release notes](docs/V018-RELEASE.md)
 
-## Install
+## Choose a model
 
-Use an NVIDIA RTX 30, 40, or 50 series GPU with at least **12 GB VRAM** (`sm86`, `sm89`, or `sm120`) and a CUDA 13.3-compatible NVIDIA driver. Allow ~12 GB free disk for Inkling V4.1 or ~28–31 GB for Qwen4 v2.1 / Mid (including host-mapped split 2 PLE). Existing files matching pinned SHA-256 checksums are reused automatically.
+Start with **Inkling** for the smallest download. To start with another model, add its profile to the install command, for example `-Profile qwen4-512k` on Windows or `--profile qwen4-512k` on Linux.
 
-**Windows 10/11** requires native 64-bit Python 3.10 or newer:
+| Model | Best fit | Files with vision | Profiles |
+| --- | --- | ---: | --- |
+| [Inkling V4.1](https://huggingface.co/YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA) | First install, 12 GB VRAM | 11.00 GB | `inkling-1m` (default), `inkling-512k` |
+| [Qwen4 Low v2.1](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1) | Qwen4 on a 12 GB card | 27.27 GB | `qwen4-1m`, `qwen4-512k` |
+| [Qwen4 Mid](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid) | Higher precision, 16 GB preferred | 30.57 GB | `qwen4-mid-1m`, `qwen4-mid-512k` |
+
+Allow **5 GB extra disk space** for runtime setup. Both Qwen4 profiles map part of the model into host memory. Mid also offloads experts to the CPU on 12 GB GPUs. [How disk, VRAM and context differ](docs/FAQ.md#why-is-the-download-larger-than-my-vram)
+
+## Install and start
+
+Use an **RTX 30, 40 or 50 series GPU with at least 12 GB VRAM** and a CUDA 13.3-compatible NVIDIA driver. Run `nvidia-smi` to check the GPU and driver. Use a writable folder and review the estimated download before confirming.
+
+### Windows 10 or 11
+
+Use native 64-bit Python 3.10+ and PowerShell. The installer needs access to logical processors 0–7.
 
 ```powershell
-curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.cmd
+curl.exe -fL --retry 3 -o install.cmd https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.cmd
 .\install.cmd
+& "$env:LOCALAPPDATA\L0xRE\start.cmd"
 ```
 
-**Linux or WSL2** requires Python 3.12+, `curl`, `zstd`, and glibc 2.39+ (Ubuntu 24.04 or newer):
+### Linux
+
+Use Python 3.12+, `curl`, `zstd`, glibc 2.39+ and at least four available CPU cores. Ubuntu 24.04 is a suitable starting point.
 
 ```bash
-curl -fL -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh
+curl -fL --retry 3 -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.sh
 bash install-l0xre.sh
+"$HOME/L0xRE/start.sh"
 ```
 
-**Already installed?** Run `update.cmd` on Windows or `./update.sh` on Linux in your install folder to upgrade to `v0.1.8` while keeping your models and settings.
+**WSL2** has been tested on an RTX 5090. For RTX 30 and 40 series cards, see [coverage and known limits](docs/FAQ.md#which-gpus-have-been-tested).
 
-## Start a model (`1M` & `512K` shortcuts)
+## Connect your app
 
-| Model | `1M` Launcher (Win / Linux) | `512K` Launcher (Win / Linux) | DFlash2 `n_max` |
-| --- | --- | --- |---:|
-| **Inkling V4.1 `s2`** *(default)* | `start-inkling-1m` *(or `start-inkling`)* | `start-inkling-512k` | `7` |
-| **Qwen4 Low v2.1** *(all GPU weights in 12 GB)* | `start-qwen4-1m` *(or `start-qwen`)* | `start-qwen4-512k` | `3` |
-| **Qwen4 Mid** *(16 GB all-GPU / 12 GB `--cpu-moe`)* | `start-qwen4-mid-1m` | `start-qwen4-mid-512k` | `3` |
+Leave the launcher running. Once the model loads, open [the model list](http://127.0.0.1:8080/v1/models) on the same machine. Set your client's base URL to `http://127.0.0.1:8080/v1` and use the `id` from `data[0]` as the model name.
 
-OpenAI-compatible API endpoint: `http://127.0.0.1:8080/v1`. Stop the server before switching profiles. Pass `--no-vision` to skip projector downloads or `--dry-run` to inspect the generated `llama-server` command.
+[Send a first message](docs/API.md) or run the [Python connection check](examples/check_api.py) with `--chat`. If you changed ports, use that port throughout.
 
-## Measured throughput
+## Switch models or update
 
-Rates below are canonical `bench.sh` / matched A/B measurements (`tok/s`, `ENABLE_THINKING=0` on `bench.sh`):
+Stop the server with **Ctrl+C** before starting another profile or updating. Run these examples from the installation folder.
 
-| GPU & OS | Model & Profile | Narrative / Code decode | 10K pp | 90K pp / decode | Peak VRAM |
-| --- | --- | ---: | ---: | ---: | ---: |
-| RTX 3060 12 GB (Linux) | Qwen4 Low v2.1 `1M` (`n_max=3`) | `69.9` / `106.8` | `1,262` | `1,176` / `90.0` | `11,217 MiB` |
-| RTX 3060 12 GB (Linux) | Inkling V4.1 `s2` `1M` (`n_max=7`) | `55.1` / `90.7` | `904` | `706` / `47.6` | `11,229 MiB` |
-| RTX 3060 12 GB (Linux) | Inkling V4.1 `s2` `512K` (`n_max=7`) | `55.3` / `93.2` | `856` | `769` / `55.0` | `11,081 MiB` |
-| RTX 5090 (Linux WSL2) | Qwen4 Low v2.1 `1M` (`n_max=3`) | `116.8` / `135.5` | `5,020` | `5,436` / `128.9` | `11,612 MiB` |
-| RTX 5090 (Windows WDDM) | Qwen4 Low v2.1 `1M` (`n_max=3`) | `114.6` / `144.9` | `3,834` | `5,404` / `118.8` | `11,650 MiB` |
-| RTX 5090 (Linux WSL2) | Inkling V4.1 `s2` `1M` (`n_max=7`) | `146.3` / `182.0` | `4,608` | `3,245` / `119.2` | `11,752 MiB` |
-| RTX 5090 (Windows WDDM) | Inkling V4.1 `s2` `1M` (`n_max=7`) | `160.7` / `172.0` | `3,766` | `3,524` / `162.4` | `11,812 MiB` |
+| Task | Windows PowerShell | Linux |
+| --- | --- | --- |
+| Try Qwen4 Low at 512K | `.\start-qwen4-512k.cmd` | `./start-qwen4-512k.sh` |
+| Start Inkling without vision | `.\start-inkling.cmd --no-vision` | `./start-inkling.sh --no-vision` |
+| Preview an update | `.\update.cmd -DryRun` | `./update.sh --dry-run` |
+| Install the update | `.\update.cmd` | `./update.sh` |
 
-*Coverage note:* Linux `sm86` & `sm120` and native Windows `sm120` passed live GPU qualification; Linux `sm89` and Windows `sm86`/`sm89` are build-verified (`cuobjdump` cubin + DLL checks passed) awaiting RTX 40 / 30 Windows user validation.
+The first launch of another model can download new files. The two context sizes share the same model files. See [all shortcuts, custom paths and rollback](install/README.md).
 
-## More
+## Performance on a 12 GB GPU
 
-[Release notes](docs/V018-RELEASE.md) · [Installer guide](install/README.md) · [Model checksums](MODEL-SHA256SUMS) · [Licenses](licenses/) · [Report an issue](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/new/choose)
+On an RTX 3060 running Linux, the 1M profiles decoded **69.9 tokens/s** for Qwen4 Low and **55.1 tokens/s** for Inkling on the narrative test. These are short-generation measurements. The [full results](docs/BENCHMARKS.md) include code, 90K prompts, peak VRAM and RTX 5090 comparisons.
+
+[Get help](docs/FEEDBACK.md) · [Runtime manifest](MANIFEST.json) · [Model checksums](MODEL-SHA256SUMS) · [Licenses](licenses/) · [Third-party notices](THIRD-PARTY-NOTICES.md)

@@ -1,11 +1,28 @@
-# Release documentation
+# L0xRE Runtime user guide
 
-Current v0.1.1: [release notes](V011-RELEASE.md), [source/build provenance](V011-PROVENANCE.md), [update/rollback](V011-ROLLBACK.md), and [public review summary](../receipts/v0.1.1/REVIEW-SUMMARY.md). The [manifest](../MANIFEST.json) and [install catalog](../install/catalog.json) index the distribution.
+[Start here](../README.md) · [Latest download](https://github.com/seanyourhighness/L0xRE-Runtime/releases/latest) · [v0.1.8 release notes](V018-RELEASE.md)
 
-Historical v0.1 documents remain unchanged: [notes](V01-RELEASE.md), [provenance](V01-PROVENANCE.md), and [rollback](V01-ROLLBACK.md). Other R6/development files are history, not v0.1.1 certification.
+## From download to first reply
 
-<!-- l0xre-v012-expectations:start -->
-## v0.1.2
+1. **Check your machine.** Match the GPU and operating system to the [hardware coverage table](FAQ.md#which-gpus-have-been-tested). Check the free space on the drive where the models will live.
+2. **Pick one profile.** [Compare the models](../README.md#choose-a-model). Inkling is the smallest. Use the [installer guide](../install/README.md) to preview the download, move the model directory or skip vision.
+3. **Start the server.** Run `start.cmd` or `./start.sh` in the install folder. The terminal shows the selected profile and the files being checked. Keep it open.
+4. **Get a reply.** [Connect a client](API.md) or send a test request directly. Discover the model ID again after switching profiles.
 
-[Release notes](V012-RELEASE.md) and [Windows quickstart](WINDOWS-QUICKSTART.md). Runtime bytes and prior v0.1.1 qualification disclosures are retained; decode at 10K is gated. See the [distribution manifest](../MANIFEST.json).
-<!-- l0xre-v012-expectations:end -->
+## Common tasks
+
+| I want to… | Guide |
+| --- | --- |
+| Install on Windows or troubleshoot PowerShell | [Windows quickstart](WINDOWS-QUICKSTART.md) |
+| Change context size, GPU, port or model directory | [Installer options and shortcuts](../install/README.md) |
+| Check a download or recover from an update | [Verification and rollback](../install/README.md#updates-and-rollback) |
+| Understand memory use or fix startup problems | [FAQ and troubleshooting](FAQ.md) |
+| Compare prompt processing and generation speed | [Benchmark results](BENCHMARKS.md) |
+| Provide a useful bug report or hardware result | [Support and reporting](FEEDBACK.md) |
+| Automate a guided install | [Agent instructions](AGENT-INSTALL.md) |
+
+## Release files
+
+The [catalog](../install/catalog.json) selects the build and model assets. [MANIFEST.json](../MANIFEST.json) mirrors the published release manifest. [MODEL-SHA256SUMS](../MODEL-SHA256SUMS) lists model hashes. To check that all three agree from a repository checkout, run `python3 tools/check_release.py`.
+
+For older packages, match the documentation to the tag on the [release history](https://github.com/seanyourhighness/L0xRE-Runtime/releases). The [v0.1.2 manifest](archive/MANIFEST-v0.1.2.json) and earlier build and qualification reports describe historical packages.
