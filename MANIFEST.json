@@ -1,202 +1,157 @@
 {
   "schema_version": 1,
-  "release": "l0xre-v0.1.2",
-  "upstream_runtime": "BeeLLaMA v0.4.7 derived",
-  "catalog": "install/catalog.json",
-  "models": {
-    "target": {
-      "filename": "L0xRE-27b-Low.gguf",
-      "bytes": 8619127680,
-      "sha256": "b0849250c633aa93853bf119a877dbdafdd7b1a4ebb672bd6b6a1439906f3543",
-      "url": "https://huggingface.co/YourHighnessLA/L0xRE-27b-Low/resolve/9b74c81c19f8372888c2968b5334f42b0354d8b1/L0xRE-27b-Low.gguf"
-    },
-    "draft": {
-      "filename": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf",
-      "bytes": 1143006816,
-      "sha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd",
-      "url": "https://huggingface.co/YourHighnessLA/L0xRE-27b-Low/resolve/9b74c81c19f8372888c2968b5334f42b0354d8b1/Qwen3.8-27B-DFlash2-Q4_K_M.gguf"
-    },
-    "vision": {
-      "filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
-      "bytes": 629247008,
-      "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb",
-      "url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/resolve/71bc7b627595dc8a91039addd9c791ae548d6747/mmproj-Qwen3.8-27B-Q8_0.gguf"
-    },
-    "vision_v01": {
-      "filename": "mmproj-Qwen3.8-27B-Q5_K-MIX.gguf",
-      "bytes": 347213792,
-      "sha256": "023c9b484ba6c2c22dd64623cfe286dd4a888170e68bfad6745957e4bd045c8f",
-      "url": "https://huggingface.co/HermiHg/Qwen3.8-27B-mmproj-Q5_K-MIX-GGUF/resolve/dbf78ac52891f19cf175abb8813997267adb0e92/mmproj-Qwen3.8-27B-Q5_K-MIX.gguf",
-      "source_repo": "HermiHg/Qwen3.8-27B-mmproj-Q5_K-MIX-GGUF",
-      "source_revision": "dbf78ac52891f19cf175abb8813997267adb0e92",
-      "license": "apache-2.0"
-    }
-  },
+  "release": "l0xre-v0.1.8",
+  "source_commit": "c6d9bca93e89627a22ebb2e51e85ab4eb6708e9e",
   "assets": [
     {
-      "filename": "L0xRE-v0.1.2-linux-sm86.tar.zst",
-      "sha256": "dd54ab4a836c2d42f6d1a117d44c5092805a85b6a98d88e82e8e8f1b94b83f77",
-      "bytes": 750603358,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/L0xRE-v0.1.2-linux-sm86.tar.zst"
+      "platform": "linux",
+      "arch": "sm86",
+      "filename": "L0xRE-v0.1.8-linux-sm86.tar.zst",
+      "bytes": 492264033,
+      "sha256": "d2b388b362f6fef02568a2934cec22a4ef1bb8d1d11415c4627b4780701140c5"
     },
     {
-      "filename": "L0xRE-v0.1.2-linux-sm89.tar.zst",
-      "sha256": "4d1cf8d71f22244d9ccbcb682ea9d4dff2781dbc6c077ef762b061e2ef2398c8",
-      "bytes": 739383060,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/L0xRE-v0.1.2-linux-sm89.tar.zst"
+      "platform": "linux",
+      "arch": "sm89",
+      "filename": "L0xRE-v0.1.8-linux-sm89.tar.zst",
+      "bytes": 492107998,
+      "sha256": "7893289c6ebf74f70552729713adb11c2d45231ff84575d8fcf783e39195d42e"
     },
     {
-      "filename": "L0xRE-v0.1.2-linux-sm120.tar.zst",
-      "sha256": "15b731e1dbe5552a0276e8e2f06d2c474ea6ffebbfa6eda59ebbb9c9c717e761",
-      "bytes": 653884998,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/L0xRE-v0.1.2-linux-sm120.tar.zst"
+      "platform": "linux",
+      "arch": "sm120",
+      "filename": "L0xRE-v0.1.8-linux-sm120.tar.zst",
+      "bytes": 651735060,
+      "sha256": "639d0b43610e16998c93588dd172a934291794efdde4d71ab560033c078cc256"
     },
     {
-      "filename": "L0xRE-v0.1.2-windows-sm86.zip",
-      "sha256": "e8814a2ab93eb5b62f1688db6d58a8e7d1332b5d3809f53b55fe70630101feb3",
-      "bytes": 672411484,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/L0xRE-v0.1.2-windows-sm86.zip"
+      "platform": "windows",
+      "arch": "sm86",
+      "filename": "L0xRE-v0.1.8-windows-sm86.zip",
+      "bytes": 484140777,
+      "sha256": "de89155f20b7d9705821d506ea0e534687b0f71f920c6cc6cc0c1ba64d0d0261"
     },
     {
-      "filename": "L0xRE-v0.1.2-windows-sm89.zip",
-      "sha256": "a8d858df6a6348a141ad8fe7f515f77af5bcf3f23f0a88aa522909d5621c863b",
-      "bytes": 670811294,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/L0xRE-v0.1.2-windows-sm89.zip"
+      "platform": "windows",
+      "arch": "sm89",
+      "filename": "L0xRE-v0.1.8-windows-sm89.zip",
+      "bytes": 483979972,
+      "sha256": "99281f57406cb503f1057210f44e37e5a0224a289cb1bf2355836162407023ca"
     },
     {
-      "filename": "L0xRE-v0.1.2-windows-sm120.zip",
-      "sha256": "7477f49df5f971f09af135d749116bba924b5d33021d234c2b868432a679fc06",
-      "bytes": 703906182,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/L0xRE-v0.1.2-windows-sm120.zip"
-    },
-    {
-      "filename": "L0xRE-v0.1.2-source.tar.gz",
-      "sha256": "66611aab459a7ac7f8342407d30a58e4c359909b6a2a216ec93f37cfea695bf1",
-      "bytes": 49426487,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/L0xRE-v0.1.2-source.tar.gz"
-    },
-    {
-      "filename": "catalog-v0.1.2.json",
-      "sha256": "dc30803a2f702d6a8b5535be465dcaf9960da25b848ca102f0d9119e7612323d",
-      "bytes": 12232,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/catalog-v0.1.2.json"
-    },
-    {
-      "filename": "MODEL-SHA256SUMS",
-      "sha256": "9ade9729fd1bf75b479dcbe5fe9c048414e950ed29f137414d493f21d52f0538",
-      "bytes": 282,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/MODEL-SHA256SUMS"
-    },
-    {
-      "filename": "gates-core.json",
-      "sha256": "77e5cd98b74ecc376deea34dadf81b7baf91222e19217979ac46f1c47dd1d100",
-      "bytes": 13239,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/gates-core.json"
-    },
-    {
-      "filename": "SHA256SUMS",
-      "sha256": "ca29e14dd11187329c8959fbaad8c1417d983dcb6d9d296f537c5f54f7afcf39",
-      "bytes": 928,
-      "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.2/SHA256SUMS"
+      "platform": "windows",
+      "arch": "sm120",
+      "filename": "L0xRE-v0.1.8-windows-sm120.zip",
+      "bytes": 649227385,
+      "sha256": "b74fa6e29f8595c07d6a30b49217b458f2c2fb35efd26087d7eb198e1e87d1b0"
     }
   ],
-  "source": {
-    "filename": "L0xRE-v0.1.2-source.tar.gz",
-    "sha256": "66611aab459a7ac7f8342407d30a58e4c359909b6a2a216ec93f37cfea695bf1",
-    "source_commit": "84c7c7b3fd3738065a34f15ef408e3186a21d90c",
-    "runtime_recompiled": false,
-    "reproduction": "Runtime reproduction evidence inherited from unchanged v0.1.1 inputs; new source archive includes release tooling"
-  },
-  "distribution": {
-    "repository": "seanyourhighness/L0xRE-BeeLLama-Low",
-    "tag": "l0xre-v0.1.2",
-    "public_source_history_pushed": false,
-    "agent_may_publish": false,
-    "agent_may_merge": false
-  },
-  "runtime_qualification": [
-    {
-      "filename": "L0xRE-v0.1.2-linux-sm120.tar.zst",
-      "sha256": "15b731e1dbe5552a0276e8e2f06d2c474ea6ffebbfa6eda59ebbb9c9c717e761",
-      "manifest_sha256": "db9b7ff59829193f099a92c2707126317de28aa6769e644c5a080410304e1064",
-      "platforms": [
-        "wsl/sm120/12gb",
-        "wsl/sm120/16gb"
-      ],
-      "hardware_qualified": true,
-      "build_tag": "l0xre-v0.1.1-rc6",
-      "build_commit": "fa9548f532e0d2cea91385e641a857cd28eb8227"
+  "hf_models": {
+    "inkling": {
+      "repo_id": "YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA",
+      "commit": "1e60aaf3b34e5523543c5bccfa61ea881adf2bd5",
+      "files": {
+        "L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf": {
+          "filename": "L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf",
+          "bytes": 10236899776,
+          "sha256": "b7856476756148e38faceedd0f5a3166609816474558232d42ddf8f8d70a0743",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA/resolve/1e60aaf3b34e5523543c5bccfa61ea881adf2bd5/L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA",
+          "commit": "1e60aaf3b34e5523543c5bccfa61ea881adf2bd5"
+        },
+        "Inkling-2-Mini-DFlash2-Q6_K.gguf": {
+          "filename": "Inkling-2-Mini-DFlash2-Q6_K.gguf",
+          "bytes": 417955648,
+          "sha256": "fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA/resolve/1e60aaf3b34e5523543c5bccfa61ea881adf2bd5/Inkling-2-Mini-DFlash2-Q6_K.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA",
+          "commit": "1e60aaf3b34e5523543c5bccfa61ea881adf2bd5"
+        },
+        "mmproj-Inkling-2-Mini-Q8_0.gguf": {
+          "filename": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+          "bytes": 345910944,
+          "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA/resolve/1e60aaf3b34e5523543c5bccfa61ea881adf2bd5/mmproj-Inkling-2-Mini-Q8_0.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA",
+          "commit": "1e60aaf3b34e5523543c5bccfa61ea881adf2bd5"
+        }
+      }
     },
-    {
-      "filename": "L0xRE-v0.1.2-linux-sm86.tar.zst",
-      "sha256": "dd54ab4a836c2d42f6d1a117d44c5092805a85b6a98d88e82e8e8f1b94b83f77",
-      "manifest_sha256": "cd2a16cbce4a7a442d49f99a96c7222db2c6de115ed360ca9c41ac25e6717658",
-      "platforms": [
-        "linux/sm86/12gb"
-      ],
-      "hardware_qualified": true,
-      "build_tag": "l0xre-v0.1.1-rc6",
-      "build_commit": "fa9548f532e0d2cea91385e641a857cd28eb8227"
+    "qwen4": {
+      "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
+      "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d",
+      "files": {
+        "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf": {
+          "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
+          "bytes": 10675505472,
+          "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
+          "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d"
+        },
+        "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf": {
+          "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
+          "bytes": 15360344256,
+          "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
+          "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d"
+        },
+        "qwen4-dflash2-q6_k.gguf": {
+          "filename": "qwen4-dflash2-q6_k.gguf",
+          "bytes": 335232064,
+          "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
+          "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d"
+        },
+        "mmproj-Qwen4-35B-A3B-BF16.gguf": {
+          "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+          "bytes": 902822144,
+          "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
+          "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d"
+        }
+      }
     },
-    {
-      "filename": "L0xRE-v0.1.2-linux-sm89.tar.zst",
-      "sha256": "4d1cf8d71f22244d9ccbcb682ea9d4dff2781dbc6c077ef762b061e2ef2398c8",
-      "manifest_sha256": "cda0f179dd1f3c11cbfc10a72f4c0da1aedf8394cbc3f5310258a4eaacc549b0",
-      "platforms": [
-        "linux/sm89/12gb",
-        "linux/sm89/16gb"
-      ],
-      "hardware_qualified": true,
-      "build_tag": "l0xre-v0.1.1-rc6",
-      "build_commit": "fa9548f532e0d2cea91385e641a857cd28eb8227"
-    },
-    {
-      "filename": "L0xRE-v0.1.2-windows-sm120.zip",
-      "sha256": "7477f49df5f971f09af135d749116bba924b5d33021d234c2b868432a679fc06",
-      "manifest_sha256": "8190f7169a5a82e84d9065e9b83a62e1b3ed52cdc4013a1d1e84d0d71513fab4",
-      "platforms": [
-        "windows/sm120/12gb",
-        "windows/sm120/16gb"
-      ],
-      "hardware_qualified": true,
-      "build_tag": "l0xre-v0.1.1-rc10",
-      "build_commit": "58289e61ace3bceef95c5498ebfcab1f7e468808"
-    },
-    {
-      "filename": "L0xRE-v0.1.2-windows-sm86.zip",
-      "sha256": "e8814a2ab93eb5b62f1688db6d58a8e7d1332b5d3809f53b55fe70630101feb3",
-      "manifest_sha256": "828645f630f85d573352c0d88eab0b7492cc28331454a2f0d73a0e5e804d3369",
-      "platforms": [
-        "windows/sm86/12gb"
-      ],
-      "hardware_qualified": false,
-      "build_tag": "l0xre-v0.1.1-rc6",
-      "build_commit": "fa9548f532e0d2cea91385e641a857cd28eb8227"
-    },
-    {
-      "filename": "L0xRE-v0.1.2-windows-sm89.zip",
-      "sha256": "a8d858df6a6348a141ad8fe7f515f77af5bcf3f23f0a88aa522909d5621c863b",
-      "manifest_sha256": "6d8f3db25e49dcce45fbf9a8db3bf31086bf52cf54f53b4dc5e9c844e5d2c37b",
-      "platforms": [
-        "windows/sm89/12gb",
-        "windows/sm89/16gb"
-      ],
-      "hardware_qualified": false,
-      "build_tag": "l0xre-v0.1.1-rc6",
-      "build_commit": "fa9548f532e0d2cea91385e641a857cd28eb8227"
+    "qwen4_mid": {
+      "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
+      "commit": "343a2ae8af9b6081664281a5217105a1a49c0140",
+      "files": {
+        "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf": {
+          "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
+          "bytes": 13968007904,
+          "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
+          "commit": "343a2ae8af9b6081664281a5217105a1a49c0140"
+        },
+        "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf": {
+          "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
+          "bytes": 15360344256,
+          "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
+          "commit": "343a2ae8af9b6081664281a5217105a1a49c0140"
+        },
+        "qwen4-dflash2-q6_k.gguf": {
+          "filename": "qwen4-dflash2-q6_k.gguf",
+          "bytes": 335232064,
+          "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
+          "commit": "343a2ae8af9b6081664281a5217105a1a49c0140"
+        },
+        "mmproj-Qwen4-35B-A3B-BF16.gguf": {
+          "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+          "bytes": 902822144,
+          "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf",
+          "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
+          "commit": "343a2ae8af9b6081664281a5217105a1a49c0140"
+        }
+      }
     }
-  ],
-  "runtime_version": "0.1.1",
-  "previous_release": {
-    "tag": "l0xre-v0.1.1",
-    "release_id": 429753062,
-    "manifest_url": "https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/8f21526c79f5b1447e7773bc835de15c4d1564f6/MANIFEST.json"
-  },
-  "qualification": {
-    "notes": "docs/V012-RELEASE.md",
-    "projection_receipt": "receipts/v0.1.2/public-projection.json",
-    "decode_at_10k_report_only": false,
-    "floor_drop_pct": 2
-  },
-  "public_verification": "Pending owner publication and metadata PR merge"
+  }
 }
