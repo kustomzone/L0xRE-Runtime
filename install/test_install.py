@@ -1,4 +1,5 @@
 """Offline installer selection and clean-extract integration tests."""
+from contextlib import redirect_stdout
 import copy
 import hashlib
 import importlib.util
@@ -204,12 +205,32 @@ class SelectionTests(unittest.TestCase):
     def test_dry_run_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(installer, "detect_gpu", return_value=gpu()), patch.object(installer, "get_artifact") as download:
             destination = Path(temp) / "not-created"
-            self.assertEqual(installer.main(["--dry-run", "--dir", str(destination)]), 0)
+            for flags, expected in [
+                ([], 11000766368),
+                (["--no-vision"], 10654855424),
+                (["--profile", "qwen4-512k"], 27273903936),
+                (["--profile", "qwen4-mid-1m"], 30566406368),
+                (["--runtime-only"], 0),
+            ]:
+                with self.subTest(flags=flags), redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(installer.main(["--dry-run", "--dir", str(destination), *flags]), 0)
+                    storage = json.loads(out.getvalue())["storage"]
+                    self.assertEqual(storage["model_bytes"], expected)
+                    self.assertEqual(storage["estimated_model_download_bytes"], expected)
+                    self.assertEqual(storage["runtime_reserve_bytes"], 5000000000)
             self.assertFalse(destination.exists())
             download.assert_not_called()
 
 
 class ArtifactTests(unittest.TestCase):
+    def test_only_files_of_expected_size_reduce_the_estimate(self):
+        records = [{"filename": "test.gguf", "bytes": 4}]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for data, missing in [(b"x", 4), (b"abcd", 0), (b"abcde", 4)]:
+                (root / "test.gguf").write_bytes(data)
+                self.assertEqual(installer.model_size(records, root)["estimated_model_download_bytes"], missing)
+
     def test_profile_shortcuts_select_model_and_follow_rollback(self):
         with tempfile.TemporaryDirectory(prefix="l0xre install ") as temp:
             root = Path(temp)

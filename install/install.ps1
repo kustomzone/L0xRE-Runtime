@@ -28,7 +28,7 @@ function Get-InstallCatalog([string]$Path) {
         throw "Catalog not found: $local"
     } else {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-        $url = 'https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/catalog.json'
+        $url = 'https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/catalog.json'
         $catalog = (Invoke-WebRequest -UseBasicParsing -Uri $url).Content | ConvertFrom-Json
     }
     if ($catalog.schema_version -ne 1) { throw 'Unsupported installer catalog; download the installer again.' }
@@ -249,15 +249,26 @@ function Expand-InstallPackage([string]$Archive, [string]$Destination, $Package)
     return $Destination
 }
 
+function Get-ModelSize([string]$ModelRoot, $Records) {
+    [long]$total = 0
+    [long]$missing = 0
+    foreach ($record in $Records) {
+        $path = Join-Path $ModelRoot $record.filename
+        $total += $record.bytes
+        # The launcher still verifies SHA-256 before reusing a file.
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or
+            (Get-Item -LiteralPath $path).Length -ne $record.bytes) { $missing += $record.bytes }
+    }
+    return [pscustomobject]@{ model_bytes = $total; estimated_model_download_bytes = $missing }
+}
+
 function Test-InstallSpace([string]$Root, [string]$ModelRoot, $Records, [long]$Reserve) {
     $required = @{}
     $drive = [IO.Path]::GetPathRoot($Root)
     $required[$drive] = $Reserve
     $modelDrive = [IO.Path]::GetPathRoot($ModelRoot)
     if (-not $required.ContainsKey($modelDrive)) { $required[$modelDrive] = [long]0 }
-    foreach ($record in $Records) {
-        if (-not (Test-Path -LiteralPath (Join-Path $ModelRoot $record.filename))) { $required[$modelDrive] += $record.bytes }
-    }
+    $required[$modelDrive] += (Get-ModelSize $ModelRoot $Records).estimated_model_download_bytes
     foreach ($key in $required.Keys) {
         if ((New-Object IO.DriveInfo $key).AvailableFreeSpace -lt $required[$key]) {
             throw ("Insufficient disk space on {0}: need about {1:N1} GB" -f $key, ($required[$key] / 1e9))
@@ -382,7 +393,7 @@ function Write-InstallLauncher([string]$Root, [string]$Runtime, [string]$ModelRo
         try {
             $local = Join-Path $PSScriptRoot 'dual-launch.ps1'
             if (Test-Path -LiteralPath $local) { Copy-Item -LiteralPath $local -Destination $stage }
-            else { Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/dual-launch.ps1' -OutFile $stage }
+            else { Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/dual-launch.ps1' -OutFile $stage }
             $hash = (Get-FileHash -LiteralPath $stage -Algorithm SHA256).Hash.ToLowerInvariant()
             $helperRoot = Join-Path $Root ('launchers\' + $hash.Substring(0,16))
             [IO.Directory]::CreateDirectory($helperRoot) | Out-Null
@@ -418,7 +429,7 @@ function Write-InstallLauncher([string]$Root, [string]$Runtime, [string]$ModelRo
         '$stage = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())',
         '[IO.Directory]::CreateDirectory($stage) | Out-Null', 'try {',
         '  $installer = Join-Path $stage "install.ps1"',
-        '  Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.ps1" -OutFile $installer',
+        '  Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.ps1" -OutFile $installer',
         ('  & $installer -Update -InstallDir ' + (Quote-InstallString $Root) + ' -DryRun:$DryRun -Yes:$Yes -Rollback:$Rollback'),
         '} finally { Remove-Item -LiteralPath $stage -Recurse -Force }')
     [IO.File]::WriteAllText((Join-Path $Root 'update.ps1'), ($updateLines -join "`r`n"), (New-Object Text.UTF8Encoding $true))
@@ -474,7 +485,7 @@ function Invoke-L0xreInstall {
         if ($old.selection.package.status -ne 'certified') { $AllowCandidate = $true }
     }
     if ($Update -and -not $CatalogPath) {
-        $catalog = (Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/catalog.json').Content | ConvertFrom-Json
+        $catalog = (Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/catalog.json').Content | ConvertFrom-Json
         if ($catalog.schema_version -ne 1) { throw 'Download the current installer to read this catalog.' }
     } else { $catalog = Get-InstallCatalog $CatalogPath }
     if ($Gpu -and $Gpus) { throw 'Choose -Gpu or -Gpus, not both.' }
@@ -489,6 +500,15 @@ function Invoke-L0xreInstall {
         $plan | Add-Member -Force NoteProperty profile $ModelProfile
     }
     $modelRoot = if ($ModelsDir) { Get-InstallFullPath $ModelsDir } else { Join-Path $root 'models' }
+    if ($isV017) {
+        $records = @()
+        if (-not $RuntimeOnly) {
+            $records = @($plan.package.model_assets.$ModelProfile | Where-Object { $Vision -or $_.key -ne 'mmproj' })
+        }
+        $size = Get-ModelSize $modelRoot $records
+        $size | Add-Member NoteProperty runtime_reserve_bytes $plan.package.install_reserve_bytes
+        $plan | Add-Member NoteProperty storage $size
+    }
     if ($DryRun) {
         @{ selection = $plan; install_dir = $root; models_dir = $modelRoot; vision = [bool]$Vision; port = $Port } | ConvertTo-Json -Depth 12
         return
@@ -497,8 +517,7 @@ function Invoke-L0xreInstall {
     Test-InstallCpu
     if ($isV017) {
         $python = @(Get-InstallPython)
-        # sizes only, for the free-space check; the kit's launch.py downloads and verifies the files
-        $records = @($plan.package.model_assets.$ModelProfile | Where-Object { $Vision -or $_.key -ne 'mmproj' })
+
     } else { $records = @(Get-InstallModelRecords $catalog $plan ([bool]$Vision)) }
     if (-not $RuntimeOnly -and -not $isV017) {
         foreach ($record in $records) {
@@ -512,9 +531,12 @@ function Invoke-L0xreInstall {
     if ($plan.PSObject.Properties['mode']) { Write-Host 'Dual GPU: EXPERIMENTAL / UNTESTED / UNCERTIFIED; performance parity is unmeasured.' }
     Write-Host "Profile: $($plan.package.profile)"
     Write-Host "Install: $root`nModels: $modelRoot"
+    if ($isV017) {
+        Write-Host ("{0} | models {1:N2} GB | estimated model download {2:N2} GB | runtime reserve {3:N2} GB" -f $ModelProfile, ($size.model_bytes / 1e9), ($size.estimated_model_download_bytes / 1e9), ($size.runtime_reserve_bytes / 1e9))
+    }
+    if ($RuntimeOnly) { Write-Host 'Runtime-only setup; model downloads are skipped.' }
+    elseif (-not $isV017) { Write-Host 'Matching model files will be reused after verification.' }
     if (-not $Yes) {
-        if ($RuntimeOnly) { Write-Host 'Runtime-only setup; model downloads are skipped.' }
-        else { Write-Host 'Setup may download about 10 GB of models plus the runtime. Matching files will be reused.' }
         if ((Read-Host 'Continue? [y/N]') -notmatch '^(y|yes)$') { return }
     }
     $needed = if ($RuntimeOnly) { @() } else { $records }

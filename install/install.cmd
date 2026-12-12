@@ -9,7 +9,7 @@ if exist "%L0XRE_PS1%" goto run
 set "L0XRE_TMP=%TEMP%\l0xre-install-%RANDOM%%RANDOM%"
 mkdir "%L0XRE_TMP%" || exit /b 1
 set "L0XRE_PS1=%L0XRE_TMP%\install.ps1"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.ps1 -OutFile $env:L0XRE_PS1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.ps1 -OutFile $env:L0XRE_PS1"
 if errorlevel 1 (rmdir /s /q "%L0XRE_TMP%" & exit /b 1)
 :run
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%L0XRE_PS1%" %*

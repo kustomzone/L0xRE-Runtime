@@ -4,7 +4,7 @@
     "linux": {
       "sm86": {
         "filename": "L0xRE-v0.1.8-linux-sm86.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-linux-sm86.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-linux-sm86.tar.zst",
         "sha256": "d2b388b362f6fef02568a2934cec22a4ef1bb8d1d11415c4627b4780701140c5",
         "bytes": 492264033,
         "status": "certified",
@@ -312,7 +312,7 @@
       },
       "sm89": {
         "filename": "L0xRE-v0.1.8-linux-sm89.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-linux-sm89.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-linux-sm89.tar.zst",
         "sha256": "7893289c6ebf74f70552729713adb11c2d45231ff84575d8fcf783e39195d42e",
         "bytes": 492107998,
         "status": "build-verified",
@@ -618,7 +618,7 @@
       },
       "sm120": {
         "filename": "L0xRE-v0.1.8-linux-sm120.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-linux-sm120.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-linux-sm120.tar.zst",
         "sha256": "639d0b43610e16998c93588dd172a934291794efdde4d71ab560033c078cc256",
         "bytes": 651735060,
         "status": "certified",
@@ -928,7 +928,7 @@
     "windows": {
       "sm86": {
         "filename": "L0xRE-v0.1.8-windows-sm86.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-windows-sm86.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-windows-sm86.zip",
         "sha256": "de89155f20b7d9705821d506ea0e534687b0f71f920c6cc6cc0c1ba64d0d0261",
         "bytes": 484140777,
         "status": "build-verified",
@@ -1234,7 +1234,7 @@
       },
       "sm89": {
         "filename": "L0xRE-v0.1.8-windows-sm89.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-windows-sm89.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-windows-sm89.zip",
         "sha256": "99281f57406cb503f1057210f44e37e5a0224a289cb1bf2355836162407023ca",
         "bytes": 483979972,
         "status": "build-verified",
@@ -1540,7 +1540,7 @@
       },
       "sm120": {
         "filename": "L0xRE-v0.1.8-windows-sm120.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-windows-sm120.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-windows-sm120.zip",
         "sha256": "b74fa6e29f8595c07d6a30b49217b458f2c2fb35efd26087d7eb198e1e87d1b0",
         "bytes": 649227385,
         "status": "certified",

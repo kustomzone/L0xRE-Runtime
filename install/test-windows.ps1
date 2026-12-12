@@ -347,15 +347,30 @@ $gpuRecords
         $releaseTag = 'l0xre-' + $Matches[1]
         Assert-Install ($selected.package.url.EndsWith("/$releaseTag/" + $selected.package.filename)) "$releaseTag route points to a legacy or unpublished placeholder"
         Assert-Install ($selected.memory_profile -eq '12gb' -and $selected.package.launcher_style -eq 'v017') 'Live catalog selected the wrong memory profile or launcher'
-        Assert-Install (-not $selected.hardware_qualified_for_gpu) 'Live catalog overstates native Windows hardware validation'
-        Assert-Install ($selected.package.status -eq 'build-verified') 'Build-only Windows status lost'
-        # Unified kits download their own pinned assets; the catalog lists them per profile.
-        $ink = @($selected.package.model_assets.inkling)
-        Assert-Install (($ink | ForEach-Object { $_.key }) -join ',' -eq 'model,draft,sparse_map,mmproj') 'Inkling asset list changed'
-        Assert-Install ($ink[0].filename -eq 'L0xRE-v3-final-polished-Inkling-Mini-2-Low.gguf') 'Inkling default model changed'
-        $qw = @($selected.package.model_assets.qwen)
-        Assert-Install ($qw[2].filename -eq 'qwen38-dlsa-d2048.l0xmap' -and $qw[-1].filename -eq 'mmproj-Qwen3.8-27B-Q8_0.gguf') 'Qwen asset list changed'
+        $measured = $card.name -eq 'NVIDIA GeForce RTX 5090'
+        Assert-Install ($selected.hardware_qualified_for_gpu -eq $measured) 'Unexpected Windows GPU qualification'
+        $status = if ($card.arch -eq 'sm120') { 'certified' } else { 'build-verified' }
+        Assert-Install ($selected.package.status -eq $status) 'Incorrect Windows package status'
+        $assets = $selected.package.model_assets
+        Assert-Install (($assets.inkling.key -join ',') -eq 'model,draft,mmproj') 'Inkling asset list changed'
+        Assert-Install ($assets.inkling[0].filename -eq 'L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf') 'Inkling default model changed'
+        foreach ($name in @('qwen','qwen4-mid')) {
+            $qw = $assets.$name
+            Assert-Install (($qw.key -join ',') -eq 'model,model_2,draft,mmproj') 'Qwen split model incomplete'
+            Assert-Install ($qw[-1].filename -eq 'mmproj-Qwen4-35B-A3B-BF16.gguf') 'Qwen projector changed'
+        }
     }
+    $sizeDir = Join-Path $fixtureRoot 'storage'
+    [IO.Directory]::CreateDirectory($sizeDir) | Out-Null
+    $mid = (Get-ModelSize $sizeDir $assets.'qwen4-mid-512k')
+    Assert-Install ($mid.model_bytes -eq 30566406368 -and $mid.estimated_model_download_bytes -eq $mid.model_bytes) 'Mid estimate truncated'
+    $tiny = @([pscustomobject]@{ filename='tiny.gguf'; bytes=4 })
+    $tinyPath = Join-Path $sizeDir 'tiny.gguf'
+    [IO.File]::WriteAllBytes($tinyPath, [byte[]](1,2))
+    Assert-Install ((Get-ModelSize $sizeDir $tiny).estimated_model_download_bytes -eq 4) 'Partial file counted as cached'
+    [IO.File]::WriteAllBytes($tinyPath, [byte[]](1,2,3,4))
+    Assert-Install ((Get-ModelSize $sizeDir $tiny).estimated_model_download_bytes -eq 0) 'Cached file counted twice'
+    Assert-Install ((Get-ModelSize $sizeDir @()).model_bytes -eq 0) 'Runtime-only should skip models'
     Assert-Rejected { Get-InstallPlan $releaseCatalog $eightGb $false '' } 'Live catalog accepts an 8GB card'
     Write-Host "WINDOWS_INSTALLER_PASS: $checks checks; native PowerShell $($PSVersionTable.PSVersion)"
 } finally {

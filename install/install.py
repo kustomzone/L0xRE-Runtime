@@ -15,7 +15,7 @@ import tarfile
 import tempfile
 import urllib.request
 
-CATALOG_URL = "https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/catalog.json"
+CATALOG_URL = "https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/catalog.json"
 
 
 def sha256(path):
@@ -229,10 +229,21 @@ def disk_parent(path):
     return path
 
 
+def model_size(records, models_dir):
+    # A same-size file is only a reuse candidate. The launcher verifies SHA-256.
+    total = missing = 0
+    for record in records:
+        path = models_dir / record["filename"]
+        total += record["bytes"]
+        if not path.is_file() or path.stat().st_size != record["bytes"]:
+            missing += record["bytes"]
+    return {"model_bytes": total, "estimated_model_download_bytes": missing}
+
+
 def check_space(install_dir, models_dir, records, runtime_reserve):
     required = {}
     for path, amount in [(install_dir, runtime_reserve),
-                         (models_dir, sum(r["bytes"] for r in records if not (models_dir / r["filename"]).exists()))]:
+                         (models_dir, model_size(records, models_dir)["estimated_model_download_bytes"])]:
         parent = disk_parent(path)
         key = parent.stat().st_dev
         old_parent, old_amount = required.get(key, (parent, 0))
@@ -328,7 +339,7 @@ def write_launcher(install_dir, runtime, models_dir, plan, vision, port, profile
     sync_profile_shortcuts(install_dir, plan)
     updater = install_dir / "update.sh"
     updater.write_text('#!/usr/bin/env bash\nset -euo pipefail\nstage="$(mktemp -d)"\ntrap \'rm -rf -- "$stage"\' EXIT\n'
-        'curl -fL --retry 3 https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh -o "$stage/install.sh"\n'
+        'curl -fL --retry 3 https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.sh -o "$stage/install.sh"\n'
         'bash "$stage/install.sh" --update --dir ' + shlex.quote(str(install_dir)) + ' "$@"\n')
     updater.chmod(0o755)
     (install_dir / "INSTALLATION.json").write_text(json.dumps({**plan, "models_dir": str(models_dir),
@@ -417,6 +428,16 @@ def main(argv=None):
     install_dir = options.dir.expanduser().resolve()
     models_dir = (options.models_dir or install_dir / "models").expanduser().resolve()
     plan.update({"install_dir": str(install_dir), "models_dir": str(models_dir), "vision": options.vision, "port": options.port})
+    records = []
+    if not options.runtime_only:
+        if is_v017(plan):
+            records = [r for r in plan["package"]["model_assets"][options.profile]
+                       if options.vision or r["key"] != "mmproj"]
+        else:
+            records = select_model_records(catalog, plan, options.vision)
+    if is_v017(plan):
+        plan["storage"] = dict(model_size(records, models_dir),
+                               runtime_reserve_bytes=plan["package"]["install_reserve_bytes"])
     if options.dry_run:
         print(json.dumps(plan, indent=2))
         return 0
@@ -425,11 +446,6 @@ def main(argv=None):
             raise ValueError(f"Missing {command}. On Ubuntu / Debian: sudo apt-get install curl zstd numactl")
     if len(os.sched_getaffinity(0)) < 4:
         raise ValueError("L0xRE needs at least 4 accessible CPU cores")
-    records = [] if is_v017(plan) else select_model_records(catalog, plan, options.vision)
-    if is_v017(plan) and not options.runtime_only:
-        # sizes only, for the free-space check; the kit's launch.py downloads and verifies them
-        records = [r for r in plan["package"]["model_assets"][options.profile]
-                   if options.vision or r["key"] != "mmproj"]
     if not options.runtime_only and not is_v017(plan):
         for record in records:
             path = models_dir / record["filename"]
@@ -439,9 +455,16 @@ def main(argv=None):
     print(f"Certified on selected GPU: {plan['hardware_qualified_for_gpu']}")
     if plan.get("mode"):
         print("Dual GPU: EXPERIMENTAL / UNTESTED / UNCERTIFIED; performance parity is unmeasured.")
+    if is_v017(plan):
+        size = plan["storage"]
+        print(f"{options.profile} | models {size['model_bytes']/1e9:.2f} GB | "
+              f"estimated model download {size['estimated_model_download_bytes']/1e9:.2f} GB | "
+              f"runtime reserve {size['runtime_reserve_bytes']/1e9:.2f} GB")
+    if options.runtime_only:
+        print("Runtime-only setup; model downloads are skipped.")
+    elif not is_v017(plan):
+        print("Matching model files will be reused after verification.")
     if not options.yes:
-        print("Runtime-only setup; model downloads are skipped." if options.runtime_only else
-              "Setup may download about 10 GB of models plus the runtime. Existing matching files will be reused.")
         if input("Continue? [y/N] ").strip().lower() not in ("y", "yes"):
             return 0
     check_space(install_dir, models_dir, [] if options.runtime_only else records, plan["package"]["install_reserve_bytes"])

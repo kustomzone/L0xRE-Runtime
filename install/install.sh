@@ -10,7 +10,7 @@ command -v curl >/dev/null || { echo 'Install curl first: sudo apt-get install c
 stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
 ref="${L0XRE_INSTALL_REF:-main}"
-base="https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/$ref/install"
+base="https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/$ref/install"
 curl -fL --retry 3 "$base/install.py" -o "$stage/install.py"
 curl -fL --retry 3 "$base/catalog.json" -o "$stage/catalog.json"
 curl -fL --retry 3 "$base/dual-launch.py" -o "$stage/dual-launch.py"

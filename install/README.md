@@ -11,7 +11,7 @@ Three promoted models are supported out of the box, each with **`1M`** (`1,048,5
 **Linux / WSL2** needs Python 3.12+, `curl`, `zstd`, glibc 2.39+ (Ubuntu 24.04 or newer) and a CUDA 13.3-compatible NVIDIA driver:
 
 ```bash
-curl -fL --retry 3 -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh
+curl -fL --retry 3 -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.sh
 bash install-l0xre.sh --dry-run
 bash install-l0xre.sh
 ~/L0xRE/start.sh
@@ -20,7 +20,7 @@ bash install-l0xre.sh
 **Native Windows** needs x64 Windows 10/11, a CUDA 13.3-compatible NVIDIA driver, and native 64-bit Python 3.10+ (`winget install Python.Python.3.12`). CUDA 13.3 & MSVC runtime DLLs are bundled:
 
 ```bat
-curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.cmd
+curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/install/install.cmd
 .\install.cmd -DryRun
 .\install.cmd
 ```

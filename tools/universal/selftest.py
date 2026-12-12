@@ -20,7 +20,7 @@ import time
 import urllib.request
 
 
-ISSUE_URL = ('https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/new'
+ISSUE_URL = ('https://github.com/seanyourhighness/L0xRE-Runtime/issues/new'
              '?template=hardware-validation-report.yml')
 
 
