@@ -1,76 +1,55 @@
-# L0xRE v0.1.7.2
+# L0xRE v0.1.8
 
-Run [Inkling Low V3](https://huggingface.co/YourHighnessLA/L0xRE-v2-Inkling-Mini-2-Low) or [Qwen3.8-27B Low](https://huggingface.co/YourHighnessLA/L0xRE-V2-27b-Low) locally on Linux or Windows. Inkling supports a 1M-token context slot, and Qwen supports 256K. Both have vision on demand.
+Run **[Inkling Low V4.1 (`s2`)](https://huggingface.co/YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA)**, **[Qwen4-35B-A3B Low v2.1](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1)**, or **[Qwen4-35B-A3B Mid](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid)** locally on Linux or Windows with dedicated **1M (`1,048,576`)** and **512K (`524,288`)** profiles, DFlash2 speculative decoding, and on-demand vision.
 
-[Download v0.1.7.2](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.2) · [Installer guide](install/README.md) · [Release notes](docs/V0172-RELEASE.md)
-
-v0.1.7.2 fixes Qwen's speculative decode crash on RTX 30/40 cards and intermittent HTTP 500s on greedy requests. It also restores Qwen's sparse attention for long prompts. [Qwen fixes](docs/V0172-RELEASE.md#whats-fixed)
+[Download v0.1.8](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.8) · [Installer guide](install/README.md) · [Release notes](docs/V018-RELEASE.md)
 
 ## Install
 
-Use an NVIDIA RTX 30, 40, or 50 series GPU with at least 12 GB VRAM and a CUDA 13.3-compatible driver. Allow about 25 GB of free disk space for setup. The launcher downloads and verifies the chosen model and downloads the other profile's files on its first use.
+Use an NVIDIA RTX 30, 40, or 50 series GPU with at least **12 GB VRAM** (`sm86`, `sm89`, or `sm120`) and a CUDA 13.3-compatible NVIDIA driver. Allow ~12 GB free disk for Inkling V4.1 or ~28–31 GB for Qwen4 v2.1 / Mid (including host-mapped split 2 PLE). Existing files matching pinned SHA-256 checksums are reused automatically.
 
-**Windows 10/11** requires native 64-bit Python 3.10 or newer.
+**Windows 10/11** requires native 64-bit Python 3.10 or newer:
 
 ```powershell
 curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.cmd
 .\install.cmd
 ```
 
-**Linux or WSL2** requires Python 3.12+, `curl`, `zstd`, and glibc 2.39+ (Ubuntu 24.04 or newer). WSL2 has been tested only on the RTX 5090. RTX 30 and 40 series GPUs under WSL2 are untested, and one RTX 3060 setup crashes at startup ([#48](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/48)). On those cards, use native Linux or Windows.
+**Linux or WSL2** requires Python 3.12+, `curl`, `zstd`, and glibc 2.39+ (Ubuntu 24.04 or newer):
 
 ```bash
 curl -fL -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh
 bash install-l0xre.sh
 ```
 
-**Already installed?** In the install folder, run `update.cmd` on Windows or `./update.sh` on Linux to get the current shortcuts. The updater keeps your model files and settings.
+**Already installed?** Run `update.cmd` on Windows or `./update.sh` on Linux in your install folder to upgrade to `v0.1.8` while keeping your models and settings.
 
-## Start a model
+## Start a model (`1M` & `512K` shortcuts)
 
-Open one of these scripts in the install folder. Stop the running server before switching models.
+| Model | `1M` Launcher (Win / Linux) | `512K` Launcher (Win / Linux) | DFlash2 `n_max` |
+| --- | --- | --- |---:|
+| **Inkling V4.1 `s2`** *(default)* | `start-inkling-1m` *(or `start-inkling`)* | `start-inkling-512k` | `7` |
+| **Qwen4 Low v2.1** *(all GPU weights in 12 GB)* | `start-qwen4-1m` *(or `start-qwen`)* | `start-qwen4-512k` | `3` |
+| **Qwen4 Mid** *(16 GB all-GPU / 12 GB `--cpu-moe`)* | `start-qwen4-mid-1m` | `start-qwen4-mid-512k` | `3` |
 
-| Mode | Windows | Linux / WSL2 | What it starts |
-| --- | --- | --- | --- |
-| Inkling | `start-inkling.cmd` | `./start-inkling.sh` | Inkling Low V3 with a **1,048,576-token** slot |
-| Qwen | `start-qwen.cmd` | `./start-qwen.sh` | Qwen3.8-27B Low with a **262,144-token** slot |
-| Inkling, Very Low VRAM | `start-inkling-very-low-vram.cmd` | `./start-inkling-very-low-vram.sh` | Inkling with **524,288 tokens**, batch **1024**, microbatch **512** |
+OpenAI-compatible API endpoint: `http://127.0.0.1:8080/v1`. Stop the server before switching profiles. Pass `--no-vision` to skip projector downloads or `--dry-run` to inspect the generated `llama-server` command.
 
-`start.cmd` and `start.sh` open the model selected during setup. The API is OpenAI-compatible at `http://127.0.0.1:8080/v1`. Use model ID `Inkling-2-Mini` or `L0xRE-27b-Low`.
+## Measured throughput
 
-The Very Low VRAM shortcut keeps your vision setting. It saved **436 MiB** at peak in both `bench.sh` and a separate image test on a Linux RTX 4090. [Preset benchmark](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/pull/46)
+Rates below are canonical `bench.sh` / matched A/B measurements (`tok/s`, `ENABLE_THINKING=0` on `bench.sh`):
 
-## Useful launch flags
+| GPU & OS | Model & Profile | Narrative / Code decode | 10K pp | 90K pp / decode | Peak VRAM |
+| --- | --- | ---: | ---: | ---: | ---: |
+| RTX 3060 12 GB (Linux) | Qwen4 Low v2.1 `1M` (`n_max=3`) | `69.9` / `106.8` | `1,262` | `1,176` / `90.0` | `11,217 MiB` |
+| RTX 3060 12 GB (Linux) | Inkling V4.1 `s2` `1M` (`n_max=7`) | `55.1` / `90.7` | `904` | `706` / `47.6` | `11,229 MiB` |
+| RTX 3060 12 GB (Linux) | Inkling V4.1 `s2` `512K` (`n_max=7`) | `55.3` / `93.2` | `856` | `769` / `55.0` | `11,081 MiB` |
+| RTX 5090 (Linux WSL2) | Qwen4 Low v2.1 `1M` (`n_max=3`) | `116.8` / `135.5` | `5,020` | `5,436` / `128.9` | `11,612 MiB` |
+| RTX 5090 (Windows WDDM) | Qwen4 Low v2.1 `1M` (`n_max=3`) | `114.6` / `144.9` | `3,834` | `5,404` / `118.8` | `11,650 MiB` |
+| RTX 5090 (Linux WSL2) | Inkling V4.1 `s2` `1M` (`n_max=7`) | `146.3` / `182.0` | `4,608` | `3,245` / `119.2` | `11,752 MiB` |
+| RTX 5090 (Windows WDDM) | Inkling V4.1 `s2` `1M` (`n_max=7`) | `160.7` / `172.0` | `3,766` | `3,524` / `162.4` | `11,812 MiB` |
 
-- **Try batch 1024 / microbatch 1024.** Run `start-inkling.cmd --low-vram off` on Windows or `./start-inkling.sh --low-vram off` on Linux. The automatic 12 GB desktop fallback can reduce batch sizes when a display or other apps use VRAM.
-- **Use 1M context with batch 1024 / microbatch 512.** Start regular Inkling with the desktop fallback off, then pass `-ub 512` to the server. Use the commands below from the install folder.
-- **Change the API port** with `--port 8081`. Use `--dry-run` to inspect the launch command before starting the server.
-- **Run text only** with `--no-vision`. Vision already loads on demand for image requests.
-
-**Linux**
-
-```bash
-./start-inkling.sh --low-vram off -- -ub 512
-```
-
-**Windows PowerShell**
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& .\start.ps1 '--profile' 'inkling' '--low-vram' 'off' '--' '-ub' '512'"
-```
-
-## Measured speeds
-
-Rates are in tokens per second. The ~90K column measures prompts near that depth, so it shows how each setup performed on a long request.
-
-| GPU | Model and setup | Short decode | ~90K prefill / decode |
-| --- | --- | ---: | ---: |
-| RTX 3060 12 GB, Linux | Inkling, v0.1.7.2 live profile | 52 chat | 753 / 59 |
-| RTX 3060 12 GB, Linux | Qwen3.8-27B Low, v0.1.7.2 | 51 narrative / 96 code | 710 / 63 |
-| RTX 4070 Ti 12 GB, Windows with display | Inkling V3-beta, v0.1.7 field test | 110 narrative / 178 code | 2,450 / 93 |
-
-The 4070 Ti report used an earlier Inkling profile with a 1M slot. Its deepest measured prompt was 90,023 tokens. [RTX 4070 Ti field report](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/40) · [RTX 3060 benchmarks](docs/V0172-RELEASE.md#testing)
+*Coverage note:* Linux `sm86` & `sm120` and native Windows `sm120` passed live GPU qualification; Linux `sm89` and Windows `sm86`/`sm89` are build-verified (`cuobjdump` cubin + DLL checks passed) awaiting RTX 40 / 30 Windows user validation.
 
 ## More
 
-[Agent setup](docs/AGENT-INSTALL.md) · [Benchmarks](docs/BENCHMARKS.md) · [`/uncensored` skill](skills/uncensored/SKILL.md) · [Model checksums](MODEL-SHA256SUMS) · [Licenses](licenses/) · [Report an issue](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/new/choose)
+[Release notes](docs/V018-RELEASE.md) · [Installer guide](install/README.md) · [Model checksums](MODEL-SHA256SUMS) · [Licenses](licenses/) · [Report an issue](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/new/choose)

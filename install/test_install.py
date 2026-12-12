@@ -399,18 +399,18 @@ class IntegrationTests(unittest.TestCase):
 
 class PublishedV011CatalogTests(unittest.TestCase):
     def test_live_routes_cover_supported_presets_without_certifying_other_cards(self):
-        # The corrected v0.1.7.2 profile was GPU-qualified on Linux RTX 4090.
-        cards = [('sm86', 'NVIDIA GeForce RTX 3060', False),
+        # v0.1.8 Linux certified GPUs: RTX 3060 (sm86) and RTX 5090 (sm120); sm89 is build-verified.
+        cards = [('sm86', 'NVIDIA GeForce RTX 3060', True),
                  ('sm86', 'NVIDIA GeForce RTX 3090', False),
-                 ('sm89', 'NVIDIA GeForce RTX 4090', True),
+                 ('sm89', 'NVIDIA GeForce RTX 4090', False),
                  ('sm89', 'NVIDIA GeForce RTX 4070 Ti', False),
-                 ('sm120', 'NVIDIA GeForce RTX 5090', False),
+                 ('sm120', 'NVIDIA GeForce RTX 5090', True),
                  ('sm120', 'NVIDIA GeForce RTX 5060 Ti', False)]
         for arch, name, qualified in cards:
             for memory in [12288, 16384, 32768]:
                 with self.subTest(arch=arch, name=name, memory=memory):
                     plan = installer.make_plan(RELEASE_CATALOG, gpu(arch, name, memory))
-                    expected = '12gb'   # v0.1.6: one qualified 12 GB sparse profile; larger VRAM classes not measured yet (G7)
+                    expected = '12gb'
                     self.assertEqual(plan['memory_profile'], expected)
                     self.assertEqual(plan['package']['launcher_style'], 'v017')
                     self.assertEqual(plan['package']['launcher'], 'launch.py')
@@ -419,9 +419,11 @@ class PublishedV011CatalogTests(unittest.TestCase):
                     self.assertRegex(plan['package']['sha256'], r'^[a-f0-9]{64}$')
                     self.assertEqual(plan['hardware_qualified_for_gpu'], qualified)
                     assets = plan['package']['model_assets']
-                    self.assertEqual([r['key'] for r in assets['inkling']], ['model', 'draft', 'sparse_map', 'mmproj'])
-                    self.assertEqual(assets['inkling'][0]['filename'], 'L0xRE-v3-final-polished-Inkling-Mini-2-Low.gguf')
-                    self.assertEqual(assets['qwen'][-1]['filename'], 'mmproj-Qwen3.8-27B-Q8_0.gguf')
+                    self.assertEqual([r['key'] for r in assets['inkling']], ['model', 'draft', 'mmproj'])
+                    self.assertEqual(assets['inkling'][0]['filename'], 'L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf')
+                    self.assertEqual([r['key'] for r in assets['qwen']], ['model', 'model_2', 'draft', 'mmproj'])
+                    self.assertEqual(assets['qwen'][-1]['filename'], 'mmproj-Qwen4-35B-A3B-BF16.gguf')
+                    self.assertIn('qwen4-mid', assets)
                     self.assertTrue(all(re.fullmatch(r'[a-f0-9]{64}', r['sha256']) for v in assets.values() for r in v))
 
     def test_live_catalog_rejects_low_vram_and_unsupported_architecture(self):

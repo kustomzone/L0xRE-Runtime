@@ -258,9 +258,15 @@ def kit_command(runtime, models_dir, plan, vision, port, profile):
 
 
 def sync_profile_shortcuts(install_dir, plan):
+    shortcuts = (
+        "qwen", "inkling",
+        "inkling-1m", "inkling-512k",
+        "qwen4-1m", "qwen4-512k",
+        "qwen4-mid-1m", "qwen4-mid-512k",
+    )
     scripts = {
         f"start-{profile}.sh": f'#!/usr/bin/env bash\nexec "$(dirname -- "${{BASH_SOURCE[0]}}")/start.sh" --profile {profile} "$@"\n'
-        for profile in ("qwen", "inkling")
+        for profile in shortcuts
     }
     scripts["start-inkling-very-low-vram.sh"] = """#!/usr/bin/env bash
 launcher_args=()
@@ -344,8 +350,11 @@ def main(argv=None):
     parser.add_argument("--rollback", action="store_true", help="Restore the previous verified runtime and start script")
     parser.add_argument("--vision", action="store_true")
     parser.add_argument("--no-vision", action="store_true", help="v0.1.7.1+: text only (vision is on by default)")
-    parser.add_argument("--profile", choices=("inkling", "qwen"),
-                        help="v0.1.7.1+: model profile (default inkling: L0xRE v3 polished Inkling Low)")
+    parser.add_argument("--profile",
+                        choices=("inkling", "inkling-1m", "inkling-512k",
+                                 "qwen", "qwen4", "qwen4-1m", "qwen4-512k",
+                                 "qwen4-mid", "qwen4-mid-1m", "qwen4-mid-512k"),
+                        help="model + context profile (default inkling: L0xRE V4.1 Inkling Mini 2 1M)")
     parser.add_argument("--runtime-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Show the selection without writing files or downloading artifacts")
     parser.add_argument("--yes", action="store_true", help="Accept the planned downloads without a prompt")
@@ -457,7 +466,7 @@ def main(argv=None):
                             options.profile or "inkling")
     print(f"Setup complete. Start: {shlex.quote(str(script))}\nCheck the launcher: {shlex.quote(str(script))} --dry-run\nAPI: http://127.0.0.1:{options.port}/v1")
     if is_v017(plan):
-        print("Model shortcuts: start-qwen.sh, start-inkling.sh, and start-inkling-very-low-vram.sh (512K context).")
+        print("Model shortcuts: start-inkling-{1m,512k}.sh, start-qwen4-{1m,512k}.sh, start-qwen4-mid-{1m,512k}.sh (plus start-inkling.sh / start-qwen.sh).")
     if options.runtime_only:
         print("Runtime-only setup: download the pinned models or rerun without --runtime-only before starting.")
     return 0

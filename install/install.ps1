@@ -10,7 +10,7 @@ param(
     [switch]$Rollback,
     [switch]$Vision,
     [switch]$NoVision,
-    [Alias('Profile')][ValidateSet('inkling','qwen')][string]$ModelProfile,
+    [Alias('Profile')][ValidateSet('inkling','inkling-1m','inkling-512k','qwen','qwen4','qwen4-1m','qwen4-512k','qwen4-mid','qwen4-mid-1m','qwen4-mid-512k')][string]$ModelProfile,
     [switch]$RuntimeOnly,
     [switch]$DryRun,
     [switch]$Yes,
@@ -280,7 +280,7 @@ function Test-InstallCpu {
 
 function Sync-InstallProfileShortcuts([string]$Root, $Plan) {
     $scripts = @{}
-    foreach ($profile in @('qwen','inkling')) {
+    foreach ($profile in @('qwen','inkling','inkling-1m','inkling-512k','qwen4-1m','qwen4-512k','qwen4-mid-1m','qwen4-mid-512k')) {
         $scripts["start-$profile.cmd"] = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start.ps1`" --profile $profile %*`r`nexit /b %ERRORLEVEL%`r`n"
     }
     $scripts['start-inkling-very-low-vram.cmd'] = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start-inkling-very-low-vram.ps1`" %*`r`nexit /b %ERRORLEVEL%`r`n"
@@ -539,7 +539,7 @@ function Invoke-L0xreInstall {
     $script = Write-InstallLauncher $root $runtime $modelRoot $plan ([bool]$Vision) $Port
     $startCmd = [IO.Path]::ChangeExtension($script, '.cmd')
     Write-Host "Setup complete. Start: double-click start.cmd in $(Split-Path -Parent $startCmd)"
-    if ($isV017) { Write-Host 'Model shortcuts: start-qwen.cmd, start-inkling.cmd, and start-inkling-very-low-vram.cmd (512K context).' }
+    if ($isV017) { Write-Host 'Model shortcuts: start-inkling-{1m,512k}.cmd, start-qwen4-{1m,512k}.cmd, start-qwen4-mid-{1m,512k}.cmd (plus start-inkling.cmd / start-qwen.cmd).' }
     Write-Host "Check the launcher from PowerShell: & $(Quote-InstallString $startCmd) -DryRun"
     Write-Host "API: http://127.0.0.1:$Port/v1"
     if ($RuntimeOnly) { Write-Host 'Runtime-only setup: supply the pinned models or rerun without -RuntimeOnly before starting.' }
