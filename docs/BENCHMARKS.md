@@ -2,6 +2,8 @@
 
 ## v0.1.8
 
+[Million-token retrieval on the RTX 3060 12 GB](1M-RETRIEVAL.md) covers two separate full-length requests. Inkling and Qwen4 Low each recovered 5/5 codes, with 1,043,011 and 1,039,941 prompt tokens respectively.
+
 Prompt processing (pp) measures input tokens per second. Decode measures generated tokens per second. The 90K column shows both rates after a long prompt. The profile name gives the configured context limit. Compare rows using the same workload and environment.
 
 Rates below are canonical `bench.sh` / matched A/B measurements (`tok/s`, `ENABLE_THINKING=0` on `bench.sh`):

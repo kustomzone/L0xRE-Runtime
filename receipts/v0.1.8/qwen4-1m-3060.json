@@ -1,0 +1,153 @@
+{
+  "title": "Five-code retrieval on a single RTX 3060",
+  "started_utc": "2026-12-12T16:46:38.709967+00:00",
+  "ended_utc": "2026-12-12T17:16:41.601954+00:00",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "count": 1,
+    "vram_mib": 12288,
+    "platform": "Linux",
+    "display": "disabled"
+  },
+  "runtime": {
+    "release": "v0.1.8",
+    "archive": "L0xRE-v0.1.8-linux-sm86.tar.zst",
+    "sha256": "d2b388b362f6fef02568a2934cec22a4ef1bb8d1d11415c4627b4780701140c5",
+    "profile": "qwen4-1m",
+    "low_vram": "off",
+    "batch": 2048,
+    "microbatch": 1024,
+    "context": 1048576
+  },
+  "model": {
+    "repository": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
+    "revision": "4204a93a72a7bd5c58f451d2fa135a9103597f8d",
+    "sha256": {
+      "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
+      "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
+      "qwen4-dflash2-q6_k.gguf": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
+      "mmproj-Qwen4-35B-A3B-BF16.gguf": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+    }
+  },
+  "task": {
+    "method": "One synthetic audit log with five named six-digit codes. Each code appears twice within one record. Depth is approximate. A pass requires the correct value on exactly one line for that key. Output is evaluated as returned, without partial credit for misplaced values.",
+    "seed": 20261209,
+    "parameters": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "cache_prompt": false,
+      "reasoning_loop_guard": "off",
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    },
+    "content_sha256": "41d2319163915448fb93582a458618c2d05f04fc8b9c9fb9e831f3a69195b073",
+    "content_tokens": 1039919,
+    "prompt_tokens": 1039941,
+    "completion_tokens": 126
+  },
+  "elapsed_seconds": 1802.479,
+  "prompt_tokens_per_second": 578.83,
+  "generation_tokens_per_second": 30.67,
+  "cached_tokens": 0,
+  "truncated": false,
+  "completion_breakdown": {
+    "reasoning_tokens": 70,
+    "visible_tokens": 56,
+    "reasoning_soft_closed": false
+  },
+  "peak_sampled_vram_mib": 11163,
+  "sample_interval_ms": 500,
+  "sample_count": 3603,
+  "checkpoints": [
+    {
+      "processed_tokens": 100365,
+      "prefill_elapsed_seconds": 100.74
+    },
+    {
+      "processed_tokens": 200717,
+      "prefill_elapsed_seconds": 226.57
+    },
+    {
+      "processed_tokens": 301069,
+      "prefill_elapsed_seconds": 368.29
+    },
+    {
+      "processed_tokens": 401421,
+      "prefill_elapsed_seconds": 522.37
+    },
+    {
+      "processed_tokens": 501773,
+      "prefill_elapsed_seconds": 688.91
+    },
+    {
+      "processed_tokens": 600077,
+      "prefill_elapsed_seconds": 863.71
+    },
+    {
+      "processed_tokens": 700429,
+      "prefill_elapsed_seconds": 1054.52
+    },
+    {
+      "processed_tokens": 800781,
+      "prefill_elapsed_seconds": 1257.61
+    },
+    {
+      "processed_tokens": 901133,
+      "prefill_elapsed_seconds": 1474.91
+    },
+    {
+      "processed_tokens": 1001485,
+      "prefill_elapsed_seconds": 1704.41
+    }
+  ],
+  "answer": "ALPHA_CODE=482917\nBETA_CODE=739104\nGAMMA_CODE=195842\nDELTA_CODE=604279\nEPSILON_CODE=851360",
+  "codes": [
+    {
+      "name": "ALPHA_CODE",
+      "depth": 10,
+      "expected": "482917",
+      "returned": [
+        "482917"
+      ],
+      "match": true
+    },
+    {
+      "name": "BETA_CODE",
+      "depth": 30,
+      "expected": "739104",
+      "returned": [
+        "739104"
+      ],
+      "match": true
+    },
+    {
+      "name": "GAMMA_CODE",
+      "depth": 50,
+      "expected": "195842",
+      "returned": [
+        "195842"
+      ],
+      "match": true
+    },
+    {
+      "name": "DELTA_CODE",
+      "depth": 70,
+      "expected": "604279",
+      "returned": [
+        "604279"
+      ],
+      "match": true
+    },
+    {
+      "name": "EPSILON_CODE",
+      "depth": 90,
+      "expected": "851360",
+      "returned": [
+        "851360"
+      ],
+      "match": true
+    }
+  ],
+  "matched": 5
+}

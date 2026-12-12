@@ -1,0 +1,152 @@
+{
+  "title": "Five-code retrieval on a single RTX 3060",
+  "started_utc": "2026-12-12T15:56:49.422571+00:00",
+  "ended_utc": "2026-12-12T16:37:15.047722+00:00",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "count": 1,
+    "vram_mib": 12288,
+    "platform": "Linux",
+    "display": "disabled"
+  },
+  "runtime": {
+    "release": "v0.1.8",
+    "archive": "L0xRE-v0.1.8-linux-sm86.tar.zst",
+    "sha256": "d2b388b362f6fef02568a2934cec22a4ef1bb8d1d11415c4627b4780701140c5",
+    "profile": "inkling-1m",
+    "low_vram": "off",
+    "batch": 2048,
+    "microbatch": 1024,
+    "context": 1048576
+  },
+  "model": {
+    "repository": "YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA",
+    "revision": "1e60aaf3b34e5523543c5bccfa61ea881adf2bd5",
+    "sha256": {
+      "L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf": "b7856476756148e38faceedd0f5a3166609816474558232d42ddf8f8d70a0743",
+      "Inkling-2-Mini-DFlash2-Q6_K.gguf": "fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d",
+      "mmproj-Inkling-2-Mini-Q8_0.gguf": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+    }
+  },
+  "task": {
+    "method": "One synthetic audit log with five named six-digit codes. Each code appears twice within one record. Depth is approximate. A pass requires the correct value on exactly one line for that key. Output is evaluated as returned, without partial credit for misplaced values.",
+    "seed": 20261209,
+    "parameters": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "cache_prompt": false,
+      "reasoning_loop_guard": "off",
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    },
+    "content_sha256": "32f0bf12db4b0ec5c4c50877a3404048ebcd4db238614d4587cb384e3b0afcf4",
+    "content_tokens": 1042996,
+    "prompt_tokens": 1043011,
+    "completion_tokens": 151
+  },
+  "elapsed_seconds": 2425.217,
+  "prompt_tokens_per_second": 431.82,
+  "generation_tokens_per_second": 49.33,
+  "cached_tokens": 0,
+  "truncated": false,
+  "completion_breakdown": {
+    "reasoning_tokens": 111,
+    "visible_tokens": 40,
+    "reasoning_soft_closed": false
+  },
+  "peak_sampled_vram_mib": 11211,
+  "sample_interval_ms": 500,
+  "sample_count": 4848,
+  "checkpoints": [
+    {
+      "processed_tokens": 100364,
+      "prefill_elapsed_seconds": 142.62
+    },
+    {
+      "processed_tokens": 200716,
+      "prefill_elapsed_seconds": 327.15
+    },
+    {
+      "processed_tokens": 301068,
+      "prefill_elapsed_seconds": 531.1
+    },
+    {
+      "processed_tokens": 401420,
+      "prefill_elapsed_seconds": 749.79
+    },
+    {
+      "processed_tokens": 501772,
+      "prefill_elapsed_seconds": 981.53
+    },
+    {
+      "processed_tokens": 600076,
+      "prefill_elapsed_seconds": 1218.68
+    },
+    {
+      "processed_tokens": 700428,
+      "prefill_elapsed_seconds": 1472.16
+    },
+    {
+      "processed_tokens": 800780,
+      "prefill_elapsed_seconds": 1736.06
+    },
+    {
+      "processed_tokens": 901132,
+      "prefill_elapsed_seconds": 2010.2
+    },
+    {
+      "processed_tokens": 1001484,
+      "prefill_elapsed_seconds": 2294.35
+    }
+  ],
+  "answer": "ALPHA_CODE=482917\nBETA_CODE=739104\nGAMMA_CODE=195842\nDELTA_CODE=604279\nEPSILON_CODE=851360",
+  "codes": [
+    {
+      "name": "ALPHA_CODE",
+      "depth": 10,
+      "expected": "482917",
+      "returned": [
+        "482917"
+      ],
+      "match": true
+    },
+    {
+      "name": "BETA_CODE",
+      "depth": 30,
+      "expected": "739104",
+      "returned": [
+        "739104"
+      ],
+      "match": true
+    },
+    {
+      "name": "GAMMA_CODE",
+      "depth": 50,
+      "expected": "195842",
+      "returned": [
+        "195842"
+      ],
+      "match": true
+    },
+    {
+      "name": "DELTA_CODE",
+      "depth": 70,
+      "expected": "604279",
+      "returned": [
+        "604279"
+      ],
+      "match": true
+    },
+    {
+      "name": "EPSILON_CODE",
+      "depth": 90,
+      "expected": "851360",
+      "returned": [
+        "851360"
+      ],
+      "match": true
+    }
+  ],
+  "matched": 5
+}

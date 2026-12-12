@@ -63,6 +63,8 @@ The first launch of another model can download new files. The two context sizes 
 
 ## Performance on a 12 GB GPU
 
+**Five out of five codes, over one million tokens, one RTX 3060.** Inkling 2 Mini Low QSA v4.1 and Qwen4 35B-A3B Low v2.1 each recovered all five codes in a separate synthetic request. [Compare the runs and download the results](docs/1M-RETRIEVAL.md) · [Check the answers interactively](https://l0xre.com/#retrieval)
+
 On an RTX 3060 running Linux, the 1M profiles decoded **69.9 tokens/s** for Qwen4 Low and **55.1 tokens/s** for Inkling on the narrative test. These are short-generation measurements. The [full results](docs/BENCHMARKS.md) include code, 90K prompts, peak VRAM and RTX 5090 comparisons.
 
 [Get help](docs/FEEDBACK.md) · [Runtime manifest](MANIFEST.json) · [Model checksums](MODEL-SHA256SUMS) · [Licenses](licenses/) · [Third-party notices](THIRD-PARTY-NOTICES.md)
