@@ -4,12 +4,12 @@
 
 ## Which GPUs have been tested?
 
-The guided installer requires at least 12,000 MiB of VRAM. Run `nvidia-smi --query-gpu=name,memory.total,compute_cap,driver_version --format=csv` to check your card.
+For Qwen4 Low on 8 GB, use the [manual 512K text preset](V0181-RELEASE.md#512k-text-presets). The guided installer requires at least 12,000 MiB of VRAM. Run `nvidia-smi --query-gpu=name,memory.total,compute_cap,driver_version --format=csv` to check your card.
 
 | Series | Build | Linux | Native Windows |
 | --- | --- | --- | --- |
 | RTX 30 | `sm86` | RTX 3060 12 GB measured | Build verified |
-| RTX 40 | `sm89` | Build verified | Build verified |
+| RTX 40 | `sm89` | RTX 4090 measured | Build verified |
 | RTX 50 | `sm120` | RTX 5090 measured under WSL2 | RTX 5090 measured |
 
 “Build verified” means the package was checked, with a live hardware run still pending for this release. A measurement applies to the specific GPU and environment shown. WSL2 on RTX 30 and 40 remains unverified. [Issue #48](https://github.com/seanyourhighness/L0xRE-Runtime/issues/48) describes an earlier RTX 3060 WSL2 startup crash. Include the exact version if it happens to you.

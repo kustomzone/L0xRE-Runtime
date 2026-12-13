@@ -1,5 +1,16 @@
 # L0xRE benchmarks
 
+## v0.1.8.1
+
+Linux RTX 3060, one 12 GB card, Qwen4-35B-A3B, DFlash2 depth three. Each 512K hybrid preset ran the canonical bench.sh with thinking disabled. The 14 measured requests include five narrative, five code, three fresh 10K prompts and one fresh 90K prompt. Wall time excludes server startup, calibration and warmups. Rates are tokens per second. VRAM is the peak change from the starting budget, sampled every 40 ms.
+
+| Text preset | Launch budget MiB | Peak MiB | Narrative | Code | 10K prefill | 90K prefill | Total wall s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Low v2.1 8 GB | 7,500 | 6,317 | 65.71 | 82.28 | 905.90 | 850.00 | 271.78 |
+| Mid 12 GB | 11,400 | 10,693 | 72.69 | 100.53 | 910.63 | 848.74 | 256.65 |
+
+Low used a CUDA reservation to approximate available memory on an 8 GB desktop. The measured card was a 12 GB 3060. Throughput depends on CPU, PCIe bandwidth and memory pressure. The tests did not fill 512K. [Setup and hardware coverage](V0181-RELEASE.md)
+
 ## v0.1.8
 
 [Million-token retrieval on the RTX 3060 12 GB](1M-RETRIEVAL.md) covers two separate full-length requests. Inkling and Qwen4 Low each recovered 5/5 codes, with 1,043,011 and 1,039,941 prompt tokens respectively.

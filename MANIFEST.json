@@ -1,49 +1,49 @@
 {
   "schema_version": 1,
-  "release": "l0xre-v0.1.8",
-  "source_commit": "c6d9bca93e89627a22ebb2e51e85ab4eb6708e9e",
+  "release": "l0xre-v0.1.8.1",
+  "source_commit": "30281b9a40c0dc95df5d0d43f314183a229a5bad",
   "assets": [
     {
       "platform": "linux",
       "arch": "sm86",
-      "filename": "L0xRE-v0.1.8-linux-sm86.tar.zst",
-      "bytes": 492264033,
-      "sha256": "d2b388b362f6fef02568a2934cec22a4ef1bb8d1d11415c4627b4780701140c5"
+      "filename": "L0xRE-v0.1.8.1-linux-sm86.tar.zst",
+      "bytes": 625156613,
+      "sha256": "ca0b01e862e5a55444ab47bd4821a39a479762d262b763f448395614cdb49da4"
     },
     {
       "platform": "linux",
       "arch": "sm89",
-      "filename": "L0xRE-v0.1.8-linux-sm89.tar.zst",
-      "bytes": 492107998,
-      "sha256": "7893289c6ebf74f70552729713adb11c2d45231ff84575d8fcf783e39195d42e"
+      "filename": "L0xRE-v0.1.8.1-linux-sm89.tar.zst",
+      "bytes": 624827201,
+      "sha256": "98c1e2be5c529d136601650b3fcb1ffc8af4e736561f56c0e5ca1c9d956c7942"
     },
     {
       "platform": "linux",
       "arch": "sm120",
-      "filename": "L0xRE-v0.1.8-linux-sm120.tar.zst",
-      "bytes": 651735060,
-      "sha256": "639d0b43610e16998c93588dd172a934291794efdde4d71ab560033c078cc256"
+      "filename": "L0xRE-v0.1.8.1-linux-sm120.tar.zst",
+      "bytes": 655020757,
+      "sha256": "985f9d4ed69a6ff7fa5605b16780cadb5d1f76d65626886f1d6fe42eeba520b0"
     },
     {
       "platform": "windows",
       "arch": "sm86",
-      "filename": "L0xRE-v0.1.8-windows-sm86.zip",
-      "bytes": 484140777,
-      "sha256": "de89155f20b7d9705821d506ea0e534687b0f71f920c6cc6cc0c1ba64d0d0261"
+      "filename": "L0xRE-v0.1.8.1-windows-sm86.zip",
+      "bytes": 487363770,
+      "sha256": "8667c0b5c45b1865eccae73e4aec0265def1c79bae1b3b3f6772c02085393220"
     },
     {
       "platform": "windows",
       "arch": "sm89",
-      "filename": "L0xRE-v0.1.8-windows-sm89.zip",
-      "bytes": 483979972,
-      "sha256": "99281f57406cb503f1057210f44e37e5a0224a289cb1bf2355836162407023ca"
+      "filename": "L0xRE-v0.1.8.1-windows-sm89.zip",
+      "bytes": 487203634,
+      "sha256": "885afef25ceef2dbb32108039dbe202a68f0f2fc9cb0ed6bd75c984b06123b6d"
     },
     {
       "platform": "windows",
       "arch": "sm120",
-      "filename": "L0xRE-v0.1.8-windows-sm120.zip",
-      "bytes": 649227385,
-      "sha256": "b74fa6e29f8595c07d6a30b49217b458f2c2fb35efd26087d7eb198e1e87d1b0"
+      "filename": "L0xRE-v0.1.8.1-windows-sm120.zip",
+      "bytes": 652460244,
+      "sha256": "6d5169820548ba9fc94fd981c95fd6d0a1014304e3ba0af563c55a201cd11cd3"
     }
   ],
   "hf_models": {

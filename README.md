@@ -2,7 +2,9 @@
 
 Run **Inkling** or **Qwen4** on your own NVIDIA RTX GPU. The guided installer selects a Windows or Linux build, verifies the model files and creates shortcuts for a local OpenAI-compatible server. Each model has **512K** and **1M** context profiles, DFlash2 speculative decoding and optional vision.
 
-[Download v0.1.8](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.1.8) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release notes](docs/V018-RELEASE.md)
+[Download v0.1.8.1](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.1.8.1) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release notes](docs/V018-RELEASE.md)
+
+**New in [v0.1.8.1](docs/V0181-RELEASE.md)** — Qwen4 Low on 8 GB and Mid on 12 GB have [512K text presets](docs/V0181-RELEASE.md#512k-text-presets). Download the matching archive and run the preset directly. The guided installer below starts at 12 GB.
 
 ## Choose a model
 
@@ -63,8 +65,10 @@ The first launch of another model can download new files. The two context sizes 
 
 ## Performance on a 12 GB GPU
 
+On an RTX 3060 running Linux, the v0.1.8.1 512K presets decoded **65.7 tokens/s for Low and 72.7 for Mid** on the narrative test. Low ran with 7,500 MiB available at launch to approximate the memory budget of an 8 GB desktop. [Full benchmark and limits](docs/BENCHMARKS.md)
+
 **Five out of five codes, over one million tokens, one RTX 3060.** Inkling 2 Mini Low QSA v4.1 and Qwen4 35B-A3B Low v2.1 each recovered all five codes in a separate synthetic request. [Compare the runs and download the results](docs/1M-RETRIEVAL.md) · [Check the answers interactively](https://l0xre.com/#retrieval)
 
-On an RTX 3060 running Linux, the 1M profiles decoded **69.9 tokens/s** for Qwen4 Low and **55.1 tokens/s** for Inkling on the narrative test. These are short-generation measurements. The [full results](docs/BENCHMARKS.md) include code, 90K prompts, peak VRAM and RTX 5090 comparisons.
+On an RTX 3060 running Linux, the v0.1.8 1M profiles decoded **69.9 tokens/s** for Qwen4 Low and **55.1 tokens/s** for Inkling on the narrative test. These are short-generation measurements. The [full results](docs/BENCHMARKS.md) include code, 90K prompts, peak VRAM and RTX 5090 comparisons.
 
 [Get help](docs/FEEDBACK.md) · [Runtime manifest](MANIFEST.json) · [Model checksums](MODEL-SHA256SUMS) · [Licenses](licenses/) · [Third-party notices](THIRD-PARTY-NOTICES.md)

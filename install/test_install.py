@@ -420,10 +420,10 @@ class IntegrationTests(unittest.TestCase):
 
 class PublishedV011CatalogTests(unittest.TestCase):
     def test_live_routes_cover_supported_presets_without_certifying_other_cards(self):
-        # v0.1.8 Linux certified GPUs: RTX 3060 (sm86) and RTX 5090 (sm120); sm89 is build-verified.
+        # v0.1.8.1 Linux hardware coverage is per tested GPU, including the 4090.
         cards = [('sm86', 'NVIDIA GeForce RTX 3060', True),
                  ('sm86', 'NVIDIA GeForce RTX 3090', False),
-                 ('sm89', 'NVIDIA GeForce RTX 4090', False),
+                 ('sm89', 'NVIDIA GeForce RTX 4090', True),
                  ('sm89', 'NVIDIA GeForce RTX 4070 Ti', False),
                  ('sm120', 'NVIDIA GeForce RTX 5090', True),
                  ('sm120', 'NVIDIA GeForce RTX 5060 Ti', False)]

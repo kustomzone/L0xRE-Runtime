@@ -1,6 +1,8 @@
 # Guided L0xRE install
 
-The [public catalog](catalog.json) pins **L0xRE v0.1.8**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace.
+The [public catalog](catalog.json) pins **L0xRE v0.1.8.1**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace.
+
+For the two new hybrid presets, follow the [manual 512K instructions](../docs/V0181-RELEASE.md#512k-text-presets). The 8 GB setup uses the archive directly.
 
 Three promoted models are supported out of the box, each with **`1M`** (`1,048,576`) and **`512K`** (`524,288`) profiles:
 
@@ -78,6 +80,6 @@ If an old updater fails, download the current installer from the [quickstart](..
 
 ## Verify a manual download
 
-Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.1.8). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.1.8-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.1.8-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
+Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.1.8.1). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.1.8.1-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.1.8.1-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
 
 [Client setup](../docs/API.md) · [FAQ](../docs/FAQ.md) · [Report a problem](../docs/FEEDBACK.md)

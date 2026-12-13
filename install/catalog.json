@@ -3,14 +3,14 @@
   "packages": {
     "linux": {
       "sm86": {
-        "filename": "L0xRE-v0.1.8-linux-sm86.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-linux-sm86.tar.zst",
-        "sha256": "d2b388b362f6fef02568a2934cec22a4ef1bb8d1d11415c4627b4780701140c5",
-        "bytes": 492264033,
+        "filename": "L0xRE-v0.1.8.1-linux-sm86.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8.1/L0xRE-v0.1.8.1-linux-sm86.tar.zst",
+        "sha256": "ca0b01e862e5a55444ab47bd4821a39a479762d262b763f448395614cdb49da4",
+        "bytes": 625156613,
         "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.1.8 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
+        "profile": "v0.1.8.1 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -304,21 +304,21 @@
           "NVIDIA GeForce RTX 3060"
         ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.1.8 linux sm86 (RTX 30 Ampere): Inkling V4.1 s2 & Qwen4 Low v2.1 1M/512K measured on RTX 3060 12 GB; Qwen4 Mid --cpu-moe supported",
+        "validation_scope": "v0.1.8.1 linux sm86 inference on RTX 3060",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.8",
-        "artifact_build_commit": "c6d9bca93e89627a22ebb2e51e85ab4eb6708e9e",
-        "manifest_sha256": "28e5c807f64afeb0ead561ecf226daa688167d1dad75c8c106c4bca4d6b06999"
+        "artifact_build_tag": "l0xre-v0.1.8.1",
+        "artifact_build_commit": "30281b9a40c0dc95df5d0d43f314183a229a5bad",
+        "manifest_sha256": "ad0febdb551ab7b5fdee9588246548a73fb06376f02a541b0e774f0a2c548eb9"
       },
       "sm89": {
-        "filename": "L0xRE-v0.1.8-linux-sm89.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-linux-sm89.tar.zst",
-        "sha256": "7893289c6ebf74f70552729713adb11c2d45231ff84575d8fcf783e39195d42e",
-        "bytes": 492107998,
-        "status": "build-verified",
+        "filename": "L0xRE-v0.1.8.1-linux-sm89.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8.1/L0xRE-v0.1.8.1-linux-sm89.tar.zst",
+        "sha256": "98c1e2be5c529d136601650b3fcb1ffc8af4e736561f56c0e5ca1c9d956c7942",
+        "bytes": 624827201,
+        "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.1.8 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
+        "profile": "v0.1.8.1 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -608,23 +608,25 @@
           ]
         },
         "certified_gpu_name_contains": "",
-        "certified_gpu_names": [],
+        "certified_gpu_names": [
+          "NVIDIA GeForce RTX 4090"
+        ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.1.8 linux sm89 (RTX 40 Ada): Build verified (same CUDA kernel & runtime path tested on RTX 3060/5090; RTX 40 hardware verification pending)",
+        "validation_scope": "v0.1.8.1 linux sm89 inference on RTX 4090",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.8",
-        "artifact_build_commit": "c6d9bca93e89627a22ebb2e51e85ab4eb6708e9e",
-        "manifest_sha256": "28e5c807f64afeb0ead561ecf226daa688167d1dad75c8c106c4bca4d6b06999"
+        "artifact_build_tag": "l0xre-v0.1.8.1",
+        "artifact_build_commit": "30281b9a40c0dc95df5d0d43f314183a229a5bad",
+        "manifest_sha256": "ad0febdb551ab7b5fdee9588246548a73fb06376f02a541b0e774f0a2c548eb9"
       },
       "sm120": {
-        "filename": "L0xRE-v0.1.8-linux-sm120.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-linux-sm120.tar.zst",
-        "sha256": "639d0b43610e16998c93588dd172a934291794efdde4d71ab560033c078cc256",
-        "bytes": 651735060,
+        "filename": "L0xRE-v0.1.8.1-linux-sm120.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8.1/L0xRE-v0.1.8.1-linux-sm120.tar.zst",
+        "sha256": "985f9d4ed69a6ff7fa5605b16780cadb5d1f76d65626886f1d6fe42eeba520b0",
+        "bytes": 655020757,
         "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.1.8 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
+        "profile": "v0.1.8.1 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -918,23 +920,23 @@
           "NVIDIA GeForce RTX 5090"
         ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.1.8 linux sm120 (RTX 50 Blackwell): Measured on RTX 5090 for Inkling V4.1 s2, Qwen4 Low v2.1, and Qwen4 Mid",
+        "validation_scope": "v0.1.8.1 linux sm120 WSL2 inference on RTX 5090",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.8",
-        "artifact_build_commit": "c6d9bca93e89627a22ebb2e51e85ab4eb6708e9e",
-        "manifest_sha256": "28e5c807f64afeb0ead561ecf226daa688167d1dad75c8c106c4bca4d6b06999"
+        "artifact_build_tag": "l0xre-v0.1.8.1",
+        "artifact_build_commit": "30281b9a40c0dc95df5d0d43f314183a229a5bad",
+        "manifest_sha256": "ad0febdb551ab7b5fdee9588246548a73fb06376f02a541b0e774f0a2c548eb9"
       }
     },
     "windows": {
       "sm86": {
-        "filename": "L0xRE-v0.1.8-windows-sm86.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-windows-sm86.zip",
-        "sha256": "de89155f20b7d9705821d506ea0e534687b0f71f920c6cc6cc0c1ba64d0d0261",
-        "bytes": 484140777,
+        "filename": "L0xRE-v0.1.8.1-windows-sm86.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8.1/L0xRE-v0.1.8.1-windows-sm86.zip",
+        "sha256": "8667c0b5c45b1865eccae73e4aec0265def1c79bae1b3b3f6772c02085393220",
+        "bytes": 487363770,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.1.8 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
+        "profile": "v0.1.8.1 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -1226,21 +1228,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.1.8 windows sm86 (RTX 30 Ampere): MSVC + CUDA 13.3 build verified with cuobjdump sm_86 cubin & ZIP integrity checks; field GPU run pending",
+        "validation_scope": "v0.1.8.1 windows sm86 archive and Windows executable checked, native GPU inference pending",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.8",
-        "artifact_build_commit": "c6d9bca93e89627a22ebb2e51e85ab4eb6708e9e",
-        "manifest_sha256": "28e5c807f64afeb0ead561ecf226daa688167d1dad75c8c106c4bca4d6b06999"
+        "artifact_build_tag": "l0xre-v0.1.8.1",
+        "artifact_build_commit": "30281b9a40c0dc95df5d0d43f314183a229a5bad",
+        "manifest_sha256": "ad0febdb551ab7b5fdee9588246548a73fb06376f02a541b0e774f0a2c548eb9"
       },
       "sm89": {
-        "filename": "L0xRE-v0.1.8-windows-sm89.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-windows-sm89.zip",
-        "sha256": "99281f57406cb503f1057210f44e37e5a0224a289cb1bf2355836162407023ca",
-        "bytes": 483979972,
+        "filename": "L0xRE-v0.1.8.1-windows-sm89.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8.1/L0xRE-v0.1.8.1-windows-sm89.zip",
+        "sha256": "885afef25ceef2dbb32108039dbe202a68f0f2fc9cb0ed6bd75c984b06123b6d",
+        "bytes": 487203634,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.1.8 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
+        "profile": "v0.1.8.1 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -1532,21 +1534,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.1.8 windows sm89 (RTX 40 Ada): MSVC + CUDA 13.3 build verified with cuobjdump sm_89 cubin & ZIP integrity checks; field GPU run pending",
+        "validation_scope": "v0.1.8.1 windows sm89 archive and Windows executable checked, native GPU inference pending",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.8",
-        "artifact_build_commit": "c6d9bca93e89627a22ebb2e51e85ab4eb6708e9e",
-        "manifest_sha256": "28e5c807f64afeb0ead561ecf226daa688167d1dad75c8c106c4bca4d6b06999"
+        "artifact_build_tag": "l0xre-v0.1.8.1",
+        "artifact_build_commit": "30281b9a40c0dc95df5d0d43f314183a229a5bad",
+        "manifest_sha256": "ad0febdb551ab7b5fdee9588246548a73fb06376f02a541b0e774f0a2c548eb9"
       },
       "sm120": {
-        "filename": "L0xRE-v0.1.8-windows-sm120.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8/L0xRE-v0.1.8-windows-sm120.zip",
-        "sha256": "b74fa6e29f8595c07d6a30b49217b458f2c2fb35efd26087d7eb198e1e87d1b0",
-        "bytes": 649227385,
+        "filename": "L0xRE-v0.1.8.1-windows-sm120.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.1.8.1/L0xRE-v0.1.8.1-windows-sm120.zip",
+        "sha256": "6d5169820548ba9fc94fd981c95fd6d0a1014304e3ba0af563c55a201cd11cd3",
+        "bytes": 652460244,
         "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.1.8 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
+        "profile": "v0.1.8.1 unified runtime: Inkling V4.1 s2 (n_max=7), Qwen4 Low v2.1 (n_max=3), and Qwen4 Mid (n_max=3, 12GB --cpu-moe / 16GB GPU-resident) with 1M & 512K launchers + on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -1840,11 +1842,11 @@
           "NVIDIA GeForce RTX 5090"
         ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.1.8 windows sm120 (RTX 50 Blackwell): Measured on native Windows RTX 5090 for Inkling V4.1 s2 & Qwen4 Low v2.1",
+        "validation_scope": "v0.1.8.1 windows sm120 inference on RTX 5090",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.8",
-        "artifact_build_commit": "c6d9bca93e89627a22ebb2e51e85ab4eb6708e9e",
-        "manifest_sha256": "28e5c807f64afeb0ead561ecf226daa688167d1dad75c8c106c4bca4d6b06999"
+        "artifact_build_tag": "l0xre-v0.1.8.1",
+        "artifact_build_commit": "30281b9a40c0dc95df5d0d43f314183a229a5bad",
+        "manifest_sha256": "ad0febdb551ab7b5fdee9588246548a73fb06376f02a541b0e774f0a2c548eb9"
       }
     }
   },
@@ -1891,10 +1893,11 @@
     ],
     "minimum_vram_mib_per_gpu": 12000
   },
-  "release": "l0xre-v0.1.8",
-  "release_source_commit": "c6d9bca93e89627a22ebb2e51e85ab4eb6708e9e",
+  "release": "l0xre-v0.1.8.1",
+  "release_source_commit": "30281b9a40c0dc95df5d0d43f314183a229a5bad",
   "measured_platforms": [
     "linux/sm86/12gb",
+    "linux/sm89/12gb",
     "linux/sm120/12gb",
     "windows/sm120/12gb"
   ]
