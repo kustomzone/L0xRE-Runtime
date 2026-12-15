@@ -2,9 +2,9 @@
 
 Run **Inkling** or **Qwen4** on your own NVIDIA RTX GPU. The guided installer selects a Windows or Linux build, verifies the model files and creates shortcuts for a local OpenAI-compatible server. Each model has **512K** and **1M** context profiles, DFlash2 speculative decoding and optional vision.
 
-[Download v0.1.8.1](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.1.8.1) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release notes](docs/V018-RELEASE.md)
+[Download v0.1.8.2](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.1.8.2) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release notes](docs/V018-RELEASE.md)
 
-**New in [v0.1.8.1](docs/V0181-RELEASE.md)** — Qwen4 Low on 8 GB and Mid on 12 GB have [512K text presets](docs/V0181-RELEASE.md#512k-text-presets). Download the matching archive and run the preset directly. The guided installer below starts at 12 GB.
+**New in [v0.1.8.2](docs/V0182-RELEASE.md)** — Free R6 single-slot speed optimizations (RTX 3060 Low **99.2 / 144.8 tok/s** story/code, **1,534 tok/s** 10K prefill; RTX 4090 Mid **280.2 / 233.8 tok/s**, **5,883 tok/s** prefill), CUDA 13.3 prefill fix (native Windows 5090 10K prefill **7,879 / 8,008 tok/s**), and the **embedded WebUI restored** at `http://127.0.0.1:8080/`. The 8 GB Low and 12 GB Mid [512K text presets](docs/V0181-RELEASE.md#512k-text-presets) are also included.
 
 ## Choose a model
 
@@ -46,7 +46,7 @@ bash install-l0xre.sh
 
 ## Connect your app
 
-Leave the launcher running. Once the model loads, open [the model list](http://127.0.0.1:8080/v1/models) on the same machine. Set your client's base URL to `http://127.0.0.1:8080/v1` and use the `id` from `data[0]` as the model name.
+Leave the launcher running. Once the model loads, open the built-in WebUI at [http://127.0.0.1:8080/](http://127.0.0.1:8080/) (pass `-- --no-webui` to disable it), or check [the model list](http://127.0.0.1:8080/v1/models) on the same machine. Set your client's base URL to `http://127.0.0.1:8080/v1` and use the `id` from `data[0]` as the model name.
 
 [Send a first message](docs/API.md) or run the [Python connection check](examples/check_api.py) with `--chat`. If you changed ports, use that port throughout.
 
@@ -65,7 +65,7 @@ The first launch of another model can download new files. The two context sizes 
 
 ## Performance on a 12 GB GPU
 
-On an RTX 3060 running Linux, the v0.1.8.1 512K presets decoded **65.7 tokens/s for Low and 72.7 for Mid** on the narrative test. Low ran with 7,500 MiB available at launch to approximate the memory budget of an 8 GB desktop. [Full benchmark and limits](docs/BENCHMARKS.md)
+On an RTX 3060 running Linux, the v0.1.8.2 512K presets decoded **65.7 tokens/s for Low and 72.7 for Mid** on the narrative test. Low ran with 7,500 MiB available at launch to approximate the memory budget of an 8 GB desktop. [Full benchmark and limits](docs/BENCHMARKS.md)
 
 **Five out of five codes, over one million tokens, one RTX 3060.** Inkling 2 Mini Low QSA v4.1 and Qwen4 35B-A3B Low v2.1 each recovered all five codes in a separate synthetic request. [Compare the runs and download the results](docs/1M-RETRIEVAL.md) · [Check the answers interactively](https://l0xre.com/#retrieval)
 

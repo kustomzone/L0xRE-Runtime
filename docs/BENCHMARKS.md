@@ -1,5 +1,27 @@
 # L0xRE benchmarks
 
+## v0.1.8.2
+
+Free R6 single-slot runtime optimizations, CUDA 13.3 `top-k` prefill fix, and embedded WebUI. Z840 Linux 1M median decode rates (six measurements per workload, version and GPU) and 10,008-token prefill means (tokens/s):
+
+| GPU & OS | Model & Profile | Story decode (R4 → R6) | Code decode (R4 → R6) | 10K prefill (R4 → R6) |
+| --- | --- | ---: | ---: | ---: |
+| RTX 3060 12 GB (Linux) | Qwen4 Low v2.1 `1M` | 91.2 → **99.2** (+8.85%) | 133.9 → **144.8** (+8.11%) | 1,336 → **1,534** (+14.80%) |
+| RTX 4090 24 GB (Linux) | Qwen4 Mid `1M` | 273.5 → **280.2** (+2.45%) | 228.2 → **233.8** (+2.46%) | 5,559 → **5,883** (+5.83%) |
+
+RTX 5090 qualification (`v0.1.8.1 → v0.1.8.2`, two-request 238 + ~10K fresh wall time and 10K prefill tok/s):
+
+| Platform | Model | Wall s (before → after) | 10K prefill tok/s (before → after) |
+| --- | --- | ---: | ---: |
+| RTX 5090 (Linux WSL2) | Qwen4 Low `1M` | 4.913 → **4.134** (-15.9%) | 5,227 → **6,987** |
+| RTX 5090 (Linux WSL2) | Qwen4 Mid `1M` | 4.418 → 4.438 (+0.5%) | 6,293 → **6,957** |
+| RTX 5090 (Linux WSL2) | Inkling `1M` | 4.437 → **4.279** (-3.6%) | 4,690 → 4,590 |
+| RTX 5090 (Windows WDDM) | Qwen4 Low `1M` | 6.467 → **3.813** (-41.0%) | 3,335 → **7,879** |
+| RTX 5090 (Windows WDDM) | Qwen4 Mid `1M` | 6.383 → **4.048** (-36.6%) | 3,298 → **8,008** |
+| RTX 5090 (Windows WDDM) | Inkling `1M` | 4.418 → **3.682** (-16.7%) | 3,613 → **5,024** |
+
+[v0.1.8.2 release notes and limits](V0182-RELEASE.md)
+
 ## v0.1.8.1
 
 Linux RTX 3060, one 12 GB card, Qwen4-35B-A3B, DFlash2 depth three. Each 512K hybrid preset ran the canonical bench.sh with thinking disabled. The 14 measured requests include five narrative, five code, three fresh 10K prompts and one fresh 90K prompt. Wall time excludes server startup, calibration and warmups. Rates are tokens per second. VRAM is the peak change from the starting budget, sampled every 40 ms.
