@@ -6,10 +6,10 @@ Existing v0.1.8 and v0.1.8.1 model files work with this runtime. Stop the old se
 
 ## What changed
 
-- **Faster Qwen4 decode and prefill (Free R6):** Optimized four-token routed expert verification (`L0XRE_FREE_VERIFY_GEMV=1`) packs matching expert routes in a warp and completes the ordered eight-split FP32 reduction and Hadamard output transform in registers, paired with compact MoE prefill (`L0XRE_FREE_MOE_COMPACT=1`), GPU-resident DFlash2 hidden feature injection, fast cached prompt resume, and hugepage-backed mapped host KV on Linux. Arithmetic order is preserved.
+- **Faster Qwen4 decode and prefill (R6):** Optimized four-token routed expert verification packs matching expert routes in a warp and completes the ordered eight-split FP32 reduction and Hadamard output transform in registers, paired with compact MoE prefill, GPU-resident DFlash2 hidden feature injection, fast cached prompt resume, and hugepage-backed mapped host KV on Linux. Arithmetic order is preserved.
 - **CUDA 13.3 prefill fix:** Disabled the CCCL >= 3.2 per-row CPU `CUB DeviceTopK` fallback in `top-k.cu` that added tens of thousands of extra kernel launches and async memsets per prefill step, restoring batched deterministic selection. On native Windows RTX 5090, 10K prefill rose from 3,335 to 7,879 tok/s on Qwen4 Low and 3,298 to 8,008 tok/s on Qwen4 Mid.
 - **Embedded WebUI restored:** Built-in WebUI assets (302 pre-gzipped assets) are embedded directly into `llama-server-impl` across all six archives and enabled by default in all eight profiles. Open `http://127.0.0.1:8080/` once the server is ready, or pass `-- --no-webui` for API-only headless serving.
-- **Single-slot Free runtime:** The Free build enforces one generation slot (`-np 1`) and disables continuous batching (`-np > 1` is rejected at startup) so single-user speed paths remain isolated from concurrent multi-slot deployments.
+- **Single-slot runtime:** Enforces one generation slot (`-np 1`) and disables continuous batching (`-np > 1` is rejected at startup) for focused single-user throughput.
 
 ## Measured speeds
 

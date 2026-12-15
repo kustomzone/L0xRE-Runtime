@@ -4,7 +4,7 @@ Run **Inkling** or **Qwen4** on your own NVIDIA RTX GPU. The guided installer se
 
 [Download v0.1.8.2](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.1.8.2) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release notes](docs/V018-RELEASE.md)
 
-**New in [v0.1.8.2](docs/V0182-RELEASE.md)** — Free R6 single-slot speed optimizations (RTX 3060 Low **99.2 / 144.8 tok/s** story/code, **1,534 tok/s** 10K prefill; RTX 4090 Mid **280.2 / 233.8 tok/s**, **5,883 tok/s** prefill), CUDA 13.3 prefill fix (native Windows 5090 10K prefill **7,879 / 8,008 tok/s**), and the **embedded WebUI restored** at `http://127.0.0.1:8080/`. The 8 GB Low and 12 GB Mid [512K text presets](docs/V0181-RELEASE.md#512k-text-presets) are also included.
+**New in [v0.1.8.2](docs/V0182-RELEASE.md)** — R6 single-slot speed optimizations (RTX 3060 Low **99.2 / 144.8 tok/s** story/code, **1,534 tok/s** 10K prefill; RTX 4090 Mid **280.2 / 233.8 tok/s**, **5,883 tok/s** prefill), CUDA 13.3 prefill fix (native Windows 5090 10K prefill **7,879 / 8,008 tok/s**), and the **embedded WebUI restored** at `http://127.0.0.1:8080/`. The 8 GB Low and 12 GB Mid [512K text presets](docs/V0181-RELEASE.md#512k-text-presets) are also included.
 
 ## Choose a model
 
