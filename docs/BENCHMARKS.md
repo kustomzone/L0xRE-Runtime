@@ -1,5 +1,33 @@
 # L0xRE benchmarks
 
+## v0.2.1
+
+Measured with the published v0.2.0 package against v0.2.1, each through its own launcher on Linux: sampled essay and code prompts, 5 seeds, two starts of each version. The percentages compare the time per drafted round, essay / code. RTX 3060 at 212 W, RTX 4090 at 300 W. — means not measured.
+
+| GPU | Profile | Decode, essay / code (t/s) | Against v0.2.0, short prompt | Against v0.2.0, after 20K tokens | 10K prompt (t/s) | Peak MiB |
+|---|---|---:|---:|---:|---:|---:|
+| RTX 5090 | `qwen4-1m` | 273 / 428 | +40% / +50% | +62% / +63% | 6,283 | 11,878 |
+| RTX 5090 | `qwen4-mid-1m` | 268 / 414 | +41% / +62% | +40% / +46% | 6,329 | 15,012 |
+| RTX 5090 | `inkling-1m` | 207 / 309 | +38% / +49% | +38% / +44% | 4,497 | 11,278 |
+| RTX 5090 | `glimmer-low` | 178 / 268 | +33% / +35% | +51% / +50% | — | 12,128 |
+| RTX 5090 | `glimmer-mid` | 175 / 262 | +25% / +25% | +34% / +33% | — | 15,142 |
+| RTX 5090 | `qwen38-mid` | 173 / 288 | +35% / +32% | 2.9x | — | 16,060 |
+| RTX 4090 | `qwen4-1m` | 217 / 327 | +24% / +29% | +44% / +46% | 6,716 | 11,766 |
+| RTX 4090 | `qwen4-mid-1m` | 228 / 312 | +26% / +28% | — | 6,731 | 14,680 |
+| RTX 4090 | `inkling-1m` | 160 / 243 | +26% / +29% | +21% / +24% | 4,006 | 11,138 |
+| RTX 4090 | `glimmer-low` | 133 / 203 | +24% / +26% | +37% / +37% | 2,410 | 11,918 |
+| RTX 4090 | `glimmer-mid` | 121 / 186 | +18% / +21% | +26% / +27% | 2,401 | 14,934 |
+| RTX 4090 | `qwen38-mid` | 118 / 205 | +6% / +6% | 2.5x | 2,760 | 15,870 |
+| RTX 3060 | `qwen4-1m` | 125 / 178 | +13% / +15% | +21% / +22% | 1,975 | 11,375 |
+| RTX 3060 | `qwen4-mid-12gb` | 105 / 150 | +11% / +14% | — | — | 10,165 |
+| RTX 3060 | `qwen4-reduced-12gb` | 114 / 161 | +12% / +15% | — | — | 10,227 |
+| RTX 3060 | `qwen4-8gb` | 88 / 118 | +9% / +10% | — | — | 5,871 |
+| RTX 3060 | `inkling-1m` | 78 / 131 | +31% / +30% | +26% / +24% | 953 | 10,757 |
+| RTX 3060 | `glimmer-low` | 48 / 74 | +5% / +5% | +12% / +12% | 863 | 11,437 |
+| RTX 3060 | `qwen38-low` | 53 / 100 | +1% / +1% | +65% / +64% | 855 | 11,449 |
+
+[v0.2.1 release notes and limits](V021-RELEASE.md) · [v0.2.0 measurements](V020-RELEASE.md#measured-speeds-real-text-benchsh-pp--16-seed-decode)
+
 ## v0.1.8.2
 
 R6 single-slot runtime optimizations, CUDA 13.3 `top-k` prefill fix, and embedded WebUI. Z840 Linux 1M median decode rates (six measurements per workload, version and GPU) and 10,008-token prefill means (tokens/s):
