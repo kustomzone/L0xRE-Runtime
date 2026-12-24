@@ -3,14 +3,14 @@
   "packages": {
     "linux": {
       "sm86": {
-        "filename": "L0xRE-v0.2.1-linux-sm86.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.1/L0xRE-v0.2.1-linux-sm86.tar.zst",
-        "sha256": "5a1d8669d316569ac51d8bbc23600ec50b8c9b05bcd8dfaab95ae51c53cff1a9",
-        "bytes": 469009339,
+        "filename": "L0xRE-v0.2.2-linux-sm86.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-linux-sm86.tar.zst",
+        "sha256": "5326d4e29eec1738c73dd37eb881e05d1b104f9189c5288d81022ea933ecc37f",
+        "bytes": 469179787,
         "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.1 unified L0xRE-next runtime (298102b4f57f, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -398,10 +398,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -409,6 +409,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "glimmer-mid": [
@@ -421,10 +428,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -432,6 +439,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "qwen38-low": [
@@ -486,21 +500,21 @@
           "NVIDIA GeForce RTX 3060"
         ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.1 linux sm86 inference + embedded WebUI on RTX 3060",
+        "validation_scope": "v0.2.2 linux sm86 inference + embedded WebUI on RTX 3060",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.1",
-        "artifact_build_commit": "298102b4f57f615f784910b4618c11532e906c02",
-        "manifest_sha256": "2089274d17ace010afbaf30463e0a2755b7414815dddf760a74d24b7b57fa046"
+        "artifact_build_tag": "l0xre-v0.2.2",
+        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
+        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
       },
       "sm89": {
-        "filename": "L0xRE-v0.2.1-linux-sm89.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.1/L0xRE-v0.2.1-linux-sm89.tar.zst",
-        "sha256": "51a4112a18f16d161c08199e0b5d386affa143878e06493c832919cf3dd2305e",
-        "bytes": 468659390,
+        "filename": "L0xRE-v0.2.2-linux-sm89.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-linux-sm89.tar.zst",
+        "sha256": "6e9f5ad41d26083a396cf62cd919717f8edf96b67f5123d64aab95ea649d007a",
+        "bytes": 468548774,
         "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.1 unified L0xRE-next runtime (298102b4f57f, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -888,10 +902,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -899,6 +913,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "glimmer-mid": [
@@ -911,10 +932,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -922,6 +943,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "qwen38-low": [
@@ -976,21 +1004,21 @@
           "NVIDIA GeForce RTX 4090"
         ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.1 linux sm89 inference + embedded WebUI on RTX 4090",
+        "validation_scope": "v0.2.2 linux sm89 inference + embedded WebUI on RTX 4090",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.1",
-        "artifact_build_commit": "298102b4f57f615f784910b4618c11532e906c02",
-        "manifest_sha256": "2089274d17ace010afbaf30463e0a2755b7414815dddf760a74d24b7b57fa046"
+        "artifact_build_tag": "l0xre-v0.2.2",
+        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
+        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
       },
       "sm120": {
-        "filename": "L0xRE-v0.2.1-linux-sm120.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.1/L0xRE-v0.2.1-linux-sm120.tar.zst",
-        "sha256": "38344674ea3add079e132e6e542deef0ab8cf3c21e974f1b2d08149968da74a9",
-        "bytes": 472531530,
+        "filename": "L0xRE-v0.2.2-linux-sm120.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-linux-sm120.tar.zst",
+        "sha256": "8561cdad3d01c8f9caa5afd7d8ba831be7c9458819489cbba3672ba830ebb483",
+        "bytes": 472740304,
         "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.1 unified L0xRE-next runtime (298102b4f57f, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -1378,10 +1406,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -1389,6 +1417,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "glimmer-mid": [
@@ -1401,10 +1436,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -1412,6 +1447,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "qwen38-low": [
@@ -1466,23 +1508,23 @@
           "NVIDIA GeForce RTX 5090"
         ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.1 linux sm120 WSL2 inference + embedded WebUI on RTX 5090",
+        "validation_scope": "v0.2.2 linux sm120 WSL2 inference + embedded WebUI on RTX 5090",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.1",
-        "artifact_build_commit": "298102b4f57f615f784910b4618c11532e906c02",
-        "manifest_sha256": "2089274d17ace010afbaf30463e0a2755b7414815dddf760a74d24b7b57fa046"
+        "artifact_build_tag": "l0xre-v0.2.2",
+        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
+        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
       }
     },
     "windows": {
       "sm86": {
-        "filename": "L0xRE-v0.2.1-windows-sm86.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.1/L0xRE-v0.2.1-windows-sm86.zip",
-        "sha256": "df2189bc0ef7390474e6a927cdf27b5ad838c6a1f98859897df89c56a9b3edab",
-        "bytes": 436281116,
+        "filename": "L0xRE-v0.2.2-windows-sm86.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-windows-sm86.zip",
+        "sha256": "270d4218003809a8717b73abbf14c832a9f66bcd0c921ae0efd38c9e806a71a7",
+        "bytes": 436362308,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.1 unified L0xRE-next runtime (298102b4f57f, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -1870,10 +1912,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -1881,6 +1923,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "glimmer-mid": [
@@ -1893,10 +1942,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -1904,6 +1953,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "qwen38-low": [
@@ -1956,21 +2012,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.1 windows sm86 archive, cubin, embedded WebUI and Windows executable checked, native GPU inference pending",
+        "validation_scope": "v0.2.2 windows sm86 archive, cubin, embedded WebUI and Windows executable checked, native GPU inference pending",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.1",
-        "artifact_build_commit": "298102b4f57f615f784910b4618c11532e906c02",
-        "manifest_sha256": "2089274d17ace010afbaf30463e0a2755b7414815dddf760a74d24b7b57fa046"
+        "artifact_build_tag": "l0xre-v0.2.2",
+        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
+        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
       },
       "sm89": {
-        "filename": "L0xRE-v0.2.1-windows-sm89.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.1/L0xRE-v0.2.1-windows-sm89.zip",
-        "sha256": "40521aacd8663f3173ec6f8faeee5d4f3ccc6702108cc101654ef7869a239d1f",
-        "bytes": 436465451,
+        "filename": "L0xRE-v0.2.2-windows-sm89.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-windows-sm89.zip",
+        "sha256": "538e08c8a41118bfead1c9bc5b1245229a5900df5c63d8f177fe32e3bccf3eb2",
+        "bytes": 436548818,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.1 unified L0xRE-next runtime (298102b4f57f, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -2358,10 +2414,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -2369,6 +2425,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "glimmer-mid": [
@@ -2381,10 +2444,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -2392,6 +2455,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "qwen38-low": [
@@ -2444,21 +2514,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.1 windows sm89 archive, cubin, embedded WebUI and Windows executable checked, native GPU inference pending",
+        "validation_scope": "v0.2.2 windows sm89 archive, cubin, embedded WebUI and Windows executable checked, native GPU inference pending",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.1",
-        "artifact_build_commit": "298102b4f57f615f784910b4618c11532e906c02",
-        "manifest_sha256": "2089274d17ace010afbaf30463e0a2755b7414815dddf760a74d24b7b57fa046"
+        "artifact_build_tag": "l0xre-v0.2.2",
+        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
+        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
       },
       "sm120": {
-        "filename": "L0xRE-v0.2.1-windows-sm120.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.1/L0xRE-v0.2.1-windows-sm120.zip",
-        "sha256": "16690638c078e12bdf1bf372ad25f2ff716a3908ee2454cdba541ffc9fef76d4",
-        "bytes": 473415402,
+        "filename": "L0xRE-v0.2.2-windows-sm120.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-windows-sm120.zip",
+        "sha256": "2f2ee9856bece37f9cbf5a05f718433c31d8e3f95cb4d74284c43748b94fe046",
+        "bytes": 473570061,
         "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.1 unified L0xRE-next runtime (298102b4f57f, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -2846,10 +2916,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -2857,6 +2927,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/a5b5fb810618aa759e2287ed268468b3ee848c0f/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/20d07e55060f3633659336c066b6f8851f9764f9/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "glimmer-mid": [
@@ -2869,10 +2946,10 @@
             },
             {
               "key": "draft",
-              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-              "bytes": 1883980192,
-              "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+              "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+              "bytes": 1780146592,
+              "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf"
             },
             {
               "key": "mmproj",
@@ -2880,6 +2957,13 @@
               "bytes": 1664293760,
               "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
               "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/97ef1b8f3f02f23a509836b38abf14c877977e02/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+            },
+            {
+              "key": "draft_head",
+              "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
+              "bytes": 65005792,
+              "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/d88c1876944cd430e6652a8ab6fd569c65837fdd/draft-head-Muse-Glimmer-1.5-30B.gguf"
             }
           ],
           "qwen38-low": [
@@ -2934,11 +3018,11 @@
           "NVIDIA GeForce RTX 5090"
         ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.1 windows sm120 inference + embedded WebUI on RTX 5090",
+        "validation_scope": "v0.2.2 windows sm120 inference + embedded WebUI on RTX 5090",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.1",
-        "artifact_build_commit": "298102b4f57f615f784910b4618c11532e906c02",
-        "manifest_sha256": "2089274d17ace010afbaf30463e0a2755b7414815dddf760a74d24b7b57fa046"
+        "artifact_build_tag": "l0xre-v0.2.2",
+        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
+        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
       }
     }
   },
@@ -2985,8 +3069,8 @@
     ],
     "minimum_vram_mib_per_gpu": 12000
   },
-  "release": "l0xre-v0.2.1",
-  "release_source_commit": "298102b4f57f615f784910b4618c11532e906c02",
+  "release": "l0xre-v0.2.2",
+  "release_source_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
   "measured_platforms": [
     "linux/sm86/12gb",
     "linux/sm89/12gb",

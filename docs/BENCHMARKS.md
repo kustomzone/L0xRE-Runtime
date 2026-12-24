@@ -1,5 +1,36 @@
 # L0xRE benchmarks
 
+## v0.2.2
+
+Tokens per second, essay / code, short prompts, one user. Published v0.2.1 package against v0.2.2 on Linux, sampled at temperature 0.6.
+
+| GPU | Profile | v0.2.1 | v0.2.2 | Change | Time per drafted round | Seeds |
+|---|---|---:|---:|---:|---:|---:|
+| RTX 3060 | `glimmer-low` | 47.8 / 72.4 | 62.3 / 90.2 | +30% / +25% | 55.9 → 46.5 ms | 12 |
+| RTX 3060 | `qwen38-low` | 50.2 / 96.1 | 60.6 / 106.6 | +21% / +11% | 57.9 → 50.8 ms | 5 |
+| RTX 4090 | `glimmer-low` | 130 / 212 | 156 / 228 | +20% / +8% | 20.2 → 18.7 ms | 12 |
+| RTX 4090 | `glimmer-mid` | 122 / 187 | 131 / 195 | +8% / +4% | 22.6 → 21.6 ms | 12 |
+| RTX 5090 | `glimmer-low` | 170 / 271 | 200 / 301 | +17% / +11% | 15.4 → 14.4 ms | 8 |
+| RTX 5090 | `glimmer-mid` | 170 / 271 | 193 / 289 | +13% / +7% | 15.8 → 15.1 ms | 8 |
+
+t/s depends on how many drafted tokens the text accepts, so single runs vary by several percent. Qwen4, Inkling and Qwen3.8 Mid keep their v0.2.1 speeds: none was slower than our 2% limit in repeated runs.
+
+### After a prompt of 83,000 tokens
+
+| GPU | Profile | Prompt, t/s | Time per drafted round | Peak MiB |
+|---|---|---:|---:|---:|
+| RTX 3060 | `glimmer-low` | 933 → 1,063 | 61.3 → 51.9 ms | 11,469 → 11,421 |
+| RTX 3060 | `glimmer-low --low-vram on` | 933 → 938 | 61.3 → 52.8 ms | 11,469 → **11,175** |
+| RTX 4090 | `glimmer-low` | 2,443 → 4,008 | 24.8 → 22.3 ms | 12,412 |
+| RTX 4090 | `glimmer-mid` | 2,429 → 4,016 | 25.0 → 25.2 ms | 15,004 → 15,432 |
+| RTX 4090, 16 GB settings | `glimmer-mid` | 2,429 → 3,448 | 25.0 → 24.7 ms | 15,004 → 15,032 |
+| RTX 5090 | `glimmer-low` | 3,324 → 4,441 | 18.0 → 17.0 ms | 12,160 → 12,644 |
+| RTX 5090 | `glimmer-mid` | 3,228 → 4,751 | 18.0 → 18.2 ms | 15,230 → 15,664 |
+
+`qwen38-low` on the RTX 3060, 89,000 tokens: 68.0 → 62.5 ms per round, prompt speed and memory unchanged.
+
+[v0.2.2 release notes and limits](V022-RELEASE.md)
+
 ## v0.2.1
 
 Measured with the published v0.2.0 package against v0.2.1, each through its own launcher on Linux: sampled essay and code prompts, 5 seeds, two starts of each version. The percentages compare the time per drafted round, essay / code. RTX 3060 at 212 W, RTX 4090 at 300 W. — means not measured.

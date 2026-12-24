@@ -1,4 +1,4 @@
-# L0xRE v0.2.0 pinned model artifacts
+# L0xRE v0.2.2 pinned model artifacts
 # YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA @ 1e60aaf3b34e5523543c5bccfa61ea881adf2bd5
 b7856476756148e38faceedd0f5a3166609816474558232d42ddf8f8d70a0743  L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf
 fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d  Inkling-2-Mini-DFlash2-Q6_K.gguf
@@ -40,3 +40,11 @@ f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2  dflash-Muse-Gl
 caffb2d824477cb9562bf7cb797d6dcd6676fa6e66c697aaacde8cd4025277ea  L0xRE-Qwen3.8-27B-Mid-QSA.gguf
 1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd  Qwen3.8-27B-DFlash2-Q4_K_M.gguf
 2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb  mmproj-Qwen3.8-27B-Q8_0.gguf
+
+# YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA @ 20d07e55060f3633659336c066b6f8851f9764f9 (added for v0.2.2, replaces the draft above)
+4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853  dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf
+22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3  draft-head-Muse-Glimmer-1.5-30B.gguf
+
+# YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA @ d88c1876944cd430e6652a8ab6fd569c65837fdd (added for v0.2.2, replaces the draft above)
+4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853  dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf
+22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3  draft-head-Muse-Glimmer-1.5-30B.gguf
