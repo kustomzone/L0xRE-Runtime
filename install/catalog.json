@@ -3,14 +3,14 @@
   "packages": {
     "linux": {
       "sm86": {
-        "filename": "L0xRE-v0.2.2-linux-sm86.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-linux-sm86.tar.zst",
-        "sha256": "5326d4e29eec1738c73dd37eb881e05d1b104f9189c5288d81022ea933ecc37f",
-        "bytes": 469179787,
+        "filename": "L0xRE-v0.2.3-linux-sm86.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.3/L0xRE-v0.2.3-linux-sm86.tar.zst",
+        "sha256": "c3bad177479811778118a042ad9e0c887d4447fc80b147f11f662f1608a14900",
+        "bytes": 469157193,
         "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.3 unified L0xRE-next runtime (4ad5230a9a75, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -500,21 +500,21 @@
           "NVIDIA GeForce RTX 3060"
         ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.2 linux sm86 inference + embedded WebUI on RTX 3060",
+        "validation_scope": "v0.2.3 linux sm86 inference + embedded WebUI on RTX 3060",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.2",
-        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
-        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
+        "artifact_build_tag": "l0xre-v0.2.3",
+        "artifact_build_commit": "4ad5230a9a75ebfbed69437310751e84ac12fd42",
+        "manifest_sha256": "78f554b14727058db7c61ac754e6988ab9251f5600b381f2192179d6b8dc683f"
       },
       "sm89": {
-        "filename": "L0xRE-v0.2.2-linux-sm89.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-linux-sm89.tar.zst",
-        "sha256": "6e9f5ad41d26083a396cf62cd919717f8edf96b67f5123d64aab95ea649d007a",
-        "bytes": 468548774,
+        "filename": "L0xRE-v0.2.3-linux-sm89.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.3/L0xRE-v0.2.3-linux-sm89.tar.zst",
+        "sha256": "9d011cc8e624937aa319d4c723724802994f31d6452ce9acd5e70684f5ef7b75",
+        "bytes": 468542662,
         "status": "certified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.3 unified L0xRE-next runtime (4ad5230a9a75, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -1004,21 +1004,21 @@
           "NVIDIA GeForce RTX 4090"
         ],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.2 linux sm89 inference + embedded WebUI on RTX 4090",
+        "validation_scope": "v0.2.3 linux sm89 inference + embedded WebUI on RTX 4090",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.2",
-        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
-        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
+        "artifact_build_tag": "l0xre-v0.2.3",
+        "artifact_build_commit": "4ad5230a9a75ebfbed69437310751e84ac12fd42",
+        "manifest_sha256": "78f554b14727058db7c61ac754e6988ab9251f5600b381f2192179d6b8dc683f"
       },
       "sm120": {
-        "filename": "L0xRE-v0.2.2-linux-sm120.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-linux-sm120.tar.zst",
-        "sha256": "8561cdad3d01c8f9caa5afd7d8ba831be7c9458819489cbba3672ba830ebb483",
-        "bytes": 472740304,
-        "status": "certified",
+        "filename": "L0xRE-v0.2.3-linux-sm120.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.3/L0xRE-v0.2.3-linux-sm120.tar.zst",
+        "sha256": "19b88505a09b2e5ea3980017dfad5bc116325de4ee33f75e07f0663cdc03b60d",
+        "bytes": 472749318,
+        "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.3 unified L0xRE-next runtime (4ad5230a9a75, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -1504,27 +1504,25 @@
           ]
         },
         "certified_gpu_name_contains": "",
-        "certified_gpu_names": [
-          "NVIDIA GeForce RTX 5090"
-        ],
+        "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.2 linux sm120 WSL2 inference + embedded WebUI on RTX 5090",
+        "validation_scope": "v0.2.3 linux sm120 archive, cubin and launcher checked, GPU inference pending (v0.2.2 ran on RTX 5090)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.2",
-        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
-        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
+        "artifact_build_tag": "l0xre-v0.2.3",
+        "artifact_build_commit": "4ad5230a9a75ebfbed69437310751e84ac12fd42",
+        "manifest_sha256": "78f554b14727058db7c61ac754e6988ab9251f5600b381f2192179d6b8dc683f"
       }
     },
     "windows": {
       "sm86": {
-        "filename": "L0xRE-v0.2.2-windows-sm86.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-windows-sm86.zip",
-        "sha256": "270d4218003809a8717b73abbf14c832a9f66bcd0c921ae0efd38c9e806a71a7",
-        "bytes": 436362308,
+        "filename": "L0xRE-v0.2.3-windows-sm86.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.3/L0xRE-v0.2.3-windows-sm86.zip",
+        "sha256": "1dfa9bda169672818cd77ea35ab3bfceda5cb03c4c04f4b8be414dc1a1cc660e",
+        "bytes": 436362309,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.3 unified L0xRE-next runtime (4ad5230a9a75, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -2012,21 +2010,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.2 windows sm86 archive, cubin, embedded WebUI and Windows executable checked, native GPU inference pending",
+        "validation_scope": "v0.2.3 windows sm86 archive, cubin, embedded WebUI and Windows executable checked, native GPU inference pending",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.2",
-        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
-        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
+        "artifact_build_tag": "l0xre-v0.2.3",
+        "artifact_build_commit": "4ad5230a9a75ebfbed69437310751e84ac12fd42",
+        "manifest_sha256": "78f554b14727058db7c61ac754e6988ab9251f5600b381f2192179d6b8dc683f"
       },
       "sm89": {
-        "filename": "L0xRE-v0.2.2-windows-sm89.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-windows-sm89.zip",
-        "sha256": "538e08c8a41118bfead1c9bc5b1245229a5900df5c63d8f177fe32e3bccf3eb2",
-        "bytes": 436548818,
+        "filename": "L0xRE-v0.2.3-windows-sm89.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.3/L0xRE-v0.2.3-windows-sm89.zip",
+        "sha256": "6673ac8ada9b9becdf89194684a5eda326fc66d6fca50ed67592ffe35b8f8dad",
+        "bytes": 436548806,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.3 unified L0xRE-next runtime (4ad5230a9a75, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -2514,21 +2512,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.2 windows sm89 archive, cubin, embedded WebUI and Windows executable checked, native GPU inference pending",
+        "validation_scope": "v0.2.3 windows sm89 archive, cubin, embedded WebUI and Windows executable checked, native GPU inference pending",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.2",
-        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
-        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
+        "artifact_build_tag": "l0xre-v0.2.3",
+        "artifact_build_commit": "4ad5230a9a75ebfbed69437310751e84ac12fd42",
+        "manifest_sha256": "78f554b14727058db7c61ac754e6988ab9251f5600b381f2192179d6b8dc683f"
       },
       "sm120": {
-        "filename": "L0xRE-v0.2.2-windows-sm120.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.2/L0xRE-v0.2.2-windows-sm120.zip",
-        "sha256": "2f2ee9856bece37f9cbf5a05f718433c31d8e3f95cb4d74284c43748b94fe046",
-        "bytes": 473570061,
-        "status": "certified",
+        "filename": "L0xRE-v0.2.3-windows-sm120.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.2.3/L0xRE-v0.2.3-windows-sm120.zip",
+        "sha256": "fbba5575e7b001d76a5a0a7b47027c957ef59af6f9273367832cc6f65084a975",
+        "bytes": 473550613,
+        "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.2.2 unified L0xRE-next runtime (b330d0aed466, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
+        "profile": "v0.2.3 unified L0xRE-next runtime (4ad5230a9a75, l0xre-kv bb77b2c3): Inkling V4.1, Qwen4 Low/Mid (incl. 8GB/12GB hybrid), Muse Glimmer 1.5 Low/Mid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, on-demand vision + CPU fallback, and 12GB/16GB display headroom",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -3014,15 +3012,13 @@
           ]
         },
         "certified_gpu_name_contains": "",
-        "certified_gpu_names": [
-          "NVIDIA GeForce RTX 5090"
-        ],
+        "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.2.2 windows sm120 inference + embedded WebUI on RTX 5090",
+        "validation_scope": "v0.2.3 windows sm120 archive, cubin and launcher checked, GPU inference pending (v0.2.2 ran on RTX 5090)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.2.2",
-        "artifact_build_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
-        "manifest_sha256": "5460acc7cacc8dbe557cc15e7e15d359d83186cfcd30d4f59663c884395e2c5e"
+        "artifact_build_tag": "l0xre-v0.2.3",
+        "artifact_build_commit": "4ad5230a9a75ebfbed69437310751e84ac12fd42",
+        "manifest_sha256": "78f554b14727058db7c61ac754e6988ab9251f5600b381f2192179d6b8dc683f"
       }
     }
   },
@@ -3069,8 +3065,8 @@
     ],
     "minimum_vram_mib_per_gpu": 12000
   },
-  "release": "l0xre-v0.2.2",
-  "release_source_commit": "b330d0aed4664d1ed2140e6bc63dddb4ed83ef80",
+  "release": "l0xre-v0.2.3",
+  "release_source_commit": "4ad5230a9a75ebfbed69437310751e84ac12fd42",
   "measured_platforms": [
     "linux/sm86/12gb",
     "linux/sm89/12gb",

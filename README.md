@@ -2,7 +2,9 @@
 
 Run **Inkling**, **Qwen4**, **Muse Glimmer 1.5**, and **Qwen3.8 27B** on your own NVIDIA RTX GPU. The guided installer selects a self-contained Windows or Linux build (CUDA 13.3 and compiler runtimes bundled), verifies the model files, and creates shortcuts for a local OpenAI-compatible server with embedded WebUI, DFlash2 speculative decoding, and on-demand vision.
 
-[Download v0.2.2](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.2.2) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.2.2 Release notes](docs/V022-RELEASE.md)
+[Download v0.2.3](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.2.3) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.2.3 Release notes](docs/V023-RELEASE.md)
+
+**[v0.2.3](docs/V023-RELEASE.md) fixes two crashes with several users.** On v0.2.2, two or more users with long prompts could stop a Glimmer server. If you run v0.2.2, update. Speeds and model files are unchanged, and four users now fit on an RTX 3060 with `--low-vram on -- -np 4`.
 
 **New in [v0.2.2](docs/V022-RELEASE.md): faster Muse Glimmer 1.5 on every card, and a setting that keeps Glimmer Low near 11 GB.** Against v0.2.1:
 

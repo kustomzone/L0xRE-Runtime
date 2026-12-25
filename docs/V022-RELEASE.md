@@ -1,5 +1,7 @@
 # L0xRE-NEXT v0.2.2 release notes
 
+> **Known problem:** with two or more users on long prompts, a Glimmer server can crash. It is fixed in [v0.2.3](V023-RELEASE.md).
+
 [Download](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.2.2) · [v0.2.1 release notes](V021-RELEASE.md) · [Installer](../install/README.md)
 
 A speed and memory update for Muse Glimmer 1.5, plus faster decoding for Qwen3.8 Low on RTX 30 cards. Same commands as v0.2.1: replace the old folder with the new one.

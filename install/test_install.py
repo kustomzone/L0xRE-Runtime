@@ -420,12 +420,12 @@ class IntegrationTests(unittest.TestCase):
 
 class PublishedV011CatalogTests(unittest.TestCase):
     def test_live_routes_cover_supported_presets_without_certifying_other_cards(self):
-        # v0.1.8.1 Linux hardware coverage is per tested GPU, including the 4090.
+        # Linux hardware coverage is per tested GPU. The v0.2.3 RTX 50 archive has not run on the RTX 5090 yet, so it carries no mark.
         cards = [('sm86', 'NVIDIA GeForce RTX 3060', True),
                  ('sm86', 'NVIDIA GeForce RTX 3090', False),
                  ('sm89', 'NVIDIA GeForce RTX 4090', True),
                  ('sm89', 'NVIDIA GeForce RTX 4070 Ti', False),
-                 ('sm120', 'NVIDIA GeForce RTX 5090', True),
+                 ('sm120', 'NVIDIA GeForce RTX 5090', False),
                  ('sm120', 'NVIDIA GeForce RTX 5060 Ti', False)]
         for arch, name, qualified in cards:
             for memory in [12288, 16384, 32768]:
