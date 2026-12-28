@@ -2,7 +2,9 @@
 
 Run **Inkling**, **Qwen4**, **Muse Glimmer 1.5**, and **Qwen3.8 27B** on your own NVIDIA RTX GPU. The guided installer selects a self-contained Windows or Linux build (CUDA 13.3 and compiler runtimes bundled), verifies the model files, and creates shortcuts for a local OpenAI-compatible server with embedded WebUI, DFlash2 speculative decoding, and on-demand vision.
 
-[Download v0.2.3](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.2.3) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.2.3 Release notes](docs/V023-RELEASE.md)
+[Download v0.3.0](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.0) · [User guide](docs/README.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.3.0 Release notes](docs/V030-RELEASE.md)
+
+**New in [v0.3.0](docs/V030-RELEASE.md): Muse Glimmer 1.5 30B V2 (`glimmer-low`, `glimmer-mid`, and new `glimmer-high`), fan-out & multi-user serving by default on 24 GB+ GPUs (`--fanout N`, `--serve N`), fractional half-bit + INT8-folded ESCHA kernels, three-tier correctness fixes, and experimental host-backed sparse KV for ordinary GGUFs.** Updated Qwen4 V3/V4 quants are held back for a follow-up release; existing Qwen4 v2.1 / Mid profiles remain active with all v0.3.0 runtime improvements.
 
 **[v0.2.3](docs/V023-RELEASE.md) fixes two crashes with several users.** On v0.2.2, two or more users with long prompts could stop a Glimmer server. If you run v0.2.2, update. Speeds and model files are unchanged, and four users now fit on an RTX 3060 with `--low-vram on -- -np 4`.
 
@@ -26,8 +28,8 @@ Run **Inkling**, **Qwen4**, **Muse Glimmer 1.5**, and **Qwen3.8 27B** on your ow
 Starting in `v0.2.0`, L0xRE ships from the cleaned-up `l0xre-next` architecture built directly on upstream `llama.cpp` (`6a72ead8115d`):
 
 - **Thin marked hooks:** Every edit to an upstream-owned file carries an `L0XRE-HOOK(<topic>)` marker (≤ 20 added lines per hunk), eliminating monolithic fork drift and making weekly upstream rebases routine.
-- **Ratchet-only hook-budget ledger:** Upstream additions are tracked per file in `l0xre/hook-budget.json` and only shrink — **4,755 added lines across 77 upstream files** in v0.2.2.
-- **Owned directories & clean-room KV:** Core runtime logic lives in `src/l0xre/`, `tools/server/l0xre/`, `ggml/src/ggml-cuda/exl3/`, and the pinned clean-room `l0xre-kv` library (`bb77b2c3160fbf428b807e6b91555404e66bd4b2`).
+- **Ratchet-only hook-budget ledger:** Upstream additions are tracked per file in `l0xre/hook-budget.json` and only shrink — **4,438 added lines across 80 upstream files** in v0.3.0.
+- **Owned directories & clean-room KV:** Core runtime logic lives in `src/l0xre/`, `tools/server/l0xre/`, `ggml/src/ggml-cuda/exl3/`, and the pinned clean-room `l0xre-kv` library (`9c7591c31bf0cb9683385aab52b65bc8e0f3a0da`).
 - **Mechanical gates (G0–G5):** Every change passes hook/ownership audit (G0), pinned CUDA build receipt (G1), unit/behavior `ctest` suite (G2), stock upstream + real-model parity (G3), and multi-GPU VRAM/speed qualification (G4–G5).
 
 See [docs/V020-RELEASE.md](docs/V020-RELEASE.md) for full details.
@@ -41,9 +43,9 @@ Start with **Inkling** for the smallest download. Pass `--profile <name>` on Lin
 | [Inkling V4.1](https://huggingface.co/YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA) | Low QSA v4.1 | First install, 12 GB VRAM (`10,757 MiB`) | 11.00 GB | `inkling-1m` (default), `inkling-512k` |
 | [Qwen4 Low v2.1](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1) | Low v2.1 | 8 GB hybrid / 12 GB (`6,051–11,375 MiB`) | 27.27 GB | `qwen4-1m`, `qwen4-512k`, `qwen4-reduced-12gb`, `qwen4-8gb` |
 | [Qwen4 Mid](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid) | Mid | 12 GB hybrid / 16 GB (`10,351–14,680 MiB`) | 30.57 GB | `qwen4-mid-1m`, `qwen4-mid-512k`, `qwen4-mid-12gb` |
-| [Muse Glimmer 1.5 Low](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA) | Low QSA | 12 GB VRAM (`11,481 MiB`, or `11,225 MiB` with `--low-vram on`) | 14.09 GB | `glimmer-low` |
-| [Muse Glimmer 1.5 Mid](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA) | Mid 16GB QSA | 16 GB (`15,032 MiB`, 1,352 MiB headroom) / 24 GB+ | 17.05 GB | `glimmer-mid` |
-| [Muse Glimmer 1.5 SweetSpot](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-SweetSpot-QSA) | SweetSpot QSA | 24 GB+ GPUs (higher-precision weights) | 19.69 GB | manual / 24 GB+ |
+| [Muse Glimmer 1.5 V2 Low](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA) | V2 Low QSA | 12 GB VRAM (`8.98 GiB` GPU trunk+head; Club 3090 `134/150` low, `133/150` xhigh) | 14.26 GB | `glimmer-low` |
+| [Muse Glimmer 1.5 V2 Mid](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA) | V2 Mid QSA | 16 GB+ (`12.92 GiB` GPU trunk+head; WT2 KLD `0.0109`, Top-1 `95.93%`) | 18.48 GB | `glimmer-mid` |
+| [Muse Glimmer 1.5 V2 High](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-SweetSpot-QSA) | V2 High QSA | 24 GB+ GPUs (`16.12 GiB` GPU trunk+head; WT2 KLD `0.0063`, Top-1 `96.64%`) | 21.92 GB | `glimmer-high` |
 | [Qwen3.8 27B Low](https://huggingface.co/YourHighnessLA/L0xRE-Qwen3.8-27B-Low-QSA) | Low QSA | 12 GB VRAM (`11,449 MiB`, GPU vision) | 13.33 GB | `qwen38-low` |
 | [Qwen3.8 27B Mid](https://huggingface.co/YourHighnessLA/L0xRE-Qwen3.8-27B-Mid-QSA) | Mid QSA | 16 GB VRAM (`15,668 MiB`, GPU vision, 716 MiB headroom) | 17.32 GB | `qwen38-mid` |
 
@@ -88,8 +90,9 @@ Stop the server with **Ctrl+C** before starting another profile or updating. Run
 | Task | Windows PowerShell | Linux |
 | --- | --- | --- |
 | Try Qwen4 Low at 512K | `.\start-qwen4-512k.cmd` | `./start-qwen4-512k.sh` |
-| Try Muse Glimmer 1.5 Low (12 GB) | `.\start-glimmer-low.cmd` | `./start-glimmer-low.sh` |
-| Try Muse Glimmer 1.5 Mid (16 GB) | `.\start-glimmer-mid.cmd` | `./start-glimmer-mid.sh` |
+| Try Muse Glimmer 1.5 V2 Low (12 GB) | `.\start-glimmer-low.cmd` | `./start-glimmer-low.sh` |
+| Try Muse Glimmer 1.5 V2 Mid (16 GB+) | `.\start-glimmer-mid.cmd` | `./start-glimmer-mid.sh` |
+| Try Muse Glimmer 1.5 V2 High (24 GB+) | `.\start-glimmer-high.cmd` | `./start-glimmer-high.sh` |
 | Try Qwen3.8 27B Low (12 GB) | `.\start-qwen38-low.cmd` | `./start-qwen38-low.sh` |
 | Try Qwen3.8 27B Mid (16 GB) | `.\start-qwen38-mid.cmd` | `./start-qwen38-mid.sh` |
 | Try Qwen4 8 GB / 12 GB hybrid | `.\start-qwen4-8gb.cmd` / `.\start-qwen4-mid-12gb.cmd` | `./start-qwen4-8gb.sh` / `./start-qwen4-mid-12gb.sh` |

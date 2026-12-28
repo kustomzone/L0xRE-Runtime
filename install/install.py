@@ -274,7 +274,7 @@ def sync_profile_shortcuts(install_dir, plan):
         "inkling-1m", "inkling-512k",
         "qwen4-1m", "qwen4-512k", "qwen4-8gb", "qwen4-reduced-12gb",
         "qwen4-mid-1m", "qwen4-mid-512k", "qwen4-mid-12gb",
-        "glimmer-low", "glimmer-mid",
+        "glimmer-low", "glimmer-mid", "glimmer-high",
         "qwen38-low", "qwen38-mid",
     )
     scripts = {
@@ -367,7 +367,7 @@ def main(argv=None):
                         choices=("inkling", "inkling-1m", "inkling-512k",
                                  "qwen", "qwen4", "qwen4-1m", "qwen4-512k", "qwen4-8gb", "qwen4-reduced-12gb",
                                  "qwen4-mid", "qwen4-mid-1m", "qwen4-mid-512k", "qwen4-mid-12gb",
-                                 "glimmer-low", "glimmer-mid",
+                                 "glimmer-low", "glimmer-mid", "glimmer-high",
                                  "qwen38-low", "qwen38-mid"),
                         help="model + context profile (default inkling: L0xRE V4.1 Inkling Mini 2 1M)")
     parser.add_argument("--runtime-only", action="store_true")
@@ -493,7 +493,7 @@ def main(argv=None):
                             options.profile or "inkling")
     print(f"Setup complete. Start: {shlex.quote(str(script))}\nCheck the launcher: {shlex.quote(str(script))} --dry-run\nAPI: http://127.0.0.1:{options.port}/v1")
     if is_v017(plan):
-        print("Model shortcuts: start-inkling-{1m,512k}.sh, start-qwen4-{1m,512k,8gb,reduced-12gb}.sh, start-qwen4-mid-{1m,512k,12gb}.sh, start-glimmer-{low,mid}.sh, start-qwen38-{low,mid}.sh.")
+        print("Model shortcuts: start-inkling-{1m,512k}.sh, start-qwen4-{1m,512k,8gb,reduced-12gb}.sh, start-qwen4-mid-{1m,512k,12gb}.sh, start-glimmer-{low,mid,high}.sh, start-qwen38-{low,mid}.sh.")
     if options.runtime_only:
         print("Runtime-only setup: download the pinned models or rerun without --runtime-only before starting.")
     return 0

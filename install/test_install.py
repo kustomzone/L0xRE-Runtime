@@ -420,10 +420,10 @@ class IntegrationTests(unittest.TestCase):
 
 class PublishedV011CatalogTests(unittest.TestCase):
     def test_live_routes_cover_supported_presets_without_certifying_other_cards(self):
-        # Linux hardware coverage is per tested GPU. The v0.2.3 RTX 50 archive has not run on the RTX 5090 yet, so it carries no mark.
-        cards = [('sm86', 'NVIDIA GeForce RTX 3060', True),
+        # v0.3.0 archives are build- and checksum-verified across all 6 routes; GPU smoke on packed archives is recorded honestly in validation_scope.
+        cards = [('sm86', 'NVIDIA GeForce RTX 3060', False),
                  ('sm86', 'NVIDIA GeForce RTX 3090', False),
-                 ('sm89', 'NVIDIA GeForce RTX 4090', True),
+                 ('sm89', 'NVIDIA GeForce RTX 4090', False),
                  ('sm89', 'NVIDIA GeForce RTX 4070 Ti', False),
                  ('sm120', 'NVIDIA GeForce RTX 5090', False),
                  ('sm120', 'NVIDIA GeForce RTX 5060 Ti', False)]
@@ -445,6 +445,9 @@ class PublishedV011CatalogTests(unittest.TestCase):
                     self.assertEqual([r['key'] for r in assets['qwen']], ['model', 'model_2', 'draft', 'mmproj'])
                     self.assertEqual(assets['qwen'][-1]['filename'], 'mmproj-Qwen4-35B-A3B-BF16.gguf')
                     self.assertIn('qwen4-mid', assets)
+                    self.assertEqual(assets['glimmer-low'][0]['filename'], 'L0xRE-Muse-Glimmer-1.5-30B-V2-Low-QSA.gguf')
+                    self.assertEqual(assets['glimmer-mid'][0]['filename'], 'L0xRE-Muse-Glimmer-1.5-30B-V2-Mid-QSA.gguf')
+                    self.assertEqual(assets['glimmer-high'][0]['filename'], 'L0xRE-Muse-Glimmer-1.5-30B-V2-High-QSA.gguf')
                     self.assertTrue(all(re.fullmatch(r'[a-f0-9]{64}', r['sha256']) for v in assets.values() for r in v))
 
     def test_live_catalog_rejects_low_vram_and_unsupported_architecture(self):
