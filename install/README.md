@@ -73,6 +73,7 @@ Installer options:
 
 Runtime concurrency & fan-out flags (passed to `start.sh` / `start.cmd` or any `start-<profile>` shortcut):
 - `--fanout N`, `--serve N`, `--preset auto|low-latency|max-throughput`, `--single-user` (or `--serve 0`): 24 GB+ GPUs default to 16-slot fanout-ready mode; 12 GB GPUs default to `-np 1` and accept `--fanout 4`. See the [Fan-out and multi-user serving guide](../README.md#fan-out-and-multi-user-serving).
+- Extra `llama-server` flags go after `--`, for example `.\start-glimmer-low.cmd --host 0.0.0.0 --port 8090 -- --metrics` or `./start-glimmer-low.sh --host 0.0.0.0 --port 8090 -- --metrics`.
 
 ## Updates and rollback
 

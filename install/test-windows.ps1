@@ -332,14 +332,54 @@ $gpuRecords
         Assert-Install ($profileArgs -contains $modelRoot -and $profileArgs -contains '8194' -and $profileArgs -contains '--no-vision') "$shortcut.cmd lost installed settings"
         Assert-Install (($profileArgs[-2..-1] -join ' ') -eq '--low-vram on') "$shortcut.cmd lost extra arguments"
     }
+    $glimmerCmd = Join-Path $profileDir 'start-glimmer-low.cmd'
+    $extraArgs = @((& $glimmerCmd --host 0.0.0.0 --port 8090 -- --metrics | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and ($extraArgs[-6..-1] -join '|') -eq '--host|0.0.0.0|--port|8090|--|--metrics') 'start-glimmer-low.cmd dropped -- before --metrics (direct PowerShell call)'
+    $extraArgs = @((& cmd.exe /d /c ('"' + $glimmerCmd + '" --host 0.0.0.0 --port 8090 -- --metrics') | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and ($extraArgs[-6..-1] -join '|') -eq '--host|0.0.0.0|--port|8090|--|--metrics') 'start-glimmer-low.cmd dropped -- before --metrics (cmd.exe)'
+    $extraDryArgs = @((& $glimmerCmd -DryRun --host 0.0.0.0 --port 8090 -- --metrics | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and $extraDryArgs -contains '--print-command' -and ($extraDryArgs[-2..-1] -join '|') -eq '--|--metrics') 'start-glimmer-low.cmd failed with -DryRun and -- --metrics'
+    $postSepDryArgs = @((& $glimmerCmd --host 0.0.0.0 --port 8090 -- --metrics -DryRun | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and ($postSepDryArgs -notcontains '--print-command') -and ($postSepDryArgs[-3..-1] -join '|') -eq '--|--metrics|-DryRun') 'start.ps1 consumed -DryRun after --'
+    $quotedExtraArgs = @((& $glimmerCmd --host 0.0.0.0 --port 8090 -- --stop 'hello world' | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and ($quotedExtraArgs[-3..-1] -join '|') -eq '--|--stop|hello world') 'start-glimmer-low.cmd broke quoted arg after --'
+    $bareSepArgs = @((& $glimmerCmd -- | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and $bareSepArgs[-1] -ceq '--') 'start-glimmer-low.cmd dropped bare --'
+    $metricsArgs = @('--', '--metrics')
+    $startDryFalse = @((& (Join-Path $profileDir 'start.ps1') -DryRun:$false @metricsArgs | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and ($startDryFalse -notcontains '--print-command') -and ($startDryFalse[-2..-1] -join '|') -eq '--|--metrics') 'start.ps1 misparsed -DryRun:$false'
+    $startDryTrue = @((& (Join-Path $profileDir 'start.ps1') -DryRun:$true @metricsArgs | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and ($startDryTrue -contains '--print-command') -and ($startDryTrue[-2..-1] -join '|') -eq '--|--metrics') 'start.ps1 misparsed -DryRun:$true'
+    $startFileDryFalse = @((& $native -NoProfile -NonInteractive -File (Join-Path $profileDir 'start.ps1') -DryRun:false -- --metrics | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and ($startFileDryFalse -notcontains '--print-command') -and ($startFileDryFalse[-2..-1] -join '|') -eq '--|--metrics') 'start.ps1 misparsed -File -DryRun:false'
     $veryLow = Join-Path $profileDir 'start-inkling-very-low-vram.cmd'
     $veryLowArgs = @((& $veryLow -DryRun --port 8195 | ConvertFrom-Json))
     Assert-Install ($LASTEXITCODE -eq 0) 'Very Low VRAM shortcut failed'
     Assert-Install ($veryLowArgs -contains '--print-command' -and $veryLowArgs -contains '--no-vision' -and $veryLowArgs -contains '8195') 'Very Low VRAM shortcut lost launcher options'
     Assert-Install (($veryLowArgs[-11..-1] -join ' ') -eq '--profile inkling --low-vram off -- -b 1024 -ub 512 -c 524288') 'Very Low VRAM shortcut selected incorrect options'
+    $veryLowExtraArgs = @((& $veryLow -DryRun --port 8195 -- --temp 0.2 | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0 -and $veryLowExtraArgs -contains '--print-command' -and ($veryLowExtraArgs[-13..-1] -join '|') -eq '--profile|inkling|--low-vram|off|--|-b|1024|-ub|512|-c|524288|--temp|0.2') 'Very Low VRAM .cmd dropped -- before server options'
     $serverOptions = @('--', '--temp', '0.2')
     $veryLowArgs = @((& (Join-Path $profileDir 'start-inkling-very-low-vram.ps1') @serverOptions | ConvertFrom-Json))
-    Assert-Install (($veryLowArgs[-2..-1] -join ' ') -eq '--temp 0.2') 'Very Low VRAM PowerShell helper lost server options'
+    Assert-Install (($veryLowArgs[-13..-1] -join '|') -eq '--profile|inkling|--low-vram|off|--|-b|1024|-ub|512|-c|524288|--temp|0.2') 'Very Low VRAM PowerShell helper lost -- or server options'
+    $veryLowPs1 = Join-Path $profileDir 'start-inkling-very-low-vram.ps1'
+    $legacyVeryLow = @(
+        'param([switch]$DryRun)',
+        '$ErrorActionPreference = ''Stop''',
+        '$separator = [array]::IndexOf($args, ''--'')',
+        'if ($separator -lt 0) { $separator = $args.Count }',
+        '$options = @($args | Select-Object -First $separator) + @(',
+        '    ''--profile'', ''inkling'', ''--low-vram'', ''off'', ''--'', ''-b'', ''1024'', ''-ub'', ''512'', ''-c'', ''524288''',
+        ') + @($args | Select-Object -Skip ($separator + 1))',
+        '& (Join-Path $PSScriptRoot ''start.ps1'') -DryRun:$DryRun @options',
+        'if ($null -ne $LASTEXITCODE) { exit $LASTEXITCODE }'
+    ) -join "`r`n"
+    [IO.File]::WriteAllText($veryLowPs1, $legacyVeryLow, [Text.Encoding]::ASCII)
+    Sync-InstallProfileShortcuts $profileDir $profilePlan
+    Assert-Install (-not [IO.File]::ReadAllText($veryLowPs1).StartsWith('param(')) 'Legacy start-inkling-very-low-vram.ps1 was not upgraded'
+    [IO.File]::WriteAllText($veryLowPs1, '# user edit', [Text.Encoding]::ASCII)
+    Sync-InstallProfileShortcuts $profileDir $profilePlan
+    Assert-Install ([IO.File]::ReadAllText($veryLowPs1) -ceq '# user edit') 'User-edited start-inkling-very-low-vram.ps1 was overwritten'
     # The live v0.1 catalog is tested separately from the unchanged legacy matrix.
     foreach ($card in $matrix) {
         $selected = Get-InstallPlan $releaseCatalog $card $false ''
@@ -347,10 +387,8 @@ $gpuRecords
         $releaseTag = 'l0xre-' + $Matches[1]
         Assert-Install ($selected.package.url.EndsWith("/$releaseTag/" + $selected.package.filename)) "$releaseTag route points to a legacy or unpublished placeholder"
         Assert-Install ($selected.memory_profile -eq '12gb' -and $selected.package.launcher_style -eq 'v017') 'Live catalog selected the wrong memory profile or launcher'
-        $measured = $card.name -eq 'NVIDIA GeForce RTX 5090'
-        Assert-Install ($selected.hardware_qualified_for_gpu -eq $measured) 'Unexpected Windows GPU qualification'
-        $status = if ($card.arch -eq 'sm120') { 'certified' } else { 'build-verified' }
-        Assert-Install ($selected.package.status -eq $status) 'Incorrect Windows package status'
+        Assert-Install (-not $selected.hardware_qualified_for_gpu) 'Unexpected Windows GPU qualification'
+        Assert-Install ($selected.package.status -eq 'build-verified') 'Incorrect Windows package status'
         $assets = $selected.package.model_assets
         Assert-Install (($assets.inkling.key -join ',') -eq 'model,draft,mmproj') 'Inkling asset list changed'
         Assert-Install ($assets.inkling[0].filename -eq 'L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf') 'Inkling default model changed'
@@ -363,7 +401,7 @@ $gpuRecords
     $sizeDir = Join-Path $fixtureRoot 'storage'
     [IO.Directory]::CreateDirectory($sizeDir) | Out-Null
     $mid = (Get-ModelSize $sizeDir $assets.'qwen4-mid-512k')
-    Assert-Install ($mid.model_bytes -eq 30566406368 -and $mid.estimated_model_download_bytes -eq $mid.model_bytes) 'Mid estimate truncated'
+    Assert-Install ($mid.model_bytes -eq 37329101344 -and $mid.estimated_model_download_bytes -eq $mid.model_bytes) 'Mid estimate truncated'
     $tiny = @([pscustomobject]@{ filename='tiny.gguf'; bytes=4 })
     $tinyPath = Join-Path $sizeDir 'tiny.gguf'
     [IO.File]::WriteAllBytes($tinyPath, [byte[]](1,2))

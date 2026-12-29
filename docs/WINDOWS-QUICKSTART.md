@@ -21,5 +21,6 @@ For a custom `-InstallDir`, open that directory instead. Leave the server window
 - If PowerShell blocks scripts, use the `.cmd` entry points. They run PowerShell with a process-specific execution policy.
 - If Python cannot be found, check `py -3 --version` or `python --version`. Reopen PowerShell after installing native 64-bit Python.
 - To inspect a launcher, run `.\start.cmd --dry-run`. It may resolve model files first. Use the installer’s `-DryRun` to preview setup before downloading any models.
+- To pass extra `llama-server` flags, put them after `--` using the `.cmd` shortcut (for example `.\start-glimmer-low.cmd --host 0.0.0.0 --port 8090 -- --metrics`).
 
 [All shortcuts and update commands](../install/README.md) · [Troubleshooting](FAQ.md)

@@ -295,7 +295,7 @@ function Sync-InstallProfileShortcuts([string]$Root, $Plan) {
         $scripts["start-$profile.cmd"] = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start.ps1`" --profile $profile %*`r`nexit /b %ERRORLEVEL%`r`n"
     }
     $scripts['start-inkling-very-low-vram.cmd'] = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start-inkling-very-low-vram.ps1`" %*`r`nexit /b %ERRORLEVEL%`r`n"
-    $scripts['start-inkling-very-low-vram.ps1'] = @'
+    $legacyVeryLowPs1 = @'
 param([switch]$DryRun)
 $ErrorActionPreference = 'Stop'
 $separator = [array]::IndexOf($args, '--')
@@ -305,16 +305,60 @@ $options = @($args | Select-Object -First $separator) + @(
 ) + @($args | Select-Object -Skip ($separator + 1))
 & (Join-Path $PSScriptRoot 'start.ps1') -DryRun:$DryRun @options
 if ($null -ne $LASTEXITCODE) { exit $LASTEXITCODE }
+'@ -replace '\r?\n', "`r`n"
+    # Omit param(): Windows PowerShell 5.1 drops '--' before $args when a script declares param().
+    $scripts['start-inkling-very-low-vram.ps1'] = @'
+$ErrorActionPreference = 'Stop'
+$dryRun = $false
+$launcherArgs = New-Object System.Collections.Generic.List[string]
+$serverArgs = New-Object System.Collections.Generic.List[string]
+$sawSeparator = $false
+for ($i = 0; $i -lt $args.Count; $i++) {
+    $value = [string]$args[$i]
+    if (-not $sawSeparator) {
+        if ($value -ceq '--') {
+            $sawSeparator = $true
+            continue
+        } elseif ($value -ieq '-DryRun') {
+            if (($i + 1) -lt $args.Count -and [string]$args[$i + 1] -imatch '^(true|false|\$true|\$false)$') {
+                $dryRun = ([string]$args[++$i] -imatch '^(true|\$true)$')
+            } else {
+                $dryRun = $true
+            }
+            continue
+        } elseif ($value -ieq '-DryRun:' -and ($i + 1) -lt $args.Count -and [string]$args[$i + 1] -imatch '^(true|false|\$true|\$false|1|0)$') {
+            $dryRun = ([string]$args[++$i] -imatch '^(true|\$true|1)$')
+            continue
+        } elseif ($value -imatch '^-DryRun:(true|false|\$true|\$false|1|0)$') {
+            $dryRun = ($Matches[1] -imatch '^(true|\$true|1)$')
+            continue
+        }
+        $launcherArgs.Add($value)
+    } else {
+        $serverArgs.Add($value)
+    }
+}
+$options = @()
+if ($dryRun) { $options += '-DryRun' }
+$options += $launcherArgs.ToArray()
+$options += @('--profile', 'inkling', '--low-vram', 'off', '--', '-b', '1024', '-ub', '512', '-c', '524288')
+$options += $serverArgs.ToArray()
+& (Join-Path $PSScriptRoot 'start.ps1') @options
+if ($null -ne $LASTEXITCODE) { exit $LASTEXITCODE }
 '@
     foreach ($entry in $scripts.GetEnumerator()) {
         $shortcut = Join-Path $Root $entry.Key
         $text = $entry.Value -replace '\r?\n', "`r`n"
+        $isLegacy = ($entry.Key -eq 'start-inkling-very-low-vram.ps1')
         if ($Plan.package.launcher_style -eq 'v017') {
-            if (-not (Test-Path -LiteralPath $shortcut)) {
+            if (-not (Test-Path -LiteralPath $shortcut) -or ($isLegacy -and (Test-Path -LiteralPath $shortcut -PathType Leaf) -and [IO.File]::ReadAllText($shortcut) -ceq $legacyVeryLowPs1)) {
                 [IO.File]::WriteAllText($shortcut, $text, [Text.Encoding]::ASCII)
             }
-        } elseif ((Test-Path -LiteralPath $shortcut -PathType Leaf) -and [IO.File]::ReadAllText($shortcut) -ceq $text) {
-            Remove-Item -LiteralPath $shortcut
+        } elseif (Test-Path -LiteralPath $shortcut -PathType Leaf) {
+            $existing = [IO.File]::ReadAllText($shortcut)
+            if ($existing -ceq $text -or ($isLegacy -and $existing -ceq $legacyVeryLowPs1)) {
+                Remove-Item -LiteralPath $shortcut
+            }
         }
     }
 }
@@ -330,7 +374,7 @@ function Write-InstallLauncher([string]$Root, [string]$Runtime, [string]$ModelRo
         $arguments = @($python | Select-Object -Skip 1) + @(Get-KitArguments $Runtime $ModelRoot $Plan $WithVision $ListenPort $kitProfile)
         $callLines = @(('$python = ' + (Quote-InstallString $python[0])),
             ('$argsForServer = @(' + (($arguments | ForEach-Object { Quote-InstallString $_ }) -join ', ') + ')'),
-            'if ($DryRun) { $argsForServer += ''--print-command'' }', '& $python @argsForServer @args')
+            'if ($DryRun) { $argsForServer += ''--print-command'' }', '& $python @argsForServer @forward')
     } elseif ($Plan.package.launcher_style -eq 'rc5d-kit') {
         $entries = @(('ModelDir = ' + (Quote-InstallString $ModelRoot)), ('Port = ' + $ListenPort))
         if ($WithVision) { $entries += 'Vision = $true' }
@@ -383,7 +427,37 @@ function Write-InstallLauncher([string]$Root, [string]$Runtime, [string]$ModelRo
         $Plan | Add-Member NoteProperty launcher_files $hashes -Force
         $integrityLines = @('if ((Get-FileHash -LiteralPath $command -Algorithm SHA256).Hash.ToLowerInvariant() -ne ' + (Quote-InstallString $hash) + ') { throw "Launcher integrity mismatch." }')
     }
-    $lines = @('param([switch]$DryRun)', '$ErrorActionPreference = "Stop"',
+    # Omit param(): Windows PowerShell 5.1 drops '--' before $args when a script declares param().
+    $startArgParser = @'
+$ErrorActionPreference = "Stop"
+$DryRun = $false
+$forwardArgs = New-Object System.Collections.Generic.List[string]
+$sawSeparator = $false
+for ($i = 0; $i -lt $args.Count; $i++) {
+    $value = [string]$args[$i]
+    if (-not $sawSeparator) {
+        if ($value -ceq '--') {
+            $sawSeparator = $true
+        } elseif ($value -ieq '-DryRun') {
+            if (($i + 1) -lt $args.Count -and [string]$args[$i + 1] -imatch '^(true|false|\$true|\$false)$') {
+                $DryRun = ([string]$args[++$i] -imatch '^(true|\$true)$')
+            } else {
+                $DryRun = $true
+            }
+            continue
+        } elseif ($value -ieq '-DryRun:' -and ($i + 1) -lt $args.Count -and [string]$args[$i + 1] -imatch '^(true|false|\$true|\$false|1|0)$') {
+            $DryRun = ([string]$args[++$i] -imatch '^(true|\$true|1)$')
+            continue
+        } elseif ($value -imatch '^-DryRun:(true|false|\$true|\$false|1|0)$') {
+            $DryRun = ($Matches[1] -imatch '^(true|\$true|1)$')
+            continue
+        }
+    }
+    $forwardArgs.Add($value)
+}
+$forward = $forwardArgs.ToArray()
+'@ -replace '\r?\n', "`r`n"
+    $lines = @($startArgParser,
         ('$env:CUDA_VISIBLE_DEVICES = ' + (Quote-InstallString $Plan.gpu.uuid)),
         ('$command = ' + (Quote-InstallString $command)))
     $lines += $integrityLines
@@ -401,7 +475,7 @@ function Write-InstallLauncher([string]$Root, [string]$Runtime, [string]$ModelRo
             Copy-Item -LiteralPath $stage -Destination $helper -Force
             $hashes = @{}; $hashes['launchers\' + $hash.Substring(0,16) + '\dual-launch.ps1'] = $hash
             $Plan | Add-Member NoteProperty launcher_files $hashes -Force
-            $lines = @('param([switch]$DryRun)', '$ErrorActionPreference = "Stop"', ('& ' + (Quote-InstallString $helper) + ' -DryRun:$DryRun'))
+            $lines = @($startArgParser, ('if ($DryRun) { & ' + (Quote-InstallString $helper) + ' -DryRun } else { & ' + (Quote-InstallString $helper) + ' }'))
         } finally { if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage } }
     }
     $lines += 'if ($null -ne $LASTEXITCODE) { exit $LASTEXITCODE }'
