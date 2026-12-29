@@ -1,4 +1,4 @@
-# L0xRE v0.3.2 pinned model artifacts
+# L0xRE v0.3.3 pinned model artifacts
 # YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA @ 1e60aaf3b34e5523543c5bccfa61ea881adf2bd5
 b7856476756148e38faceedd0f5a3166609816474558232d42ddf8f8d70a0743  L0xRE-v4.1-Inkling-Mini-2-Low-QSA.gguf
 fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d  Inkling-2-Mini-DFlash2-Q6_K.gguf
@@ -81,3 +81,5 @@ f96380d3cb81bcf116b342b42935808d7fbbd42862396834b62cbc7fe1b17639  L0xRE-Muse-Gli
 # YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-SweetSpot-QSA @ beecc23ec3653862975186c253c7b4a26ae9960a (v0.3.2 Glimmer V3 High)
 668f5ce1ffc3b8b3d0082c0e69df10ff68468e07a7ef2a1b1000564f0fe083f5  L0xRE-Muse-Glimmer-1.5-30B-V3-High-QSA.gguf
 
+# YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA @ 6ca57436aabd514f18bc5d5376e714e13375d9ec (v0.3.3 Glimmer V3 Mid v2)
+00c72ff61657fa531e32994007649ff1a8e1a65c079788482998284215804c9c  L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA-v2.gguf

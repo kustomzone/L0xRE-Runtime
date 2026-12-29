@@ -1,49 +1,51 @@
 {
   "schema_version": 2,
-  "release": "l0xre-v0.3.2",
-  "source_commit": "c0e85fbe808f6f18e9464cfdf246d27914322c37",
+  "release": "l0xre-v0.3.3",
+  "source_commit": "ee41a87546fff6aec8af9551ecad147aca100f5c",
+  "l0xre_kv_commit": "9c7591c31bf0cb9683385aab52b65bc8e0f3a0da",
+  "timestamp_utc": "2026-12-29T19:15:10Z",
   "assets": [
     {
       "platform": "linux",
       "arch": "sm86",
-      "filename": "L0xRE-v0.3.2-linux-sm86.tar.zst",
-      "bytes": 431359321,
-      "sha256": "29d5b5469770adb00e70b29b7fbb7a8fc1e7b2c8ed8acd4a86fb4d45a4905692"
+      "filename": "L0xRE-v0.3.3-linux-sm86.tar.zst",
+      "bytes": 436051852,
+      "sha256": "e068b97f0d58eacce439ac4103bad1136a686330e7cb49ebb9bca60d79256d18"
     },
     {
       "platform": "linux",
       "arch": "sm89",
-      "filename": "L0xRE-v0.3.2-linux-sm89.tar.zst",
-      "bytes": 431458566,
-      "sha256": "4d6a8bf361954a5feb8fb276f421fc51882070e9e17073de2f3abf2ad8c1fbc6"
+      "filename": "L0xRE-v0.3.3-linux-sm89.tar.zst",
+      "bytes": 436322562,
+      "sha256": "f92e76896adb5a27bdce20ad348f8cff8787cec608197f47477f822f5fe5e19f"
     },
     {
       "platform": "linux",
       "arch": "sm120",
-      "filename": "L0xRE-v0.3.2-linux-sm120.tar.zst",
-      "bytes": 469860491,
-      "sha256": "8447c2ee931d9d0b2db14a405b3d442945db7bec9cbf6578ea07b37ebf0e3a25"
+      "filename": "L0xRE-v0.3.3-linux-sm120.tar.zst",
+      "bytes": 474665527,
+      "sha256": "2c632f8ec4e4bf314f7076875fb3c5d9e626f0ba676dde82ebf91c6922389759"
     },
     {
       "platform": "windows",
       "arch": "sm86",
-      "filename": "L0xRE-v0.3.2-windows-sm86.zip",
-      "bytes": 432827071,
-      "sha256": "0ecd6fab228cefbbf463caa24eee21f905ad520cb3dfa372dd6ec48d9436e77c"
+      "filename": "L0xRE-v0.3.3-windows-sm86.zip",
+      "bytes": 432944715,
+      "sha256": "acf744dd8bdc4b6b7a5ff71e49afb8a1108c534c2ee074ce25ee1edfd2432573"
     },
     {
       "platform": "windows",
       "arch": "sm89",
-      "filename": "L0xRE-v0.3.2-windows-sm89.zip",
-      "bytes": 434050467,
-      "sha256": "5f4a73d55d5fd4d0a6ce1bc40d142d5cba1fce0fd4f6237a74fdf1fc8bd4d296"
+      "filename": "L0xRE-v0.3.3-windows-sm89.zip",
+      "bytes": 434134733,
+      "sha256": "18d98bfbaf1aa5dae2971c1d750eccbacc2bd197906da3aaa664b3772f7f9382"
     },
     {
       "platform": "windows",
       "arch": "sm120",
-      "filename": "L0xRE-v0.3.2-windows-sm120.zip",
-      "bytes": 471406378,
-      "sha256": "2db5f2799498bf8ad5cbcc263290d4da6455b9b692fd07f9949ce9be6ae46af1"
+      "filename": "L0xRE-v0.3.3-windows-sm120.zip",
+      "bytes": 471496599,
+      "sha256": "baeb944568204be3256744640690f21fb8570039946dd8eb219d0e8b551b7725"
     }
   ],
   "hf_models": {
@@ -231,39 +233,39 @@
     },
     "glimmer_mid": {
       "repo_id": "YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA",
-      "commit": "6a6e3d2605ecaacf9c74b81c61c5b0f9e5154fe3",
+      "commit": "6ca57436aabd514f18bc5d5376e714e13375d9ec",
       "files": {
-        "L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA.gguf": {
-          "filename": "L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA.gguf",
-          "bytes": 14942347840,
-          "sha256": "2e2db2c2385a836bfab4898fa8a484cd66bcc1b35e902863cbba9283540a5c4a",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/6a6e3d2605ecaacf9c74b81c61c5b0f9e5154fe3/L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA.gguf",
+        "L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA-v2.gguf": {
+          "filename": "L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA-v2.gguf",
+          "bytes": 14548738624,
+          "sha256": "00c72ff61657fa531e32994007649ff1a8e1a65c079788482998284215804c9c",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/6ca57436aabd514f18bc5d5376e714e13375d9ec/L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA-v2.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA",
-          "commit": "6a6e3d2605ecaacf9c74b81c61c5b0f9e5154fe3"
+          "commit": "6ca57436aabd514f18bc5d5376e714e13375d9ec"
         },
         "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf": {
           "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
           "bytes": 1780146592,
           "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/6a6e3d2605ecaacf9c74b81c61c5b0f9e5154fe3/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/6ca57436aabd514f18bc5d5376e714e13375d9ec/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA",
-          "commit": "6a6e3d2605ecaacf9c74b81c61c5b0f9e5154fe3"
+          "commit": "6ca57436aabd514f18bc5d5376e714e13375d9ec"
         },
         "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf": {
           "filename": "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
           "bytes": 1664293760,
           "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/6a6e3d2605ecaacf9c74b81c61c5b0f9e5154fe3/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/6ca57436aabd514f18bc5d5376e714e13375d9ec/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA",
-          "commit": "6a6e3d2605ecaacf9c74b81c61c5b0f9e5154fe3"
+          "commit": "6ca57436aabd514f18bc5d5376e714e13375d9ec"
         },
         "draft-head-Muse-Glimmer-1.5-30B.gguf": {
           "filename": "draft-head-Muse-Glimmer-1.5-30B.gguf",
           "bytes": 65005792,
           "sha256": "22b0962244af87a4412eac7a991313e9e9ee0742726a49c17f1db9df71db28b3",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/6a6e3d2605ecaacf9c74b81c61c5b0f9e5154fe3/draft-head-Muse-Glimmer-1.5-30B.gguf",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/6ca57436aabd514f18bc5d5376e714e13375d9ec/draft-head-Muse-Glimmer-1.5-30B.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA",
-          "commit": "6a6e3d2605ecaacf9c74b81c61c5b0f9e5154fe3"
+          "commit": "6ca57436aabd514f18bc5d5376e714e13375d9ec"
         }
       }
     },
@@ -365,6 +367,5 @@
         }
       }
     }
-  },
-  "l0xre_kv_commit": "9c7591c31bf0cb9683385aab52b65bc8e0f3a0da"
+  }
 }

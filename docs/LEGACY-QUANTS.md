@@ -2,7 +2,7 @@
 
 [README](../README.md) · [User guide](README.md) · [Installer](../install/README.md) · [Model checksums](../MODEL-SHA256SUMS)
 
-The [main model table](../README.md#choose-a-model) lists the newest current quants for **L0xRE v0.3.2** — including the **Qwen4 V4 hybrid CPU-offload profiles** (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`, `qwen4-high-16gb`), which moved to V4 ragged MoE offload in `v0.3.2`.
+The [main model table](../README.md#choose-a-model) lists the newest current quants for **L0xRE v0.3.3** — including **Glimmer V3 Mid-v2** (`glimmer-mid`, clean 16 GB fit) and the **Qwen4 V4 hybrid CPU-offload profiles** (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`, `qwen4-high-16gb`).
 
 This page tracks superseded checkpoints kept in their HuggingFace repositories so older `v0.1.x`–`v0.3.1` installations continue to resolve and verify cleanly.
 
@@ -14,6 +14,14 @@ Preserved in their HuggingFace repositories so older `v0.1.8`–`v0.3.1` install
 | --- | --- | --- | --- | ---: | --- |
 | Qwen4 Low v2.1 | [L0xRE-Qwen4-35B-A3B-Low-v2.1](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1) | `L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf` (`10.68 GB`) | `Q5_1` (`15.36 GB`, `bc58fdf89fe6...`) | `27.27 GB` | Superseded by `V4-Low` (all-GPU & hybrid) |
 | Qwen4 Mid | [L0xRE-Qwen4-35B-A3B-Mid](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid) | `L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf` (`13.97 GB`) | `Q5_1` (`15.36 GB`, `bc58fdf89fe6...`) | `30.57 GB` | Superseded by `V4-Mid` (all-GPU & hybrid) |
+
+## Superseded Muse Glimmer 1.5 30B `V3-Mid-QSA` v1 (`v0.3.2`)
+
+Replaced in **`v0.3.3`** by **`L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA-v2.gguf`** (`13.55 GiB` file / `12.51 GiB` GPU body+head, empirical MCKP + `Q8_0` CPU `token_embd`). Preserved in the same HuggingFace repository:
+
+| Legacy V3 v1 file | HF Repo | Replacement in `v0.3.3+` |
+| --- | --- | --- |
+| `L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA.gguf` | [L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA) | `glimmer-mid` (`V3-Mid-QSA-v2`) |
 
 ## Superseded Muse Glimmer 1.5 30B V2 (`v0.3.0`–`v0.3.1`)
 
