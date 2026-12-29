@@ -1,13 +1,13 @@
 # Guided L0xRE install
 
-The [public catalog](catalog.json) pins **L0xRE v0.3.0**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace (including Muse Glimmer 1.5 30B V2 Low, Mid, and High).
+The [public catalog](catalog.json) pins **L0xRE v0.3.1**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace (including Qwen4-35B-A3B V4-Low/V4-Mid with `Q8_0` Engram, and Muse Glimmer 1.5 30B V2 Low, Mid, and High).
 
 For the two new hybrid presets, follow the [manual 512K instructions](../docs/V0181-RELEASE.md#512k-text-presets). The 8 GB setup uses the archive directly.
 
 Three promoted models are supported out of the box, each with **`1M`** (`1,048,576`) and **`512K`** (`524,288`) profiles:
 
 - **`inkling-1m`** (alias `inkling`, default) & **`inkling-512k`**: `L0xRE-v4.1-Inkling-Mini-2-Low-QSA`, tree DFlash2 (`n_max=7`), Q8_0 on-demand vision.
-- **`qwen4-1m`** (aliases `qwen4`, `qwen`) & **`qwen4-512k`**: `L0xRE-Qwen4-35B-A3B-Low-v2.1` (split GGUF + Q5_1 PLE + BF16 vision), linear DFlash2 (`n_max=3`). Designed for 12 GB VRAM with host-mapped weights.
+- **`qwen4-1m`** (aliases `qwen4`, `qwen`) & **`qwen4-512k`**: `L0xRE-Qwen4-35B-A3B-V4-Low` (1D ragged PAIR1-W18/W16 + `Q8_0` PLE + BF16 vision), linear DFlash2 (`n_max=3`). Fits 12 GB VRAM with all MoE layers GPU-resident (`-ngl 99`; use `qwen4-8gb`/`qwen4-reduced-12gb` for partial CPU-expert offload).
 - **`qwen4-mid-1m`** (alias `qwen4-mid`) & **`qwen4-mid-512k`**: `L0xRE-Qwen4-35B-A3B-Mid` (~12.06 GiB body+head). `launch.py` keeps experts on the GPU on 16 GB+ cards and selects `--cpu-moe` on 12 GB cards.
 
 [Check hardware coverage](../docs/FAQ.md#which-gpus-have-been-tested) before choosing WSL2. Linux requires four available CPU cores. Windows requires access to logical processors 0–7.
@@ -50,7 +50,7 @@ Stop the running server before switching profiles. Each profile downloads and SH
 | --- | --- | --- |
 | Inkling V4.1 (`1M`, default) | `start-inkling-1m.cmd` / `start-inkling.cmd` | `./start-inkling-1m.sh` / `./start-inkling.sh` |
 | Inkling V4.1 (`512K`, `64K` hot-KV) | `start-inkling-512k.cmd` | `./start-inkling-512k.sh` |
-| Qwen4 Low v2.1 (`1M`) | `start-qwen4-1m.cmd` / `start-qwen.cmd` | `./start-qwen4-1m.sh` / `./start-qwen.sh` |
+| Qwen4 V4-Low (`1M`) | `start-qwen4-1m.cmd` / `start-qwen.cmd` | `./start-qwen4-1m.sh` / `./start-qwen.sh` |
 | Qwen4 Low v2.1 (`512K`, `32K` hot-KV) | `start-qwen4-512k.cmd` | `./start-qwen4-512k.sh` |
 | Qwen4 Mid (`1M`, 16 GB resident / 12 GB MoE) | `start-qwen4-mid-1m.cmd` | `./start-qwen4-mid-1m.sh` |
 | Qwen4 Mid (`512K`, 16 GB resident / 12 GB MoE) | `start-qwen4-mid-512k.cmd` | `./start-qwen4-mid-512k.sh` |
@@ -80,6 +80,6 @@ If an old updater fails, download the current installer from the [quickstart](..
 
 ## Verify a manual download
 
-Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.0). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.0-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.0-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
+Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.1). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.1-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.1-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
 
 [Client setup](../docs/API.md) · [FAQ](../docs/FAQ.md) · [Report a problem](../docs/FEEDBACK.md)

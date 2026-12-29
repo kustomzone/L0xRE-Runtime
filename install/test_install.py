@@ -208,8 +208,8 @@ class SelectionTests(unittest.TestCase):
             for flags, expected in [
                 ([], 11000766368),
                 (["--no-vision"], 10654855424),
-                (["--profile", "qwen4-512k"], 27273903936),
-                (["--profile", "qwen4-mid-1m"], 30566406368),
+                (["--profile", "qwen4-512k"], 33678375680),
+                (["--profile", "qwen4-mid-1m"], 37329101344),
                 (["--runtime-only"], 0),
             ]:
                 with self.subTest(flags=flags), redirect_stdout(io.StringIO()) as out:
@@ -420,7 +420,7 @@ class IntegrationTests(unittest.TestCase):
 
 class PublishedV011CatalogTests(unittest.TestCase):
     def test_live_routes_cover_supported_presets_without_certifying_other_cards(self):
-        # v0.3.0 archives are build- and checksum-verified across all 6 routes; GPU smoke on packed archives is recorded honestly in validation_scope.
+        # v0.3.1 archives are build- and checksum-verified across all 6 routes (linux sm89 runtime-qualified on RTX 4090); certified_gpu_names stays empty to match prior convention.
         cards = [('sm86', 'NVIDIA GeForce RTX 3060', False),
                  ('sm86', 'NVIDIA GeForce RTX 3090', False),
                  ('sm89', 'NVIDIA GeForce RTX 4090', False),
@@ -445,6 +445,13 @@ class PublishedV011CatalogTests(unittest.TestCase):
                     self.assertEqual([r['key'] for r in assets['qwen']], ['model', 'model_2', 'draft', 'mmproj'])
                     self.assertEqual(assets['qwen'][-1]['filename'], 'mmproj-Qwen4-35B-A3B-BF16.gguf')
                     self.assertIn('qwen4-mid', assets)
+                    self.assertEqual(assets['qwen'][0]['filename'], 'L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf')
+                    self.assertEqual(assets['qwen'][1]['filename'], 'L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf')
+                    self.assertEqual(assets['qwen4-mid'][0]['filename'], 'L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf')
+                    self.assertEqual(assets['qwen4-mid'][1]['filename'], 'L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf')
+                    self.assertEqual(assets['qwen4-8gb'][0]['filename'], 'L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf')
+                    self.assertEqual(assets['qwen4-reduced-12gb'][0]['filename'], 'L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf')
+                    self.assertEqual(assets['qwen4-mid-12gb'][0]['filename'], 'L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf')
                     self.assertEqual(assets['glimmer-low'][0]['filename'], 'L0xRE-Muse-Glimmer-1.5-30B-V2-Low-QSA.gguf')
                     self.assertEqual(assets['glimmer-mid'][0]['filename'], 'L0xRE-Muse-Glimmer-1.5-30B-V2-Mid-QSA.gguf')
                     self.assertEqual(assets['glimmer-high'][0]['filename'], 'L0xRE-Muse-Glimmer-1.5-30B-V2-High-QSA.gguf')

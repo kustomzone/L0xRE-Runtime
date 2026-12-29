@@ -1,6 +1,6 @@
 # L0xRE Runtime user guide
 
-[Start here](../README.md) · [Latest download](https://github.com/seanyourhighness/L0xRE-Runtime/releases/latest) · [v0.3.0 release notes](V030-RELEASE.md)
+[Start here](../README.md) · [Latest download](https://github.com/seanyourhighness/L0xRE-Runtime/releases/latest) · [v0.3.1 release notes](V031-RELEASE.md)
 
 ## From download to first reply
 

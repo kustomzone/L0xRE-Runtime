@@ -3,14 +3,14 @@
   "packages": {
     "linux": {
       "sm86": {
-        "filename": "L0xRE-v0.3.0-linux-sm86.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.0/L0xRE-v0.3.0-linux-sm86.tar.zst",
-        "sha256": "f89cbd2f960b740331f838b2a56726e06806cc56a4cd00f6c811d248f2101ac7",
-        "bytes": 465336346,
+        "filename": "L0xRE-v0.3.1-linux-sm86.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.1/L0xRE-v0.3.1-linux-sm86.tar.zst",
+        "sha256": "558fe056308ba92795498c6413db57342eedfdaae5f3978a6346a4c606f8189d",
+        "bytes": 431327754,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.3.0 unified L0xRE-next runtime (72c916e87def, l0xre-kv 9c7591c3): Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, Qwen4 Low v2.1/Mid (incl. 8GB/12GB hybrid), and Qwen3.8 27B Low/Mid with fanout-ready default serving, half-bit/INT8-fold ESCHA, bundled CUDA 13.3, embedded WebUI, and on-demand vision",
+        "profile": "v0.3.1 unified L0xRE-next runtime (ba3a7862ee92, l0xre-kv 9c7591c3): Qwen4-35B-A3B V4-Low/V4-Mid (PAIR1-W18/W16 ragged MoE + Q8_0 engram, CUBLAS=2 + MOE_I8=1), Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, legacy Qwen4 8GB/12GB hybrid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, and on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -91,211 +91,211 @@
           "qwen": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-8gb": [
@@ -528,21 +528,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.3.0 linux sm86 archive, 203 sm_86 cubins, SHA256SUMS, and launcher verified (prior runtime 6dae074/d6ad2e4 qualified live on RTX 5090/4090/3060)",
+        "validation_scope": "v0.3.1 linux sm86 archive, 204 sm_86 cubins, SHA256SUMS, and launcher verified (same CUDA/C++ runtime ba3a786 qualified live on Linux RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.0",
-        "artifact_build_commit": "72c916e87defc95ee4360dfef2ae7ae6774ac56a",
-        "manifest_sha256": "a23ad8a8e4db32586f8ff920d06ef32e616943e41c088a5a02cbe0b0178561fb"
+        "artifact_build_tag": "l0xre-v0.3.1",
+        "artifact_build_commit": "ba3a7862ee92ecbacbd0d6c1eb5b004c0e390d3d",
+        "manifest_sha256": "cac53666000fa45aa9d19b1786ade0dffeff163370d388304bccfbadceed9b44"
       },
       "sm89": {
-        "filename": "L0xRE-v0.3.0-linux-sm89.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.0/L0xRE-v0.3.0-linux-sm89.tar.zst",
-        "sha256": "2ba419e43cbc5d5a436e29e94b7935d669b115a8b996e3d9f6c202e7fd8718ea",
-        "bytes": 464234085,
+        "filename": "L0xRE-v0.3.1-linux-sm89.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.1/L0xRE-v0.3.1-linux-sm89.tar.zst",
+        "sha256": "c3d388130755d3c9f3a5090c69226008441bfbfda0711065965309462e9bb6d6",
+        "bytes": 431342925,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.3.0 unified L0xRE-next runtime (72c916e87def, l0xre-kv 9c7591c3): Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, Qwen4 Low v2.1/Mid (incl. 8GB/12GB hybrid), and Qwen3.8 27B Low/Mid with fanout-ready default serving, half-bit/INT8-fold ESCHA, bundled CUDA 13.3, embedded WebUI, and on-demand vision",
+        "profile": "v0.3.1 unified L0xRE-next runtime (ba3a7862ee92, l0xre-kv 9c7591c3): Qwen4-35B-A3B V4-Low/V4-Mid (PAIR1-W18/W16 ragged MoE + Q8_0 engram, CUBLAS=2 + MOE_I8=1), Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, legacy Qwen4 8GB/12GB hybrid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, and on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -623,211 +623,211 @@
           "qwen": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-8gb": [
@@ -1060,21 +1060,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.3.0 linux sm89 archive, 203 sm_89 cubins, SHA256SUMS, and launcher verified (prior runtime 6dae074/d6ad2e4 qualified live on RTX 5090/4090/3060)",
+        "validation_scope": "v0.3.1 linux sm89 archive, 204 sm_89 cubins, SHA256SUMS, and launcher verified; runtime e7808d1/ba3a786 qualified live on RTX 4090 (WT2, leak.py, DFlash2 -np 1/-np 4, cache guard, compat smokes)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.0",
-        "artifact_build_commit": "72c916e87defc95ee4360dfef2ae7ae6774ac56a",
-        "manifest_sha256": "a23ad8a8e4db32586f8ff920d06ef32e616943e41c088a5a02cbe0b0178561fb"
+        "artifact_build_tag": "l0xre-v0.3.1",
+        "artifact_build_commit": "ba3a7862ee92ecbacbd0d6c1eb5b004c0e390d3d",
+        "manifest_sha256": "cac53666000fa45aa9d19b1786ade0dffeff163370d388304bccfbadceed9b44"
       },
       "sm120": {
-        "filename": "L0xRE-v0.3.0-linux-sm120.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.0/L0xRE-v0.3.0-linux-sm120.tar.zst",
-        "sha256": "a46ab31a62950b19ef693d6116c3872ad383af8e7c46d6f71ddef2cf5188b8b7",
-        "bytes": 468596805,
+        "filename": "L0xRE-v0.3.1-linux-sm120.tar.zst",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.1/L0xRE-v0.3.1-linux-sm120.tar.zst",
+        "sha256": "10383f8221ba9404193f9753cca21b57deba103ec43cf7f49d63ec38f626afd8",
+        "bytes": 469844426,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.3.0 unified L0xRE-next runtime (72c916e87def, l0xre-kv 9c7591c3): Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, Qwen4 Low v2.1/Mid (incl. 8GB/12GB hybrid), and Qwen3.8 27B Low/Mid with fanout-ready default serving, half-bit/INT8-fold ESCHA, bundled CUDA 13.3, embedded WebUI, and on-demand vision",
+        "profile": "v0.3.1 unified L0xRE-next runtime (ba3a7862ee92, l0xre-kv 9c7591c3): Qwen4-35B-A3B V4-Low/V4-Mid (PAIR1-W18/W16 ragged MoE + Q8_0 engram, CUBLAS=2 + MOE_I8=1), Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, legacy Qwen4 8GB/12GB hybrid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, and on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -1155,211 +1155,211 @@
           "qwen": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-8gb": [
@@ -1592,23 +1592,23 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.3.0 linux sm120 archive, 203 sm_120a cubins, SHA256SUMS, and launcher verified; standalone --version verified on host (prior runtime 6dae074/d6ad2e4 qualified live on RTX 5090/4090/3060)",
+        "validation_scope": "v0.3.1 linux sm120 archive, 204 sm_120a cubins, SHA256SUMS, and launcher verified (same CUDA/C++ runtime ba3a786 qualified live on Linux RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.0",
-        "artifact_build_commit": "72c916e87defc95ee4360dfef2ae7ae6774ac56a",
-        "manifest_sha256": "a23ad8a8e4db32586f8ff920d06ef32e616943e41c088a5a02cbe0b0178561fb"
+        "artifact_build_tag": "l0xre-v0.3.1",
+        "artifact_build_commit": "ba3a7862ee92ecbacbd0d6c1eb5b004c0e390d3d",
+        "manifest_sha256": "cac53666000fa45aa9d19b1786ade0dffeff163370d388304bccfbadceed9b44"
       }
     },
     "windows": {
       "sm86": {
-        "filename": "L0xRE-v0.3.0-windows-sm86.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.0/L0xRE-v0.3.0-windows-sm86.zip",
-        "sha256": "0d7e5ff9a7f08deb7a47b3d0530a9fec2141dab11ba5b77643dfbd806ab01a58",
-        "bytes": 431777701,
+        "filename": "L0xRE-v0.3.1-windows-sm86.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.1/L0xRE-v0.3.1-windows-sm86.zip",
+        "sha256": "1b22dd1aaf078d08b7da3e3e4ce18458815ac76a644a32c5f6a37cd8044a19fa",
+        "bytes": 432762210,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.3.0 unified L0xRE-next runtime (72c916e87def, l0xre-kv 9c7591c3): Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, Qwen4 Low v2.1/Mid (incl. 8GB/12GB hybrid), and Qwen3.8 27B Low/Mid with fanout-ready default serving, half-bit/INT8-fold ESCHA, bundled CUDA 13.3, embedded WebUI, and on-demand vision",
+        "profile": "v0.3.1 unified L0xRE-next runtime (ba3a7862ee92, l0xre-kv 9c7591c3): Qwen4-35B-A3B V4-Low/V4-Mid (PAIR1-W18/W16 ragged MoE + Q8_0 engram, CUBLAS=2 + MOE_I8=1), Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, legacy Qwen4 8GB/12GB hybrid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, and on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -1689,211 +1689,211 @@
           "qwen": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-8gb": [
@@ -2126,21 +2126,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.3.0 windows sm86 archive, 203 sm_86 cubins, SHA256SUMS, and launcher verified (prior runtime 6dae074/d6ad2e4 qualified live on RTX 5090/4090/3060)",
+        "validation_scope": "v0.3.1 windows sm86 archive, 204 sm_86 cubins, SHA256SUMS, and launcher verified (same CUDA/C++ runtime ba3a786 qualified live on Linux RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.0",
-        "artifact_build_commit": "72c916e87defc95ee4360dfef2ae7ae6774ac56a",
-        "manifest_sha256": "a23ad8a8e4db32586f8ff920d06ef32e616943e41c088a5a02cbe0b0178561fb"
+        "artifact_build_tag": "l0xre-v0.3.1",
+        "artifact_build_commit": "ba3a7862ee92ecbacbd0d6c1eb5b004c0e390d3d",
+        "manifest_sha256": "cac53666000fa45aa9d19b1786ade0dffeff163370d388304bccfbadceed9b44"
       },
       "sm89": {
-        "filename": "L0xRE-v0.3.0-windows-sm89.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.0/L0xRE-v0.3.0-windows-sm89.zip",
-        "sha256": "f5cdb5c100e0f28fc9dc06e47532fba6fd84d930828cd4dc6d2739e5051a3c9d",
-        "bytes": 433000808,
+        "filename": "L0xRE-v0.3.1-windows-sm89.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.1/L0xRE-v0.3.1-windows-sm89.zip",
+        "sha256": "141227f57a14304e5d4f91f95a13a526df1b2789b055c2b412ac4ba125edde91",
+        "bytes": 433985098,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.3.0 unified L0xRE-next runtime (72c916e87def, l0xre-kv 9c7591c3): Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, Qwen4 Low v2.1/Mid (incl. 8GB/12GB hybrid), and Qwen3.8 27B Low/Mid with fanout-ready default serving, half-bit/INT8-fold ESCHA, bundled CUDA 13.3, embedded WebUI, and on-demand vision",
+        "profile": "v0.3.1 unified L0xRE-next runtime (ba3a7862ee92, l0xre-kv 9c7591c3): Qwen4-35B-A3B V4-Low/V4-Mid (PAIR1-W18/W16 ragged MoE + Q8_0 engram, CUBLAS=2 + MOE_I8=1), Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, legacy Qwen4 8GB/12GB hybrid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, and on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -2221,211 +2221,211 @@
           "qwen": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-8gb": [
@@ -2658,21 +2658,21 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.3.0 windows sm89 archive, 203 sm_89 cubins, SHA256SUMS, and launcher verified (prior runtime 6dae074/d6ad2e4 qualified live on RTX 5090/4090/3060)",
+        "validation_scope": "v0.3.1 windows sm89 archive, 204 sm_89 cubins, SHA256SUMS, and launcher verified (same CUDA/C++ runtime ba3a786 qualified live on Linux RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.0",
-        "artifact_build_commit": "72c916e87defc95ee4360dfef2ae7ae6774ac56a",
-        "manifest_sha256": "a23ad8a8e4db32586f8ff920d06ef32e616943e41c088a5a02cbe0b0178561fb"
+        "artifact_build_tag": "l0xre-v0.3.1",
+        "artifact_build_commit": "ba3a7862ee92ecbacbd0d6c1eb5b004c0e390d3d",
+        "manifest_sha256": "cac53666000fa45aa9d19b1786ade0dffeff163370d388304bccfbadceed9b44"
       },
       "sm120": {
-        "filename": "L0xRE-v0.3.0-windows-sm120.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.0/L0xRE-v0.3.0-windows-sm120.zip",
-        "sha256": "9282b7ba20d0a5ae4c731d45d55d39236c6ad0cecdbe23bac419fffad855f6bb",
-        "bytes": 469782962,
+        "filename": "L0xRE-v0.3.1-windows-sm120.zip",
+        "url": "https://github.com/seanyourhighness/L0xRE-Runtime/releases/download/l0xre-v0.3.1/L0xRE-v0.3.1-windows-sm120.zip",
+        "sha256": "a1e793a28b465fc1b8eea9110ae02d6796f128d06f83f07d72cbfe0e325511fb",
+        "bytes": 471284447,
         "status": "build-verified",
         "min_memory_mib": 12000,
         "gpu_name_contains": "",
-        "profile": "v0.3.0 unified L0xRE-next runtime (72c916e87def, l0xre-kv 9c7591c3): Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, Qwen4 Low v2.1/Mid (incl. 8GB/12GB hybrid), and Qwen3.8 27B Low/Mid with fanout-ready default serving, half-bit/INT8-fold ESCHA, bundled CUDA 13.3, embedded WebUI, and on-demand vision",
+        "profile": "v0.3.1 unified L0xRE-next runtime (ba3a7862ee92, l0xre-kv 9c7591c3): Qwen4-35B-A3B V4-Low/V4-Mid (PAIR1-W18/W16 ragged MoE + Q8_0 engram, CUBLAS=2 + MOE_I8=1), Muse Glimmer 1.5 V2 Low/Mid/High, Inkling V4.1, legacy Qwen4 8GB/12GB hybrid, and Qwen3.8 27B Low/Mid with bundled CUDA 13.3, embedded WebUI, and on-demand vision",
         "launcher": "launch.py",
         "launcher_style": "v017",
         "memory_profiles": [
@@ -2753,211 +2753,211 @@
           "qwen": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-              "bytes": 10675505472,
-              "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+              "bytes": 10679833856,
+              "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-1m": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-mid-512k": [
             {
               "key": "model",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-              "bytes": 13968007904,
-              "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+              "bytes": 14330559520,
+              "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf"
             },
             {
               "key": "model_2",
-              "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-              "bytes": 15360344256,
-              "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf"
+              "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+              "bytes": 21760487616,
+              "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf"
             },
             {
               "key": "draft",
               "filename": "qwen4-dflash2-q6_k.gguf",
               "bytes": 335232064,
               "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf"
             },
             {
               "key": "mmproj",
               "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
               "bytes": 902822144,
               "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf"
             }
           ],
           "qwen4-8gb": [
@@ -3190,11 +3190,11 @@
         "certified_gpu_name_contains": "",
         "certified_gpu_names": [],
         "hardware_validation_status": "see validation_scope",
-        "validation_scope": "v0.3.0 windows sm120 archive, 203 sm_120a cubins, SHA256SUMS, and launcher verified; standalone --version verified on host (prior runtime 6dae074/d6ad2e4 qualified live on RTX 5090/4090/3060)",
+        "validation_scope": "v0.3.1 windows sm120 archive, 204 sm_120a cubins, SHA256SUMS, and launcher verified (same CUDA/C++ runtime ba3a786 qualified live on Linux RTX 4090 sm89)",
         "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.3.0",
-        "artifact_build_commit": "72c916e87defc95ee4360dfef2ae7ae6774ac56a",
-        "manifest_sha256": "a23ad8a8e4db32586f8ff920d06ef32e616943e41c088a5a02cbe0b0178561fb"
+        "artifact_build_tag": "l0xre-v0.3.1",
+        "artifact_build_commit": "ba3a7862ee92ecbacbd0d6c1eb5b004c0e390d3d",
+        "manifest_sha256": "cac53666000fa45aa9d19b1786ade0dffeff163370d388304bccfbadceed9b44"
       }
     }
   },
@@ -3241,8 +3241,8 @@
     ],
     "minimum_vram_mib_per_gpu": 12000
   },
-  "release": "l0xre-v0.3.0",
-  "release_source_commit": "72c916e87defc95ee4360dfef2ae7ae6774ac56a",
+  "release": "l0xre-v0.3.1",
+  "release_source_commit": "ba3a7862ee92ecbacbd0d6c1eb5b004c0e390d3d",
   "measured_platforms": [
     "linux/sm86/12gb",
     "linux/sm89/12gb",

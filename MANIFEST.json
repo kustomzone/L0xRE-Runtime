@@ -1,49 +1,49 @@
 {
   "schema_version": 2,
-  "release": "l0xre-v0.3.0",
-  "source_commit": "72c916e87defc95ee4360dfef2ae7ae6774ac56a",
+  "release": "l0xre-v0.3.1",
+  "source_commit": "ba3a7862ee92ecbacbd0d6c1eb5b004c0e390d3d",
   "assets": [
     {
       "platform": "linux",
       "arch": "sm86",
-      "filename": "L0xRE-v0.3.0-linux-sm86.tar.zst",
-      "bytes": 465336346,
-      "sha256": "f89cbd2f960b740331f838b2a56726e06806cc56a4cd00f6c811d248f2101ac7"
+      "filename": "L0xRE-v0.3.1-linux-sm86.tar.zst",
+      "bytes": 431327754,
+      "sha256": "558fe056308ba92795498c6413db57342eedfdaae5f3978a6346a4c606f8189d"
     },
     {
       "platform": "linux",
       "arch": "sm89",
-      "filename": "L0xRE-v0.3.0-linux-sm89.tar.zst",
-      "bytes": 464234085,
-      "sha256": "2ba419e43cbc5d5a436e29e94b7935d669b115a8b996e3d9f6c202e7fd8718ea"
+      "filename": "L0xRE-v0.3.1-linux-sm89.tar.zst",
+      "bytes": 431342925,
+      "sha256": "c3d388130755d3c9f3a5090c69226008441bfbfda0711065965309462e9bb6d6"
     },
     {
       "platform": "linux",
       "arch": "sm120",
-      "filename": "L0xRE-v0.3.0-linux-sm120.tar.zst",
-      "bytes": 468596805,
-      "sha256": "a46ab31a62950b19ef693d6116c3872ad383af8e7c46d6f71ddef2cf5188b8b7"
+      "filename": "L0xRE-v0.3.1-linux-sm120.tar.zst",
+      "bytes": 469844426,
+      "sha256": "10383f8221ba9404193f9753cca21b57deba103ec43cf7f49d63ec38f626afd8"
     },
     {
       "platform": "windows",
       "arch": "sm86",
-      "filename": "L0xRE-v0.3.0-windows-sm86.zip",
-      "bytes": 431777701,
-      "sha256": "0d7e5ff9a7f08deb7a47b3d0530a9fec2141dab11ba5b77643dfbd806ab01a58"
+      "filename": "L0xRE-v0.3.1-windows-sm86.zip",
+      "bytes": 432762210,
+      "sha256": "1b22dd1aaf078d08b7da3e3e4ce18458815ac76a644a32c5f6a37cd8044a19fa"
     },
     {
       "platform": "windows",
       "arch": "sm89",
-      "filename": "L0xRE-v0.3.0-windows-sm89.zip",
-      "bytes": 433000808,
-      "sha256": "f5cdb5c100e0f28fc9dc06e47532fba6fd84d930828cd4dc6d2739e5051a3c9d"
+      "filename": "L0xRE-v0.3.1-windows-sm89.zip",
+      "bytes": 433985098,
+      "sha256": "141227f57a14304e5d4f91f95a13a526df1b2789b055c2b412ac4ba125edde91"
     },
     {
       "platform": "windows",
       "arch": "sm120",
-      "filename": "L0xRE-v0.3.0-windows-sm120.zip",
-      "bytes": 469782962,
-      "sha256": "9282b7ba20d0a5ae4c731d45d55d39236c6ad0cecdbe23bac419fffad855f6bb"
+      "filename": "L0xRE-v0.3.1-windows-sm120.zip",
+      "bytes": 471284447,
+      "sha256": "a1e793a28b465fc1b8eea9110ae02d6796f128d06f83f07d72cbfe0e325511fb"
     }
   ],
   "hf_models": {
@@ -79,77 +79,77 @@
     },
     "qwen4": {
       "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
-      "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d",
+      "commit": "1fb005ce6289d5e0c5c461d18449dba167563d6e",
       "files": {
-        "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf": {
-          "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
-          "bytes": 10675505472,
-          "sha256": "e11b9a342fd7be900e6c089d11e56addbced020e9bc56e0a5e59d1c5e04cce58",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00001-of-00002.gguf",
+        "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf": {
+          "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
+          "bytes": 10679833856,
+          "sha256": "ce217011118fd6348caaf200251914d7a737bb96eb7a63cf8e8352fc17f15555",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00001-of-00002.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
-          "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d"
+          "commit": "1fb005ce6289d5e0c5c461d18449dba167563d6e"
         },
-        "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf": {
-          "filename": "L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
-          "bytes": 15360344256,
-          "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/L0xRE-Qwen4-35B-A3B-Low-v2.1-00002-of-00002.gguf",
+        "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf": {
+          "filename": "L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
+          "bytes": 21760487616,
+          "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/L0xRE-Qwen4-35B-A3B-V4-Low-00002-of-00002.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
-          "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d"
+          "commit": "1fb005ce6289d5e0c5c461d18449dba167563d6e"
         },
         "qwen4-dflash2-q6_k.gguf": {
           "filename": "qwen4-dflash2-q6_k.gguf",
           "bytes": 335232064,
           "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/qwen4-dflash2-q6_k.gguf",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/qwen4-dflash2-q6_k.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
-          "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d"
+          "commit": "1fb005ce6289d5e0c5c461d18449dba167563d6e"
         },
         "mmproj-Qwen4-35B-A3B-BF16.gguf": {
           "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
           "bytes": 902822144,
           "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/4204a93a72a7bd5c58f451d2fa135a9103597f8d/mmproj-Qwen4-35B-A3B-BF16.gguf",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1/resolve/1fb005ce6289d5e0c5c461d18449dba167563d6e/mmproj-Qwen4-35B-A3B-BF16.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1",
-          "commit": "4204a93a72a7bd5c58f451d2fa135a9103597f8d"
+          "commit": "1fb005ce6289d5e0c5c461d18449dba167563d6e"
         }
       }
     },
     "qwen4_mid": {
       "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
-      "commit": "343a2ae8af9b6081664281a5217105a1a49c0140",
+      "commit": "84d70b094b52423206579abba979c3c3bf27dcbe",
       "files": {
-        "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf": {
-          "filename": "L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
-          "bytes": 13968007904,
-          "sha256": "6f0d5b252a043f52ee75ae1f20a36471b4cdd3ddd053bf1a7e9815b418605869",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00001-of-00002.gguf",
+        "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf": {
+          "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
+          "bytes": 14330559520,
+          "sha256": "6327765f0cad0e7be36dcab063f5f58c727f52ebb5c047727d7207d93e654654",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00001-of-00002.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
-          "commit": "343a2ae8af9b6081664281a5217105a1a49c0140"
+          "commit": "84d70b094b52423206579abba979c3c3bf27dcbe"
         },
-        "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf": {
-          "filename": "L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
-          "bytes": 15360344256,
-          "sha256": "bc58fdf89fe61b1cb99a79ec907778730437de24202f5b5c3eb32b51cbb5aa24",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/L0xRE-Qwen4-35B-A3B-Mid-00002-of-00002.gguf",
+        "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf": {
+          "filename": "L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
+          "bytes": 21760487616,
+          "sha256": "ac01d34247616a01ccf3c513686664f4b99faf5ecef41813fc38946bd83f7f11",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/L0xRE-Qwen4-35B-A3B-V4-Mid-00002-of-00002.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
-          "commit": "343a2ae8af9b6081664281a5217105a1a49c0140"
+          "commit": "84d70b094b52423206579abba979c3c3bf27dcbe"
         },
         "qwen4-dflash2-q6_k.gguf": {
           "filename": "qwen4-dflash2-q6_k.gguf",
           "bytes": 335232064,
           "sha256": "f265f6b9730911b63b854e4c15de740205300dcce5b8effcab51f0334c33d169",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/qwen4-dflash2-q6_k.gguf",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/qwen4-dflash2-q6_k.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
-          "commit": "343a2ae8af9b6081664281a5217105a1a49c0140"
+          "commit": "84d70b094b52423206579abba979c3c3bf27dcbe"
         },
         "mmproj-Qwen4-35B-A3B-BF16.gguf": {
           "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
           "bytes": 902822144,
           "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/343a2ae8af9b6081664281a5217105a1a49c0140/mmproj-Qwen4-35B-A3B-BF16.gguf",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid/resolve/84d70b094b52423206579abba979c3c3bf27dcbe/mmproj-Qwen4-35B-A3B-BF16.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid",
-          "commit": "343a2ae8af9b6081664281a5217105a1a49c0140"
+          "commit": "84d70b094b52423206579abba979c3c3bf27dcbe"
         }
       }
     },
