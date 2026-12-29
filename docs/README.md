@@ -1,6 +1,6 @@
 # L0xRE Runtime user guide
 
-[Start here](../README.md) · [Latest download](https://github.com/seanyourhighness/L0xRE-Runtime/releases/latest) · [v0.3.1 release notes](V031-RELEASE.md)
+[Start here](../README.md) · [Latest download](https://github.com/seanyourhighness/L0xRE-Runtime/releases/latest) · [v0.3.2 release notes](V032-RELEASE.md)
 
 ## From download to first reply
 
@@ -17,7 +17,7 @@
 | Change context size, GPU, port or model directory | [Installer options and shortcuts](../install/README.md) |
 | Check a download or recover from an update | [Verification and rollback](../install/README.md#updates-and-rollback) |
 | Run parallel fan-out or multi-user serving | [Fan-out guide](../README.md#fan-out-and-multi-user-serving) · [`/fanout` skill](../skills/fanout/SKILL.md) |
-| Find 8 GB / 12 GB hybrid-offload or legacy quants | [Legacy & hybrid-offload quants](LEGACY-QUANTS.md) |
+| Find superseded uniform-K or V1/V2 quants | [Legacy quants](LEGACY-QUANTS.md) |
 | Understand memory use or fix startup problems | [FAQ and troubleshooting](FAQ.md) |
 | Compare prompt processing and generation speed | [Benchmark results](BENCHMARKS.md) |
 | Provide a useful bug report or hardware result | [Support and reporting](FEEDBACK.md) |

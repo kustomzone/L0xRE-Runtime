@@ -1,14 +1,14 @@
 # Guided L0xRE install
 
-The [public catalog](catalog.json) pins **L0xRE v0.3.1**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace (including **Qwen4-35B-A3B V4-Low/V4-Mid** with `Q8_0` Engram, **Muse Glimmer 1.5 30B V2 Low/Mid/High**, **Inkling 2 Mini V4.1**, and **Qwen3.8 27B Low/Mid**).
+The [public catalog](catalog.json) pins **L0xRE v0.3.2**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace (including **Qwen4-35B-A3B V4-Low/V4-Mid/V4-High** with `Q8_0` Engram and ragged MoE hybrid offload, **Muse Glimmer 1.5 30B V3 Low/Mid/High**, **Inkling 2 Mini V4.1**, and **Qwen3.8 27B Low/Mid**).
 
-Four model families are supported out of the box across **14 launcher profiles**:
+Four model families are supported out of the box across **17 launcher profiles**:
 
-- **Qwen4-35B-A3B V4** (`qwen4-1m` / `qwen4-512k`, aliases `qwen4`, `qwen`; `qwen4-mid-1m` / `qwen4-mid-512k`, alias `qwen4-mid`): 1D ragged `PAIR1-W18`/`W16` + host-mapped `Q8_0` Engram (`21.76 GB`) + BF16 vision, linear DFlash2 (`n_max=3`). Both V4 tiers require all MoE layers GPU-resident (`-ngl 99`): **`V4-Low`** (`8.99 GiB` GPU, 12 GB+), **`V4-Mid`** (`12.39 GiB` GPU, 16 GB+).
-- **Muse Glimmer 1.5 30B V2** (`glimmer-low`, `glimmer-mid`, `glimmer-high`): fractional half-bit ESCHA + INT8 fold + DFlash2 v2 + INT4 vision. `glimmer-low` fits 12 GB (`8.98 GiB` GPU), `glimmer-mid` fits 16 GB+ (`12.92 GiB` GPU), and `glimmer-high` fits 24 GB+ (`16.12 GiB` GPU).
+- **Qwen4-35B-A3B V4** (`qwen4-1m`/`512k`, `qwen4-8gb`, `qwen4-reduced-12gb`, aliases `qwen4`/`qwen`; `qwen4-mid-1m`/`512k`, `qwen4-mid-12gb`, alias `qwen4-mid`; `qwen4-high-1m`/`512k`, `qwen4-high-16gb`, alias `qwen4-high`): 1D ragged `PAIR1-W18`/`W16` + host-mapped `Q8_0` Engram (`21.76 GB`) + BF16 vision, linear DFlash2 (`n_max=3`). Supports both all-GPU (`-ngl 99`) and ragged hybrid CPU-expert offload (`8 GB` `qwen4-8gb`, `12 GB` `qwen4-reduced-12gb` & `qwen4-mid-12gb`, `16 GB` `qwen4-high-16gb`).
+- **Muse Glimmer 1.5 30B V3** (`glimmer-low`, `glimmer-mid`, `glimmer-high`): `PAIR1-W18`/`W16` `1/8`-bpw STQ ESCHA (`escha_version=2`) + DFlash2 v2 + INT4 vision. `glimmer-low` fits 12 GB (`8.99 GiB` GPU), `glimmer-mid` fits 16 GB+ (`12.89 GiB` GPU), and `glimmer-high` fits 24 GB+ (`16.08 GiB` GPU).
 - **Inkling 2 Mini V4.1** (`inkling-1m` default, alias `inkling`; `inkling-512k`): smallest download (`11.00 GB` w/ vision, `10.76 GiB` peak on 12 GB), tree DFlash2 (`n_max=7`), `Q8_0` on-demand vision.
 - **Qwen3.8 27B QSA** (`qwen38-low`, `qwen38-mid`): dense 27B with GPU `Q8_0` vision (`11.45 GiB` peak on 12 GB, `15.67 GiB` peak on 16 GB).
-- **Hybrid CPU-offload Qwen4 profiles (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`):** remain pinned to legacy uniform-K `Low-v2.1` / `Mid` checkpoints with `Q5_1` Engram so experts can offload to CPU RAM. See [Legacy & hybrid-offload quants](../docs/LEGACY-QUANTS.md).
+- **Legacy uniform-K Qwen4 and Glimmer V1/V2 checkpoints** remain preserved in their HuggingFace repositories for older installs. See [Legacy quants](../docs/LEGACY-QUANTS.md).
 
 [Check hardware coverage](../docs/FAQ.md#which-gpus-have-been-tested) before choosing WSL2. Linux requires four available CPU cores. Windows requires access to logical processors 0–7.
 
@@ -52,17 +52,19 @@ Stop the running server before switching profiles. Each profile downloads and SH
 | Inkling V4.1 (`512K`, `64K` hot-KV) | `start-inkling-512k.cmd` | `./start-inkling-512k.sh` |
 | Qwen4 V4-Low (`1M`, 12 GB+ all-GPU) | `start-qwen4-1m.cmd` / `start-qwen.cmd` | `./start-qwen4-1m.sh` / `./start-qwen.sh` |
 | Qwen4 V4-Low (`512K`, 12 GB+ all-GPU) | `start-qwen4-512k.cmd` | `./start-qwen4-512k.sh` |
-| Qwen4 V4-Mid (`1M`, 16 GB+ all-GPU) | `start-qwen4-mid-1m.cmd` | `./start-qwen4-mid-1m.sh` |
-| Qwen4 V4-Mid (`512K`, 16 GB+ all-GPU) | `start-qwen4-mid-512k.cmd` | `./start-qwen4-mid-512k.sh` |
-| Muse Glimmer 1.5 V2 Low (12 GB+) | `start-glimmer-low.cmd` | `./start-glimmer-low.sh` |
-| Muse Glimmer 1.5 V2 Mid (16 GB+) | `start-glimmer-mid.cmd` | `./start-glimmer-mid.sh` |
-| Muse Glimmer 1.5 V2 High (24 GB+) | `start-glimmer-high.cmd` | `./start-glimmer-high.sh` |
+| Qwen4 V4-Low Hybrid (`8gb` / `reduced-12gb`) | `start-qwen4-8gb.cmd` / `start-qwen4-reduced-12gb.cmd` | `./start-qwen4-8gb.sh` / `./start-qwen4-reduced-12gb.sh` |
+| Qwen4 V4-Mid (`1M` / `512K`, 16 GB+ all-GPU) | `start-qwen4-mid-1m.cmd` / `start-qwen4-mid-512k.cmd` | `./start-qwen4-mid-1m.sh` / `./start-qwen4-mid-512k.sh` |
+| Qwen4 V4-Mid Hybrid (`12gb`) | `start-qwen4-mid-12gb.cmd` | `./start-qwen4-mid-12gb.sh` |
+| Qwen4 V4-High (`1M` / `512K`, 24 GB+ all-GPU) | `start-qwen4-high-1m.cmd` / `start-qwen4-high-512k.cmd` | `./start-qwen4-high-1m.sh` / `./start-qwen4-high-512k.sh` |
+| Qwen4 V4-High Hybrid (`16gb`) | `start-qwen4-high-16gb.cmd` | `./start-qwen4-high-16gb.sh` |
+| Muse Glimmer 1.5 V3 Low (12 GB+) | `start-glimmer-low.cmd` | `./start-glimmer-low.sh` |
+| Muse Glimmer 1.5 V3 Mid (16 GB+) | `start-glimmer-mid.cmd` | `./start-glimmer-mid.sh` |
+| Muse Glimmer 1.5 V3 High (24 GB+) | `start-glimmer-high.cmd` | `./start-glimmer-high.sh` |
 | Qwen3.8 27B Low (12 GB+) | `start-qwen38-low.cmd` | `./start-qwen38-low.sh` |
 | Qwen3.8 27B Mid (16 GB+) | `start-qwen38-mid.cmd` | `./start-qwen38-mid.sh` |
-| Legacy hybrid CPU-offload (`8gb` / `reduced-12gb` / `mid-12gb`) | `start-qwen4-8gb.cmd` / `start-qwen4-reduced-12gb.cmd` / `start-qwen4-mid-12gb.cmd` | `./start-qwen4-8gb.sh` / `./start-qwen4-reduced-12gb.sh` / `./start-qwen4-mid-12gb.sh` |
 
 Installer options:
-- `--profile <name>` / `-Profile <name>`: choose initial default profile (`inkling-1m`, `inkling-512k`, `qwen4-1m`, `qwen4-512k`, `qwen4-mid-1m`, `qwen4-mid-512k`, `glimmer-low`, `glimmer-mid`, `glimmer-high`, `qwen38-low`, `qwen38-mid`, `qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`, plus aliases `inkling`/`qwen`/`qwen4`/`qwen4-mid`).
+- `--profile <name>` / `-Profile <name>`: choose initial default profile (`inkling-1m`, `inkling-512k`, `qwen4-1m`, `qwen4-512k`, `qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-1m`, `qwen4-mid-512k`, `qwen4-mid-12gb`, `qwen4-high-1m`, `qwen4-high-512k`, `qwen4-high-16gb`, `glimmer-low`, `glimmer-mid`, `glimmer-high`, `qwen38-low`, `qwen38-mid`, plus aliases `inkling`/`qwen`/`qwen4`/`qwen4-mid`/`qwen4-high`).
 - `--no-vision` / `-NoVision`: text-only mode (skips downloading the vision projector).
 - `--models-dir` / `-ModelsDir`: point to existing model downloads.
 - `--gpu` / `-Gpu`: select a physical GPU by index or UUID.
@@ -89,6 +91,6 @@ If an old updater fails, download the current installer from the [quickstart](..
 
 ## Verify a manual download
 
-Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.1). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.1-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.1-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
+Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.2). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.2-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.2-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
 
 [Client setup](../docs/API.md) · [Legacy quants](../docs/LEGACY-QUANTS.md) · [FAQ](../docs/FAQ.md) · [Report a problem](../docs/FEEDBACK.md)

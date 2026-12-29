@@ -2,34 +2,35 @@
 
 Run **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **Inkling 2 Mini**, and **Qwen3.8 27B** locally on your NVIDIA RTX GPU. The guided installer selects a self-contained Windows or Linux build (CUDA 13.3 and compiler runtimes bundled), verifies the model files, and creates shortcuts for an OpenAI-compatible server with embedded WebUI, DFlash2 speculative decoding, KV-prefix-sharing fan-out, and on-demand vision.
 
-[Download v0.3.1](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.1) · [User guide](docs/README.md) · [Fan-out guide](#fan-out-and-multi-user-serving) · [Legacy quants](docs/LEGACY-QUANTS.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.3.1 Release notes](docs/V031-RELEASE.md)
+[Download v0.3.2](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.2) · [User guide](docs/README.md) · [Fan-out guide](#fan-out-and-multi-user-serving) · [Legacy quants](docs/LEGACY-QUANTS.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.3.2 Release notes](docs/V032-RELEASE.md)
 
-**What's new in [v0.3.1](docs/V031-RELEASE.md):** **Qwen4-35B-A3B V4** (`V4-Low` and `V4-Mid`) with 1D ragged per-expert mixed-bitrate MoE, `PAIR1-W18`/`W16` `1/8`-bpw STQ kernels (`L0XRE_ESCHA_PAIR1_CUBLAS=2` + `L0XRE_ESCHA_PAIR1_MOE_I8=1` enabled in V4 profiles), `Q8_0` Engram shard parity, **`V4-Mid` `-np 4` `+16.3%`** (`457.0 agg t/s` on RTX 4090), and six deep-audit bug fixes.
+**What's new in [v0.3.2](docs/V032-RELEASE.md):** **Qwen4-35B-A3B V4-High** (`16 GB` hybrid & `24 GB+` all-GPU), **Qwen4 V4 ragged MoE hybrid CPU-offload** beating legacy uniform-K parity on `8 GB` (`qwen4-8gb`) and `12 GB` (`qwen4-reduced-12gb`, `qwen4-mid-12gb`), **Muse Glimmer 1.5 30B V3** (`Low`, `Mid`, `High` — `PAIR1-W18`/`W16` `1/8`-bpw STQ with `-9.4%` to `-27.0%` lower KLD vs V2), and **`escha_pair1_dense_quad_wide_kernel`** (`n_rows=9..16`, `0` spills across `sm_86`/`sm_89`/`sm_120a`).
 
-Previous releases: [v0.3.0](docs/V030-RELEASE.md) (Glimmer V2 + default fan-out) · [v0.2.3](docs/V023-RELEASE.md) · [v0.2.2](docs/V022-RELEASE.md) · [v0.2.1](docs/V021-RELEASE.md) · [v0.2.0](docs/V020-RELEASE.md)
+Previous releases: [v0.3.1](docs/V031-RELEASE.md) (Qwen4 V4-Low/V4-Mid) · [v0.3.0](docs/V030-RELEASE.md) (Glimmer V2 + default fan-out) · [v0.2.3](docs/V023-RELEASE.md) · [v0.2.2](docs/V022-RELEASE.md) · [v0.2.1](docs/V021-RELEASE.md) · [v0.2.0](docs/V020-RELEASE.md)
 
 ## Choose a model
 
-These are the **newest current quants** supported in `v0.3.1`. Start with **Inkling** for the smallest download, **Glimmer V2 Low** for top 12 GB quality, or **Qwen4 V4-Mid** / **Glimmer V2 Mid** for 16 GB+ GPUs. Pass `--profile <name>` on Linux or `-Profile <name>` on Windows to select any profile at install time.
+These are the **newest current quants** supported in `v0.3.2`. Start with **Inkling** for the smallest download, **Glimmer V3 Low** or **Qwen4 V4-Mid Hybrid** for 12 GB GPUs, **Qwen4 V4-High Hybrid** / **Glimmer V3 Mid** for 16 GB GPUs, or **Qwen4 V4-High** / **Glimmer V3 High** for 24 GB+ GPUs. Pass `--profile <name>` on Linux or `-Profile <name>` on Windows to select any profile at install time.
 
 | Model & Quant | GPU VRAM / Best Fit | Download (w/ vision) | Quality | Profiles |
 | --- | --- | ---: | --- | --- |
-| [Qwen4-35B-A3B V4-Low](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1) | `8.99 GiB` GPU (12 GB+ all-GPU) | `33.68 GB`* | Club 3090 `127/150` (`135` p@3) · WT2 `7.4469` | `qwen4-1m`, `qwen4-512k` |
-| [Qwen4-35B-A3B V4-Mid](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid) | `12.39 GiB` GPU (16 GB+ all-GPU) | `37.33 GB`* | Club 3090 `132/150` (`139` p@3) · WT2 `7.3120` | `qwen4-mid-1m`, `qwen4-mid-512k` |
-| [Muse Glimmer 1.5 30B V2 Low](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA) | `8.98 GiB` GPU (12 GB+) | `14.26 GB` | Club 3090 `134/150` low / `133/150` xhigh · KLD `0.0557` | `glimmer-low` |
-| [Muse Glimmer 1.5 30B V2 Mid](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA) | `12.92 GiB` GPU (16 GB+) | `18.48 GB` | Club 3090 `132/150` · KLD `0.0109` | `glimmer-mid` |
-| [Muse Glimmer 1.5 30B V2 High](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-SweetSpot-QSA) | `16.12 GiB` GPU (24 GB+) | `21.92 GB` | Club 3090 `132/150` · KLD `0.0063` | `glimmer-high` |
+| [Qwen4-35B-A3B V4-Low](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1) | `8.99 GiB` GPU all-GPU · `7.35 GiB` (`8gb`) / `11.08 GiB` (`reduced-12gb`) hybrid | `33.68 GB`* | Club 3090 `127/150` (`135` p@3) · WT2 `7.4469` | `qwen4-1m`, `qwen4-512k`, `qwen4-8gb`, `qwen4-reduced-12gb` |
+| [Qwen4-35B-A3B V4-Mid](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid) | `12.39 GiB` GPU all-GPU · `11.47 GiB` (`12gb`) hybrid | `37.33 GB`* | Club 3090 `132/150` (`139` p@3) · WT2 `7.3120` | `qwen4-mid-1m`, `qwen4-mid-512k`, `qwen4-mid-12gb` |
+| [Qwen4-35B-A3B V4-High](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-High) | `15.18 GiB` GPU all-GPU (`17.80 GiB` loaded @ 1M) · `13.66 GiB` (`16gb`) hybrid | `40.32 GB`* | WT2 `7.3435` (Top-1 `56.75%`) · 36/36 anti-loop | `qwen4-high-1m`, `qwen4-high-512k`, `qwen4-high-16gb` |
+| [Muse Glimmer 1.5 30B V3 Low](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA) | `8.99 GiB` GPU (12 GB+) | `14.26 GB` | WT2 KLD `0.0477` (`-14.4%` vs V2) · PPL `8.5490` | `glimmer-low` |
+| [Muse Glimmer 1.5 30B V3 Mid](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA) | `12.89 GiB` GPU (16 GB+) | `18.45 GB` | WT2 KLD `0.0099` (`-9.4%` vs V2) · PPL `8.3834` | `glimmer-mid` |
+| [Muse Glimmer 1.5 30B V3 High](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-SweetSpot-QSA) | `16.08 GiB` GPU (24 GB+) | `21.88 GB` | WT2 KLD `0.0048` (`-23.1%` vs V2) · PPL `8.3077` | `glimmer-high` |
 | [Inkling 2 Mini V4.1 Low](https://huggingface.co/YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA) | `10.76 GiB` peak (12 GB+, smallest download) | `11.00 GB` | 1M context · 5/5 needle retrieval | `inkling-1m` (default), `inkling-512k` |
 | [Qwen3.8 27B Low QSA](https://huggingface.co/YourHighnessLA/L0xRE-Qwen3.8-27B-Low-QSA) | `11.45 GiB` peak (12 GB+, GPU vision) | `13.33 GB` | Dense 27B QSA | `qwen38-low` |
 | [Qwen3.8 27B Mid QSA](https://huggingface.co/YourHighnessLA/L0xRE-Qwen3.8-27B-Mid-QSA) | `15.67 GiB` peak (16 GB+, GPU vision) | `17.32 GB` | Dense 27B QSA | `qwen38-mid` |
 
-\* **Qwen4 V4 disk vs VRAM:** Qwen4 V4 downloads include a `21.76 GB` host-mapped `Q8_0` Engram split-2 shard that lives in system RAM, not GPU VRAM. Both V4 checkpoints require all MoE layers GPU-resident (`-ngl 99`). Allow **5 GB extra disk space** for runtime setup. [How disk, VRAM and context differ](docs/FAQ.md#why-is-the-download-larger-than-my-vram)
+\* **Qwen4 V4 disk vs VRAM:** Qwen4 V4 downloads include a `21.76 GB` host-mapped `Q8_0` Engram split-2 shard that lives in system RAM, not GPU VRAM. All-GPU profiles (`*-1m`, `*-512k`) keep all MoE layers GPU-resident (`-ngl 99`), while hybrid profiles (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`, `qwen4-high-16gb`) offload the smallest MoE layers to CPU RAM with the GPU device cache. Allow **5 GB extra disk space** for runtime setup. [How disk, VRAM and context differ](docs/FAQ.md#why-is-the-download-larger-than-my-vram)
 
-> **Need an 8 GB GPU, 12 GB hybrid CPU-expert offload (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`), or older V1 / `Low-v2.1` quants?** See **[Legacy & hybrid-offload quants](docs/LEGACY-QUANTS.md)**.
+> **Looking for superseded uniform-K Qwen4 (`Low-v2.1` / `Mid`), Glimmer V1/V2, or historical `v0.1.x` checkpoints?** See **[Legacy quants](docs/LEGACY-QUANTS.md)**.
 
 ## Install and start
 
-Use an **RTX 30, 40 or 50 series GPU with at least 12 GB VRAM** (or 8 GB with `qwen4-8gb` from [Legacy quants](docs/LEGACY-QUANTS.md)) and a CUDA 13.3-compatible NVIDIA driver. **No separate CUDA Toolkit install is required** — every archive bundles CUDA 13.3 and compiler runtime libraries.
+Use an **RTX 30, 40 or 50 series GPU with at least 12 GB VRAM** (or 8 GB with `qwen4-8gb`) and a CUDA 13.3-compatible NVIDIA driver. **No separate CUDA Toolkit install is required** — every archive bundles CUDA 13.3 and compiler runtime libraries.
 
 ### Windows 10 or 11
 
@@ -127,37 +128,44 @@ Stop the server with **Ctrl+C** before starting another profile or updating. Run
 
 | Task | Windows PowerShell | Linux |
 | --- | --- | --- |
-| Qwen4 V4-Low (`1M` / `512K`) | `.\start-qwen4-1m.cmd` / `.\start-qwen4-512k.cmd` | `./start-qwen4-1m.sh` / `./start-qwen4-512k.sh` |
-| Qwen4 V4-Mid (`1M` / `512K`) | `.\start-qwen4-mid-1m.cmd` / `.\start-qwen4-mid-512k.cmd` | `./start-qwen4-mid-1m.sh` / `./start-qwen4-mid-512k.sh` |
-| Muse Glimmer 1.5 V2 Low (12 GB+) | `.\start-glimmer-low.cmd` | `./start-glimmer-low.sh` |
-| Muse Glimmer 1.5 V2 Mid (16 GB+) | `.\start-glimmer-mid.cmd` | `./start-glimmer-mid.sh` |
-| Muse Glimmer 1.5 V2 High (24 GB+) | `.\start-glimmer-high.cmd` | `./start-glimmer-high.sh` |
+| Qwen4 V4-Low (`1M` / `512K`, 12 GB+ all-GPU) | `.\start-qwen4-1m.cmd` / `.\start-qwen4-512k.cmd` | `./start-qwen4-1m.sh` / `./start-qwen4-512k.sh` |
+| Qwen4 V4-Low Hybrid (`8gb` / `reduced-12gb`) | `.\start-qwen4-8gb.cmd` / `.\start-qwen4-reduced-12gb.cmd` | `./start-qwen4-8gb.sh` / `./start-qwen4-reduced-12gb.sh` |
+| Qwen4 V4-Mid (`1M` / `512K`, 16 GB+ all-GPU) | `.\start-qwen4-mid-1m.cmd` / `.\start-qwen4-mid-512k.cmd` | `./start-qwen4-mid-1m.sh` / `./start-qwen4-mid-512k.sh` |
+| Qwen4 V4-Mid Hybrid (`12gb`) | `.\start-qwen4-mid-12gb.cmd` | `./start-qwen4-mid-12gb.sh` |
+| Qwen4 V4-High (`1M` / `512K`, 24 GB+ all-GPU) | `.\start-qwen4-high-1m.cmd` / `.\start-qwen4-high-512k.cmd` | `./start-qwen4-high-1m.sh` / `./start-qwen4-high-512k.sh` |
+| Qwen4 V4-High Hybrid (`16gb`) | `.\start-qwen4-high-16gb.cmd` | `./start-qwen4-high-16gb.sh` |
+| Muse Glimmer 1.5 V3 Low (12 GB+) | `.\start-glimmer-low.cmd` | `./start-glimmer-low.sh` |
+| Muse Glimmer 1.5 V3 Mid (16 GB+) | `.\start-glimmer-mid.cmd` | `./start-glimmer-mid.sh` |
+| Muse Glimmer 1.5 V3 High (24 GB+) | `.\start-glimmer-high.cmd` | `./start-glimmer-high.sh` |
 | Inkling 2 Mini V4.1 (`1M` / `512K`) | `.\start-inkling-1m.cmd` / `.\start-inkling-512k.cmd` | `./start-inkling-1m.sh` / `./start-inkling-512k.sh` |
 | Qwen3.8 27B Low / Mid | `.\start-qwen38-low.cmd` / `.\start-qwen38-mid.cmd` | `./start-qwen38-low.sh` / `./start-qwen38-mid.sh` |
 | Start without vision | `.\start-inkling.cmd --no-vision` | `./start-inkling.sh --no-vision` |
 | Preview / install an update | `.\update.cmd -DryRun` / `.\update.cmd` | `./update.sh --dry-run` / `./update.sh` |
 
-For legacy hybrid CPU-offload shortcuts (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`), see [Legacy quants](docs/LEGACY-QUANTS.md). For custom paths, storage previews, and rollback, see [install/README.md](install/README.md).
+For custom paths, storage previews, and rollback, see [install/README.md](install/README.md). For superseded uniform-K Qwen4 and Glimmer V1/V2 checkpoints, see [Legacy quants](docs/LEGACY-QUANTS.md).
 
 ## Performance highlights
 
-- **Qwen4-35B-A3B V4 (`v0.3.1`, RTX 4090 `sm_89`, `CUBLAS=2 MOE_I8=1`):**
-  - Warm `llama-bench` (`-r 5`) vs prior V4 baseline: **`V4-Mid`** `pp4 +3.1%`, `pp8 +5.4%`, `pp16 +11.2%` (`1,223.7 t/s`), `pp2048 10,172.7 t/s`, `tg128 165.7 t/s`; **`V4-Low`** `pp4 +6.6%`, `pp8 +8.7%`, `pp16 +12.0%` (`1,292.0 t/s`), `pp2048 10,059.0 t/s`, `tg128 172.6 t/s`.
-  - Live DFlash2 `-np 1` (`n_max=3`): **`V4-Mid`** `341.6` code / `236.1` prose / `315.5` json t/s; **`V4-Low`** `337.9` code / `235.1` prose / `313.4` json t/s.
-  - Live DFlash2 `-np 4` (`--serve 4`, `n_max=7`): **`V4-Mid` `457.0 agg t/s`** (`+16.3%`, median slot `22.32 → 18.98 ms/round`).
-  - Full `32×2048` WT2 PPL parity: `V4-Mid` **`7.3120`** (`|Δ| = 0.0030`), `V4-Low` **`7.4469`** (`|Δ| = 0.0011`), `36/36` anti-loop (`0` loops).
-- **Muse Glimmer 1.5 30B V2 (`v0.3.0`):** `~2×` lower quantization KLD vs V1 (`0.0557` Low, `0.0109` Mid, `0.0063` High); `glimmer-low` `150–164 t/s` on RTX 4090, `glimmer-mid` `199.1 t/s` on RTX 5090, `glimmer-high` `131.5 t/s` on RTX 5090.
+- **Qwen4-35B-A3B V4 Hybrid (`v0.3.2`, RTX 3060 `sm_86` & RTX 4090 `sm_89`):**
+  - **`V4-Mid` 12 GB (`qwen4-mid-12gb`, `11,469 MiB`):** essay `102.5 t/s` (`+1.6%` vs legacy uniform-K `Mid`), prime `1,498.7 t/s` (`+9.8%`), `--fanout 4` wave 1 `114.7` (`+21.2%`), wave 2 `145.4 agg t/s` (`+13.9%`, `3.253 s`).
+  - **`V4-Low` 8 GB (`qwen4-8gb`, `7,349 MiB`):** essay `98.5 t/s` (`+32.9%` vs legacy `Low-v2.1`), prime `1,417.3 t/s` (`+9.5%`), `--fanout 4` wave 1 `95.1` (`+17.0%`), wave 2 `116.5 agg t/s` (`+7.0%`).
+  - **`V4-Low` Reduced 12 GB (`qwen4-reduced-12gb`, `-c 1048576`, `11,079 MiB`):** code `158.7 t/s`, prime `1,865.4 t/s`, `--fanout 4` wave 2 `147.3 agg t/s` (`3.129 s`).
+  - **`V4-High` 16 GB (`qwen4-high-16gb`, RTX 4090, `13,664 MiB` peak):** essay `151.8 / 186.3 t/s`, code `179.7 / 210.3 t/s`, prime `2,369.2 t/s`, `--fanout 4` wave 2 `210.5 agg t/s` (`2.262 s`). All-GPU `qwen4-high-1m` loads in `17,796 MiB` on RTX 4090.
+- **Muse Glimmer 1.5 30B V3 (`v0.3.2`, `PAIR1-W18`/`W16` `escha_version=2`):**
+  - Lower quantization KLD across all 3 tiers vs V2: **Low** `0.0557 → 0.0477` (`-14.4%`, Mixed `-27.0%`), **Mid** `0.0109 → 0.0099` (`-9.4%`), **High** `0.0063 → 0.0048` (`-23.1%`, Mixed `-28.3%`).
+  - Exact C++ `32×2048` WT2 PPL parity: Low **`8.5490`** (`|Δ|=0.0120`), Mid **`8.3834`** (`|Δ|=0.0092`), High **`8.3077`** (`|Δ|=0.0150`).
+  - Short prefill gains on RTX 4090 vs V2: Mid `essay +19.0%` (`316.2 t/s`), `code +28.1%` (`331.2 t/s`); High `essay +9.7%` (`285.6 t/s`), `code +13.6%` (`296.7 t/s`); Low `essay +14.5%` (`287.5 t/s`), `code +7.1%` (`202.8 t/s`).
 - **1M context retrieval:** Inkling 2 Mini Low QSA v4.1 and Qwen4 35B-A3B Low v2.1 each recovered **5/5 synthetic codes** past one million tokens on a single RTX 3060 12 GB. [Compare the runs](docs/1M-RETRIEVAL.md) · [Interactive viewer](https://l0xre.com/#retrieval)
-- **Vision:** All 14 launcher profiles include verified on-demand vision projectors (pass `--no-vision` to skip).
+- **Vision:** All 17 launcher profiles include verified on-demand vision projectors (pass `--no-vision` to skip).
 
-Full release numbers and historical comparisons: [v0.3.1 release notes](docs/V031-RELEASE.md) · [v0.3.0 release notes](docs/V030-RELEASE.md) · [Benchmarks](docs/BENCHMARKS.md)
+Full release numbers and historical comparisons: [v0.3.2 release notes](docs/V032-RELEASE.md) · [v0.3.1 release notes](docs/V031-RELEASE.md) · [v0.3.0 release notes](docs/V030-RELEASE.md) · [Benchmarks](docs/BENCHMARKS.md)
 
 ## Architecture
 
 L0xRE ships from the `l0xre-next` architecture rebased directly onto upstream `llama.cpp` (`6a72ead8115d`):
 
 - **Thin marked hooks:** Every edit to an upstream-owned file carries an `L0XRE-HOOK(<topic>)` marker (≤ 20 added lines per hunk), making upstream rebases routine.
-- **Ratchet-only hook-budget ledger:** Upstream additions only shrink — **4,434 added lines across 80 upstream files** in `v0.3.1`.
+- **Ratchet-only hook-budget ledger:** Upstream additions only shrink — **4,421 added lines across 80 upstream files** in `v0.3.2`.
 - **Owned directories & clean-room KV:** Core runtime logic lives in `src/l0xre/`, `tools/server/l0xre/`, `ggml/src/ggml-cuda/exl3/`, and the pinned clean-room `l0xre-kv` library (`9c7591c31bf0cb9683385aab52b65bc8e0f3a0da`).
 - **Mechanical gates (G0–G5):** Every release passes hook/ownership audit (G0), pinned CUDA build receipt (G1), unit/behavior `ctest` suite (G2), stock upstream + real-model parity (G3), and multi-GPU VRAM/speed qualification (G4–G5).
 

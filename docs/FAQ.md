@@ -16,7 +16,7 @@ For Qwen4 Low on 8 GB, use the [manual 512K text preset](V0181-RELEASE.md#512k-t
 
 ## Why is the download larger than my VRAM?
 
-Disk stores the target model, a smaller draft model for speculative decoding and, by default, a vision projector. Qwen4 uses two shards and maps the Engram split-2 shard into host memory (`21.76 GB` `Q8_0` on V4, `15.36 GB` `Q5_1` on legacy uniform-K). Keep both shards together. `qwen4-mid-1m` (`V4-Mid`) keeps all MoE layers on a 16 GB+ GPU; if you need CPU-expert offload on 8 GB or 12 GB cards, use the legacy hybrid profiles (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`) documented in [Legacy quants](LEGACY-QUANTS.md). Choose Inkling for the smallest footprint.
+Disk stores the target model, a smaller draft model for speculative decoding and, by default, a vision projector. Qwen4 uses two shards and maps the Engram split-2 shard into host memory (`21.76 GB` `Q8_0` on V4, `15.36 GB` `Q5_1` on legacy uniform-K). Keep both shards together. In **`v0.3.2+`**, Qwen4 V4 supports both all-GPU (`qwen4-1m`, `qwen4-mid-1m`, `qwen4-high-1m`) and hybrid CPU-expert offload (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`, `qwen4-high-16gb`) via ragged MoE caching. Choose Inkling for the smallest footprint.
 
 ## Should I use 512K or 1M?
 
