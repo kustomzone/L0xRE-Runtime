@@ -1,14 +1,14 @@
 # Guided L0xRE install
 
-The [public catalog](catalog.json) pins **L0xRE v0.3.1**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace (including Qwen4-35B-A3B V4-Low/V4-Mid with `Q8_0` Engram, and Muse Glimmer 1.5 30B V2 Low, Mid, and High).
+The [public catalog](catalog.json) pins **L0xRE v0.3.1**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace (including **Qwen4-35B-A3B V4-Low/V4-Mid** with `Q8_0` Engram, **Muse Glimmer 1.5 30B V2 Low/Mid/High**, **Inkling 2 Mini V4.1**, and **Qwen3.8 27B Low/Mid**).
 
-For the two new hybrid presets, follow the [manual 512K instructions](../docs/V0181-RELEASE.md#512k-text-presets). The 8 GB setup uses the archive directly.
+Four model families are supported out of the box across **14 launcher profiles**:
 
-Three promoted models are supported out of the box, each with **`1M`** (`1,048,576`) and **`512K`** (`524,288`) profiles:
-
-- **`inkling-1m`** (alias `inkling`, default) & **`inkling-512k`**: `L0xRE-v4.1-Inkling-Mini-2-Low-QSA`, tree DFlash2 (`n_max=7`), Q8_0 on-demand vision.
-- **`qwen4-1m`** (aliases `qwen4`, `qwen`) & **`qwen4-512k`**: `L0xRE-Qwen4-35B-A3B-V4-Low` (1D ragged PAIR1-W18/W16 + `Q8_0` PLE + BF16 vision), linear DFlash2 (`n_max=3`). Fits 12 GB VRAM with all MoE layers GPU-resident (`-ngl 99`; use `qwen4-8gb`/`qwen4-reduced-12gb` for partial CPU-expert offload).
-- **`qwen4-mid-1m`** (alias `qwen4-mid`) & **`qwen4-mid-512k`**: `L0xRE-Qwen4-35B-A3B-Mid` (~12.06 GiB body+head). `launch.py` keeps experts on the GPU on 16 GB+ cards and selects `--cpu-moe` on 12 GB cards.
+- **Qwen4-35B-A3B V4** (`qwen4-1m` / `qwen4-512k`, aliases `qwen4`, `qwen`; `qwen4-mid-1m` / `qwen4-mid-512k`, alias `qwen4-mid`): 1D ragged `PAIR1-W18`/`W16` + host-mapped `Q8_0` Engram (`21.76 GB`) + BF16 vision, linear DFlash2 (`n_max=3`). Both V4 tiers require all MoE layers GPU-resident (`-ngl 99`): **`V4-Low`** (`8.99 GiB` GPU, 12 GB+), **`V4-Mid`** (`12.39 GiB` GPU, 16 GB+).
+- **Muse Glimmer 1.5 30B V2** (`glimmer-low`, `glimmer-mid`, `glimmer-high`): fractional half-bit ESCHA + INT8 fold + DFlash2 v2 + INT4 vision. `glimmer-low` fits 12 GB (`8.98 GiB` GPU), `glimmer-mid` fits 16 GB+ (`12.92 GiB` GPU), and `glimmer-high` fits 24 GB+ (`16.12 GiB` GPU).
+- **Inkling 2 Mini V4.1** (`inkling-1m` default, alias `inkling`; `inkling-512k`): smallest download (`11.00 GB` w/ vision, `10.76 GiB` peak on 12 GB), tree DFlash2 (`n_max=7`), `Q8_0` on-demand vision.
+- **Qwen3.8 27B QSA** (`qwen38-low`, `qwen38-mid`): dense 27B with GPU `Q8_0` vision (`11.45 GiB` peak on 12 GB, `15.67 GiB` peak on 16 GB).
+- **Hybrid CPU-offload Qwen4 profiles (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`):** remain pinned to legacy uniform-K `Low-v2.1` / `Mid` checkpoints with `Q5_1` Engram so experts can offload to CPU RAM. See [Legacy & hybrid-offload quants](../docs/LEGACY-QUANTS.md).
 
 [Check hardware coverage](../docs/FAQ.md#which-gpus-have-been-tested) before choosing WSL2. Linux requires four available CPU cores. Windows requires access to logical processors 0–7.
 
@@ -40,7 +40,7 @@ Use `-DryRun` on Windows or `--dry-run` on Linux. Setup prints JSON without down
 - `estimated_model_download_bytes` excludes files with matching names and sizes. The launcher checks hashes before reuse. A damaged file can increase the download.
 - `runtime_reserve_bytes` is the free space required on the installation drive for runtime setup. Keep extra headroom on a separate model drive for downloads (at least 1 GiB beyond the missing files).
 
-For example, preview text-only Qwen4 Low on a separate model drive with `.\install.cmd -DryRun -Profile qwen4-512k -ModelsDir D:\Models -NoVision` or `bash install-l0xre.sh --dry-run --profile qwen4-512k --models-dir /mnt/models --no-vision`. Remove the preview flag to proceed.
+For example, preview text-only Qwen4 V4-Low on a separate model drive with `.\install.cmd -DryRun -Profile qwen4-512k -ModelsDir D:\Models -NoVision` or `bash install-l0xre.sh --dry-run --profile qwen4-512k --models-dir /mnt/models --no-vision`. Remove the preview flag to proceed.
 
 ## Profile shortcuts
 
@@ -50,18 +50,27 @@ Stop the running server before switching profiles. Each profile downloads and SH
 | --- | --- | --- |
 | Inkling V4.1 (`1M`, default) | `start-inkling-1m.cmd` / `start-inkling.cmd` | `./start-inkling-1m.sh` / `./start-inkling.sh` |
 | Inkling V4.1 (`512K`, `64K` hot-KV) | `start-inkling-512k.cmd` | `./start-inkling-512k.sh` |
-| Qwen4 V4-Low (`1M`) | `start-qwen4-1m.cmd` / `start-qwen.cmd` | `./start-qwen4-1m.sh` / `./start-qwen.sh` |
-| Qwen4 Low v2.1 (`512K`, `32K` hot-KV) | `start-qwen4-512k.cmd` | `./start-qwen4-512k.sh` |
-| Qwen4 Mid (`1M`, 16 GB resident / 12 GB MoE) | `start-qwen4-mid-1m.cmd` | `./start-qwen4-mid-1m.sh` |
-| Qwen4 Mid (`512K`, 16 GB resident / 12 GB MoE) | `start-qwen4-mid-512k.cmd` | `./start-qwen4-mid-512k.sh` |
+| Qwen4 V4-Low (`1M`, 12 GB+ all-GPU) | `start-qwen4-1m.cmd` / `start-qwen.cmd` | `./start-qwen4-1m.sh` / `./start-qwen.sh` |
+| Qwen4 V4-Low (`512K`, 12 GB+ all-GPU) | `start-qwen4-512k.cmd` | `./start-qwen4-512k.sh` |
+| Qwen4 V4-Mid (`1M`, 16 GB+ all-GPU) | `start-qwen4-mid-1m.cmd` | `./start-qwen4-mid-1m.sh` |
+| Qwen4 V4-Mid (`512K`, 16 GB+ all-GPU) | `start-qwen4-mid-512k.cmd` | `./start-qwen4-mid-512k.sh` |
+| Muse Glimmer 1.5 V2 Low (12 GB+) | `start-glimmer-low.cmd` | `./start-glimmer-low.sh` |
+| Muse Glimmer 1.5 V2 Mid (16 GB+) | `start-glimmer-mid.cmd` | `./start-glimmer-mid.sh` |
+| Muse Glimmer 1.5 V2 High (24 GB+) | `start-glimmer-high.cmd` | `./start-glimmer-high.sh` |
+| Qwen3.8 27B Low (12 GB+) | `start-qwen38-low.cmd` | `./start-qwen38-low.sh` |
+| Qwen3.8 27B Mid (16 GB+) | `start-qwen38-mid.cmd` | `./start-qwen38-mid.sh` |
+| Legacy hybrid CPU-offload (`8gb` / `reduced-12gb` / `mid-12gb`) | `start-qwen4-8gb.cmd` / `start-qwen4-reduced-12gb.cmd` / `start-qwen4-mid-12gb.cmd` | `./start-qwen4-8gb.sh` / `./start-qwen4-reduced-12gb.sh` / `./start-qwen4-mid-12gb.sh` |
 
-Options:
-- `--profile <name>` / `-Profile <name>`: choose initial default profile (`inkling-1m`, `inkling-512k`, `qwen4-1m`, `qwen4-512k`, `qwen4-mid-1m`, `qwen4-mid-512k`, plus `inkling`/`qwen`/`qwen4`/`qwen4-mid`).
+Installer options:
+- `--profile <name>` / `-Profile <name>`: choose initial default profile (`inkling-1m`, `inkling-512k`, `qwen4-1m`, `qwen4-512k`, `qwen4-mid-1m`, `qwen4-mid-512k`, `glimmer-low`, `glimmer-mid`, `glimmer-high`, `qwen38-low`, `qwen38-mid`, `qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`, plus aliases `inkling`/`qwen`/`qwen4`/`qwen4-mid`).
 - `--no-vision` / `-NoVision`: text-only mode (skips downloading the vision projector).
 - `--models-dir` / `-ModelsDir`: point to existing model downloads.
 - `--gpu` / `-Gpu`: select a physical GPU by index or UUID.
 - `--port` / `-Port`: listen port (default `8080`).
 - `--runtime-archive` / `--runtime-only` / `--catalog`: use a local runtime archive, stage without models, or test a local catalog. On Windows use `-RuntimeArchive`, `-RuntimeOnly` or `-CatalogPath`. A local archive alone does not provide model files.
+
+Runtime concurrency & fan-out flags (passed to `start.sh` / `start.cmd` or any `start-<profile>` shortcut):
+- `--fanout N`, `--serve N`, `--preset auto|low-latency|max-throughput`, `--single-user` (or `--serve 0`): 24 GB+ GPUs default to 16-slot fanout-ready mode; 12 GB GPUs default to `-np 1` and accept `--fanout 4`. See the [Fan-out and multi-user serving guide](../README.md#fan-out-and-multi-user-serving).
 
 ## Updates and rollback
 
@@ -82,4 +91,4 @@ If an old updater fails, download the current installer from the [quickstart](..
 
 Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.1). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.1-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.1-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
 
-[Client setup](../docs/API.md) · [FAQ](../docs/FAQ.md) · [Report a problem](../docs/FEEDBACK.md)
+[Client setup](../docs/API.md) · [Legacy quants](../docs/LEGACY-QUANTS.md) · [FAQ](../docs/FAQ.md) · [Report a problem](../docs/FEEDBACK.md)
