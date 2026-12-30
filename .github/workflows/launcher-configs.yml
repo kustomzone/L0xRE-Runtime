@@ -1,35 +1,9 @@
 name: Launcher configuration checks
 on:
   push:
-    paths:
-      - 'tools/universal/**'
-      - 'install/**'
-      - 'MANIFEST.json'
-      - 'MODEL-SHA256SUMS'
-      - 'tools/check_release.py'
-      - 'tools/test_runtime.py'
-      - 'examples/check_api.py'
-      - 'tools/release-correctness.py'
-      - 'tools/test-release-correctness.py'
-      - 'doctor.py'
-      - 'profiles/**'
-      - 'examples/vision/**'
-      - '.github/workflows/launcher-configs.yml'
+    branches: [main]
   pull_request:
-    paths:
-      - 'tools/universal/**'
-      - 'install/**'
-      - 'MANIFEST.json'
-      - 'MODEL-SHA256SUMS'
-      - 'tools/check_release.py'
-      - 'tools/test_runtime.py'
-      - 'examples/check_api.py'
-      - 'tools/release-correctness.py'
-      - 'tools/test-release-correctness.py'
-      - 'doctor.py'
-      - 'profiles/**'
-      - 'examples/vision/**'
-      - '.github/workflows/launcher-configs.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -39,6 +13,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: Check release pins and local API client
         run: |
+          python3 tools/sync_release_files.py --check
           python3 tools/check_release.py
           python3 tools/test_runtime.py
       - name: Check shell syntax and launcher arguments
