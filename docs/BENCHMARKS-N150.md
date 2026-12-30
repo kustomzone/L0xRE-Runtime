@@ -4,7 +4,7 @@
 
 Every run executed on a single **RTX 4090 (24 GB, Linux, CUDA 13.3, L0xRE `v0.3.3` `sm_89`)** with identical KV precision (`q8_0`, `-c 131072`), identical sampler, identical DFlash2 draft model, and pinned **Club 3090 / BenchLocal `0.11.0`** Docker sandboxes. All **19/19** runs passed strict `verify.py` (`150/150` unique scenarios, `validity=valid`, `sampling=server`, **`0` graph reallocs**, **`0` server errors**).
 
-[← Back to Benchmarks](BENCHMARKS.md) · [Back to L0xRE Runtime README](../README.md) · [v0.3.3 Release Notes](V033-RELEASE.md)
+[← Back to Benchmarks](BENCHMARKS.md) · [Back to L0xRE Runtime README](../README.md) · [v0.3.3 Release Notes](V033-RELEASE.md) · [Interactive HF Blog](https://huggingface.co/spaces/YourHighnessLA/L0xRE-N150-Benchmarks) · [HF Collection](https://huggingface.co/collections/YourHighnessLA/l0xre-v033-n-150-benchmarks-and-active-quants-6b347a7b37628ae395c07475)
 
 ![L0xRE N/150 Head-to-Head Benchmark Summary](assets/n150-2026-12-29/n150-hero-summary.png)
 

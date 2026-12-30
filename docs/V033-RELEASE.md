@@ -2,7 +2,18 @@
 
 [Download](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.3) · [v0.3.2 release notes](V032-RELEASE.md) · [Installer](../install/README.md) · [Legacy quants](LEGACY-QUANTS.md)
 
-**Muse Glimmer 1.5 30B V3 (`PAIR1-W18`) speedups beating V2 across RTX 4090 (`sm_89`) and RTX 3060 (`sm_86`) multi-user fan-out and code decode, rebuilt `V3-Mid-QSA-v2` (`13.55 GB` file / `12.51 GiB` GPU body+head for clean 16 GB desktop fit), speed-preserving desktop display-headroom profiles across Glimmer and Qwen4, and strict launcher CLI parsing (`#54`).**
+**Muse Glimmer 1.5 30B V3 (`PAIR1-W18`) speedups beating V2 across RTX 4090 (`sm_89`) and RTX 3060 (`sm_86`) multi-user fan-out and code decode, rebuilt `V3-Mid-QSA-v2` (`13.55 GB` file / `12.22 GiB` (`13.12 GB`) GPU body+head for clean 16 GB desktop fit), speed-preserving desktop display-headroom profiles across Glimmer and Qwen4, and strict launcher CLI parsing (`#54`).**
+
+### N/150 Competitor Benchmarks (`v0.3.3`, 2,850 verified agentic evals)
+
+![L0xRE N/150 Head-to-Head Benchmark Summary](https://raw.githubusercontent.com/seanyourhighness/L0xRE-Runtime/main/docs/assets/n150-2026-12-29/n150-hero-summary.png)
+
+19 verified **Club 3090 / BenchLocal `0.11.0`** runs (`150` scenarios each, single **RTX 4090 24 GB**, `-c 131072` `q8_0` KV, identical samplers, identical DFlash2 drafts, shared `Q8_0` Engram across all 7 Qwen4 arms, `0` graph reallocs, `0` errors) comparing **L0xRE STQ `PAIR1-W18`** against **Unsloth Dynamic (`UD3.1` / `UD3.5`)** and **ISTA-DASLab `GSQ-RCO`**:
+
+- **Glimmer Low (`~9.1–10.2 GB` GPU):** **`L0xRE V3-Low`** swept both efforts — **`133/150` (`low`)** and **`134/150` (`xhigh`, #1 overall)**, **`236.0 tok/s` sustained** (`+31–42%` faster), `429.2` total tok/pass, fastest wall time (`725s` / `1,691s`, saving 3–7 min on `xhigh`).
+- **Glimmer Mid (`~13.1–13.4 GB` GPU):** `Unsloth UD-Q3_K_XL` led `low` (`136/150` vs `V3-Mid-v2` `131/150`), while **`V3-Mid-v2`** led `low` Non-CLI (`103/110`), fewest tokens (`57.0K` vs `63.3K`), and **`+14%` faster decode** (`204.5` vs `179.8 tok/s`). On `xhigh`, **`V3-Mid-v2` tied `UD-Q3_K_XL` at `129/150`** (`88/90` Core 6, `91s` faster, `228 MiB` less VRAM).
+- **Qwen4 Low (`~9.65–10.68 GB` GPU):** **`L0xRE V4-Low`** won cleanly — **`128/150`** (`+2` vs `Unsloth UD-IQ1_M`, tied `14.31 GB` `UD-IQ2_M`), **#1 Non-CLI (`99/110`)**, **`-28%` fewer tokens** (`170.6K` vs `236.8K`), fastest wall time (`1,150s`), smallest VRAM (`12,246 MiB`).
+- **Runtime fidelity:** **`V4-Mid`** led Qwen4 DFlash2 acceptance (**`53.70%`**), **`V3-Mid-v2`** led Glimmer `xhigh` (**`44.70%`**). Full 19-arm tables, all 5 high-DPI charts, per-pack heatmap & SHA-256 checksums: **[BENCHMARKS-N150.md](BENCHMARKS-N150.md)** · **[Interactive HF Blog](https://huggingface.co/spaces/YourHighnessLA/L0xRE-N150-Benchmarks)** · **[HF Collection](https://huggingface.co/collections/YourHighnessLA/l0xre-v033-n-150-benchmarks-and-active-quants-6b347a7b37628ae395c07475)**.
 
 ### 1. Glimmer V3 `PAIR1-W18` kernel speedups (`ee41a87546ff`, `0` PTXAS spills across `sm_86`/`sm_89`/`sm_120a`)
 
@@ -19,7 +30,7 @@
 ### 2. Rebuilt Muse Glimmer 1.5 30B `V3-Mid-QSA-v2` (16 GB desktop fit)
 
 - **HF repo:** `YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA` @ `6ca57436aabd514f18bc5d5376e714e13375d9ec`
-  - `L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA-v2.gguf`: `14,548,738,624` B (`13.55 GiB` file, `12.51 GiB` GPU body+head, `00c72ff61657fa531e32994007649ff1a8e1a65c079788482998284215804c9c`).
+  - `L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA-v2.gguf`: `14,548,738,624` B (`13.55 GiB` file, `12.22 GiB` (`13.12 GB`) GPU body+head, `00c72ff61657fa531e32994007649ff1a8e1a65c079788482998284215804c9c`).
   - Empirical MCKP + `Q8_0` CPU `token_embd` (reduces download total with vision from `18.45 GB` to `18.06 GB` and trims GPU footprint by `~380 MiB`).
   - Verification: C++ `32×2048` `eval_wt2` PPL **`8.3846`** vs PyTorch `8.3973` (`Δ = -0.0127`), Mixed KLD improved, `36/36` multi-seed anti-loop clean (`0` loops), 17K QSA needle `ok=True`.
   - Previous `L0xRE-Muse-Glimmer-1.5-30B-V3-Mid-QSA.gguf` (v1) remains preserved in the same HuggingFace repo and is documented in [LEGACY-QUANTS.md](LEGACY-QUANTS.md).

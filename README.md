@@ -39,7 +39,7 @@ These are the **newest current quants** supported in `v0.3.3`. Start with **Inkl
 - **Qwen4 Low (`~9.65–10.68 GB` GPU):** **`V4-Low` won cleanly** — **`128/150`** (`+2` vs `UD-IQ1_M`, tied `14.31 GB` `UD-IQ2_M`), **#1 Non-CLI (`99/110`)**, **`-28%` fewer tokens** (`170.6K` vs `236.8K`), fastest wall time (`1,150s`), smallest VRAM (`12,246 MiB`).
 - **Runtime fidelity:** **`V4-Mid`** ranked #1 in Qwen4 DFlash2 acceptance (**`53.70%`**), **`V3-Mid-v2`** ranked #1 in Glimmer `xhigh` (**`44.70%`**), **`0`** graph reallocs across all 19 valid runs.
 
-**[Read the full N/150 benchmark report, all 5 charts, per-pack heatmap & checksums →](docs/BENCHMARKS-N150.md)**
+**[Read the full N/150 benchmark report, all 5 charts, per-pack heatmap & checksums →](docs/BENCHMARKS-N150.md)** · **[Interactive HuggingFace Blog Space →](https://huggingface.co/spaces/YourHighnessLA/L0xRE-N150-Benchmarks)** · **[HF Collection →](https://huggingface.co/collections/YourHighnessLA/l0xre-v033-n-150-benchmarks-and-active-quants-6b347a7b37628ae395c07475)**
 
 ## Install and start
 
