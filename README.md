@@ -2,7 +2,7 @@
 
 Run **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **Inkling 2 Mini**, and **Qwen3.8 27B** locally on your NVIDIA RTX GPU. The guided installer selects a self-contained Windows or Linux build (CUDA 13.3 and compiler runtimes bundled), verifies the model files, and creates shortcuts for an OpenAI-compatible server with embedded WebUI, DFlash2 speculative decoding, KV-prefix-sharing fan-out, and on-demand vision.
 
-[Download v0.3.3](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.3) · [User guide](docs/README.md) · [Fan-out guide](#fan-out-and-multi-user-serving) · [Legacy quants](docs/LEGACY-QUANTS.md) · [FAQ](docs/FAQ.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.3.3 Release notes](docs/V033-RELEASE.md)
+[Download v0.3.3](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.3) · [User guide](docs/README.md) · [Fan-out guide](#fan-out-and-multi-user-serving) · [Legacy quants](docs/LEGACY-QUANTS.md) · [FAQ](docs/FAQ.md) · [N/150 Competitor Benchmarks](docs/BENCHMARKS-N150.md) · [Benchmarks](docs/BENCHMARKS.md) · [v0.3.3 Release notes](docs/V033-RELEASE.md)
 
 **What's new in [v0.3.3](docs/V033-RELEASE.md):** **Glimmer V3 (`PAIR1-W18`) speedups** beating V2 across RTX 4090 and RTX 3060 (`sm_86` dual-HMMA + `nhw=66` fast decoder + `quad_wide` `unroll=2`, `0` spills across `sm_86`/`sm_89`/`sm_120a`), rebuilt **`V3-Mid-QSA-v2`** (`13.55 GiB` / `12.51 GiB` GPU body+head for clean 16 GB fit, WT2 PPL `8.3846`), **speed-preserving desktop display-headroom profiles** across Glimmer and Qwen4 (`>= 1,200 MiB` reserve target, full `-ub 512`, tiered `--moe-cache-mib` up to `2816 MiB` on `qwen4-high-16gb`), and strict launcher CLI parsing (`#54`).
 
@@ -17,8 +17,8 @@ These are the **newest current quants** supported in `v0.3.3`. Start with **Inkl
 | [Qwen4-35B-A3B V4-Low](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Low-v2.1) | `8.99 GiB` GPU all-GPU · `7.35 GiB` (`8gb`) / `11.08 GiB` (`reduced-12gb`) hybrid | `33.68 GB`* | Club 3090 `127/150` (`135` p@3) · WT2 `7.4469` | `qwen4-1m`, `qwen4-512k`, `qwen4-8gb`, `qwen4-reduced-12gb` |
 | [Qwen4-35B-A3B V4-Mid](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-Mid) | `12.39 GiB` GPU all-GPU · `11.47 GiB` (`12gb`) hybrid | `37.33 GB`* | Club 3090 `132/150` (`139` p@3) · WT2 `7.3120` | `qwen4-mid-1m`, `qwen4-mid-512k`, `qwen4-mid-12gb` |
 | [Qwen4-35B-A3B V4-High](https://huggingface.co/YourHighnessLA/L0xRE-Qwen4-35B-A3B-High) | `15.18 GiB` GPU all-GPU (`17.80 GiB` loaded @ 1M) · `13.66 GiB` (`16gb`) hybrid | `40.32 GB`* | WT2 `7.3435` (Top-1 `56.75%`) · 36/36 anti-loop | `qwen4-high-1m`, `qwen4-high-512k`, `qwen4-high-16gb` |
-| [Muse Glimmer 1.5 30B V3 Low](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA) | `8.99 GiB` GPU (12 GB+) | `14.26 GB` | WT2 KLD `0.0477` (`-14.4%` vs V2) · PPL `8.5490` | `glimmer-low` |
-| [Muse Glimmer 1.5 30B V3 Mid-v2](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA) | `12.51 GiB` GPU (16 GB+) | `18.06 GB` | WT2 PPL `8.3846` · 36/36 anti-loop · clean 16 GB fit | `glimmer-mid` |
+| [Muse Glimmer 1.5 30B V3 Low](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA) | `8.99 GiB` GPU (12 GB+) | `14.26 GB` | Club 3090 `133/150` low · **`134/150` xhigh (#1)** · WT2 KLD `0.0477` · PPL `8.5490` | `glimmer-low` |
+| [Muse Glimmer 1.5 30B V3 Mid-v2](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA) | `12.51 GiB` GPU (16 GB+) | `18.06 GB` | Club 3090 `131/150` low · `129/150` xhigh (`88/90` core 6) · WT2 PPL `8.3846` | `glimmer-mid` |
 | [Muse Glimmer 1.5 30B V3 High](https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-SweetSpot-QSA) | `16.08 GiB` GPU (24 GB+) | `21.88 GB` | WT2 KLD `0.0048` (`-23.1%` vs V2) · PPL `8.3077` | `glimmer-high` |
 | [Inkling 2 Mini V4.1 Low](https://huggingface.co/YourHighnessLA/L0xRE-v4.1-Inkling-Mini-2-Low-QSA) | `10.76 GiB` peak (12 GB+, smallest download) | `11.00 GB` | 1M context · 5/5 needle retrieval | `inkling-1m` (default), `inkling-512k` |
 | [Qwen3.8 27B Low QSA](https://huggingface.co/YourHighnessLA/L0xRE-Qwen3.8-27B-Low-QSA) | `11.45 GiB` peak (12 GB+, GPU vision) | `13.33 GB` | Dense 27B QSA | `qwen38-low` |
@@ -27,6 +27,19 @@ These are the **newest current quants** supported in `v0.3.3`. Start with **Inkl
 \* **Qwen4 V4 disk vs VRAM:** Qwen4 V4 downloads include a `21.76 GB` host-mapped `Q8_0` Engram split-2 shard that lives in system RAM, not GPU VRAM. All-GPU profiles (`*-1m`, `*-512k`) keep all MoE layers GPU-resident (`-ngl 99`), while hybrid profiles (`qwen4-8gb`, `qwen4-reduced-12gb`, `qwen4-mid-12gb`, `qwen4-high-16gb`) offload the smallest MoE layers to CPU RAM with the GPU device cache. Allow **5 GB extra disk space** for runtime setup. [How disk, VRAM and context differ](docs/FAQ.md#why-is-the-download-larger-than-my-vram)
 
 > **Looking for superseded uniform-K Qwen4 (`Low-v2.1` / `Mid`), Glimmer V1/V2, or historical `v0.1.x` checkpoints?** See **[Legacy quants](docs/LEGACY-QUANTS.md)**.
+
+## N/150 Head-to-Head Benchmarks (L0xRE vs. Unsloth vs. ISTA-DASLab)
+
+**2,850 verified agentic evaluations** (`19 arms × 150 scenarios`) on one **RTX 4090 (24 GB, `v0.3.3` `sm_89`, `-c 131072`, `q8_0` KV, shared `Q8_0` Engram, DFlash2)** comparing **L0xRE STQ `PAIR1-W18`** against **Unsloth Dynamic (`UD3.1` / `UD3.5`)** and **ISTA-DASLab `GSQ-RCO`**:
+
+![L0xRE N/150 Head-to-Head Benchmark Summary](docs/assets/n150-2026-12-29/n150-hero-summary.png)
+
+- **Glimmer Low (`~9.1–10.2 GB` GPU):** **`V3-Low` swept both efforts** — **`133/150` (`low`)** and **`134/150` (`xhigh`, #1 overall)**, **`236.0 tok/s`** sustained (`+31–42%` faster), `429.2` total tok/pass, fastest wall time (`725s` / `1,691s`).
+- **Glimmer Mid (`~13.1–13.4 GB` GPU):** `Unsloth UD-Q3_K_XL` led `low` (`136` vs `131`), while **`V3-Mid-v2`** led `low` Non-CLI (`103` vs `102`), fewest tokens (`57.0K` vs `63.3K`), and tied on `xhigh` (`129/150`, `88/90` Core 6 vs `87`, `91s` faster, `228 MiB` less VRAM).
+- **Qwen4 Low (`~9.65–10.68 GB` GPU):** **`V4-Low` won cleanly** — **`128/150`** (`+2` vs `UD-IQ1_M`, tied `14.31 GB` `UD-IQ2_M`), **#1 Non-CLI (`99/110`)**, **`-28%` fewer tokens** (`170.6K` vs `236.8K`), fastest wall time (`1,150s`), smallest VRAM (`12,246 MiB`).
+- **Runtime fidelity:** **`V4-Mid`** ranked #1 in Qwen4 DFlash2 acceptance (**`53.70%`**), **`V3-Mid-v2`** ranked #1 in Glimmer `xhigh` (**`44.70%`**), **`0`** graph reallocs across all 19 valid runs.
+
+**[Read the full N/150 benchmark report, all 5 charts, per-pack heatmap & checksums →](docs/BENCHMARKS-N150.md)**
 
 ## Install and start
 

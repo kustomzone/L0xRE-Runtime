@@ -1,5 +1,9 @@
 # L0xRE benchmarks
 
+> **New (2026-12-29): [N/150 Head-to-Head Competitor Benchmarks — L0xRE STQ `PAIR1-W18` vs. Unsloth Dynamic vs. ISTA-DASLab `GSQ-RCO`](BENCHMARKS-N150.md)**
+>
+> 19 verified runs (`2,850` agentic evals) on one RTX 4090 (`v0.3.3` `sm_89`, `-c 131072` `q8_0` KV, shared `Q8_0` Engram, DFlash2): **`Glimmer V3-Low`** `#1` `xhigh` (`134/150`, `236.0 tok/s` `low`, `1,691s` `xhigh`), **`Qwen4 V4-Low`** `#1` Low tier (`128/150`, `#1` Non-CLI `99/110`, `-28%` tokens vs `UD-IQ1_M`), and `#1` DFlash2 acceptance on **`V4-Mid` (`53.70%`)** and **`V3-Mid-v2` (`44.70%` `xhigh`)** with `0` graph reallocs.
+
 ## v0.2.2
 
 Tokens per second, essay / code, short prompts, one user. Published v0.2.1 package against v0.2.2 on Linux, sampled at temperature 0.6.
