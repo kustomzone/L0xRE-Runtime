@@ -29,7 +29,7 @@ Download the Linux/WSL archive and extract it. Target and draft models are separ
 
 `--verify-models` checks the exact qualified model hashes; it adds startup file-reading time. Runtime components are hash-checked on every fast launch. Set `CUDA_VISIBLE_DEVICES` before launch to select the GPU. `--mmproj /path/to/mmproj.gguf` enables the inherited CPU-vision path. `--dry-run` prints the resolved configuration without loading CUDA. Other server arguments pass through; overrides leave the exact certification scope.
 
-The common launcher keeps existing `12gb` and legacy profiles available. The new fast profile is explicit. Default bind is localhost; choose a different address explicitly if needed. On Z840, the already-certified service remains unchanged while this portable package is published.
+The common launcher keeps existing `12gb` and legacy profiles available. The new fast profile is explicit. Default bind is localhost; choose a different address explicitly if needed. On the reference Linux host, the already-certified service remains unchanged while this portable package is published.
 
 ## Three-architecture parity
 
@@ -41,4 +41,4 @@ Pass@3 equals the paired baseline. Pass@1 is four lower; one unseeded draw per a
 
 The new head changes floating-point reduction; no global bitwise-logit equivalence is claimed. Minimum measured GPU headroom was37MiB, so display use, driver allocations and additional slots can exceed the tested capacity. Scope isLinux/WSL RTX3060 sm86, one slot and the stated models/configuration. Windows is unchanged at its prior release.
 
-For rollback, extract the preceding immutable release into a separate directory and use its original model/profile settings. Z840's preserved service rollback is documented in `evidence/fast/CERTIFICATION.md`.
+For rollback, extract the preceding immutable release into a separate directory and use its original model/profile settings. The reference host's preserved service rollback is documented in `evidence/fast/CERTIFICATION.md`.

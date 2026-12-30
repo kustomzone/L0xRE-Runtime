@@ -21,7 +21,7 @@ BF16 reference (`wikitext2_32x2048.i32`): `PPL = 7.4095`, `Top-1 = 56.76%`. Both
 
 - **PAIR1-W18/W16 + ragged MoE kernels:** In-kernel `0x3600` zero-clamp INT8 TC prefill (`L0XRE_ESCHA_PAIR1_MOE_I8=1`, `cublasGemmEx` `INT8` `L0XRE_ESCHA_PAIR1_CUBLAS=2` enabled in V4 launcher profiles; C++ defaults remain off), unrolled `ti += 4` `dense_multi_m8` / `dense_mma` (`BM_G <= 2`) with single `uint32_t a[4]`, fused `moe_grouped_m8` (`n_tokens = 3..32`) with split-K=2 `gate_up`, and 1-warp-per-stream coalesced loads in `l0xre_hc_gate_mix`.
 - **Extended fusion to 16 tokens:** `l0xre-hc`, `l0xre-float-few`, `l0xre-gdn`, `qkv-z`, and 32-row pipelined `Q8_0`/`Q6_K` `mmvq` (`k256` & `wide_m4`) for single- and multi-batch DFlash2 verify.
-- **Measured on `z840` RTX 4090 (`sm_89`, `CUBLAS=2 MOE_I8=1`, `e7808d1` vs `8fd6319`):**
+- **Measured on RTX 4090 (`sm_89`, `CUBLAS=2 MOE_I8=1`, `e7808d1` vs `8fd6319`):**
   - Interleaved warm `llama-bench` (`-r 5`):
     - **`V4-Mid`:** `pp4 546.7 → 563.6 (+3.1%)`, `pp8 872.8 → 920.1 (+5.4%)`, `pp16 1,100.9 → 1,223.7 (+11.2%)`, `pp32 1,833.0 → 1,859.4 (+1.4%)`, `pp512 9,343.5 → 9,434.2 (+1.0%)`, `pp2048 10,080.7 → 10,172.7 (+0.9%)`, `tg128 165.7 t/s`.
     - **`V4-Low`:** `pp4 558.6 → 595.4 (+6.6%)`, `pp8 887.1 → 964.2 (+8.7%)`, `pp16 1,154.1 → 1,292.0 (+12.0%)`, `pp32 1,908.8`, `pp512 9,271.7`, `pp2048 10,059.0`, `tg128 172.6 t/s`.
@@ -40,7 +40,7 @@ BF16 reference (`wikitext2_32x2048.i32`): `PPL = 7.4095`, `Top-1 = 56.76%`. Both
 ### Verification scope
 
 - **All 6 archives (`linux-{sm86,sm89,sm120}.tar.zst`, `windows-{sm86,sm89,sm120}.zip`):** Built cleanly from `ba3a7862ee92ecbacbd0d6c1eb5b004c0e390d3d` + `l0xre-kv 9c7591c31bf0cb9683385aab52b65bc8e0f3a0da` with CUDA 13.3 and embedded WebUI; **`204` cubins verified in every archive** (`sm_86`, `sm_89`, `sm_120a`); standalone `llama-server --version` (Linux `sm86`/`sm89`/`sm120`) and `llama-server.exe --version` (Windows `sm120`) verified; `SHA256SUMS` verified `OK`.
-- **Runtime qualification (`z840` RTX 4090 `sm_89`, `e7808d1`/`ba3a786`):** Parallel 3-arch PTXAS on `escha-pair1.cu` (`43/43` kernels × 3 arches, `0` spills/stack), all 9 unit tests PASS, `leak.py --share` multi-user isolation PASS (`max diff 0`, `96/96` top-1, `0/39936` draft score diffs), ragged MoE cache guard refusal PASS, backward-compat smokes PASS (`Old-Mid` MCG v1, `V4-Low`/`V4-Mid` `HC=0`), `ub1_off` logprob parity 0 top-1 flips (`p4`, `p12`, `p16b`, `p23`), full `32×2048` WT2 PPL PASS (`|ΔPPL| <= 0.00302`).
+- **Runtime qualification (RTX 4090 `sm_89`, `e7808d1`/`ba3a786`):** Parallel 3-arch PTXAS on `escha-pair1.cu` (`43/43` kernels × 3 arches, `0` spills/stack), all 9 unit tests PASS, `leak.py --share` multi-user isolation PASS (`max diff 0`, `96/96` top-1, `0/39936` draft score diffs), ragged MoE cache guard refusal PASS, backward-compat smokes PASS (`Old-Mid` MCG v1, `V4-Low`/`V4-Mid` `HC=0`), `ub1_off` logprob parity 0 top-1 flips (`p4`, `p12`, `p16b`, `p23`), full `32×2048` WT2 PPL PASS (`|ΔPPL| <= 0.00302`).
 
 ### Choose your download
 

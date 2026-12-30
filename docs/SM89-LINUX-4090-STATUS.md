@@ -1,6 +1,6 @@
 # R6 Linux RTX4090 optimization and qualification
 
-The newest published Linux SM89 payload was installed on Z840, then updated from the current complete R6 native source inputs. The selected candidate preserves81920 context, KVarN4/4, one slot, DFlash2 Q4 N7, medium reasoning, eight CPU threads and NUMA0 at the host's persistent300W power limit. It enables the optional INT8 down-weight cache.
+The newest published Linux SM89 payload was installed on the reference Linux host, then updated from the current complete R6 native source inputs. The selected candidate preserves81920 context, KVarN4/4, one slot, DFlash2 Q4 N7, medium reasoning, eight CPU threads and NUMA0 at the host's persistent300W power limit. It enables the optional INT8 down-weight cache.
 
 The named `r6-sm89-4090` profile is now **certified locally on RTX4090 Linux at300W**. After Sean removed the newly installed suspect RAM andRTX3060 and rebooted, the unchanged candidate passed fresh correctness, CPUvision, a complete32-minute mixed-depth soak, and the final archive consumer probe. The certified installation is separate from the frozen candidate. The earlier failed run is retained below. Universal catalog finalization and the first full stable publication remain pending.
 
@@ -29,7 +29,7 @@ The warm cache comparison used three warmups and five measurements per prompt. T
 - Linux native build completed591 targets, plus packed/GDN/QK16 companions. CUDA libraries and unchanged fallback components are retained from the published Linux SM89 package.
 - The4090 profile requires the named24GB RTX4090 and is separately sealed. Generic SM89 keeps the down-weight cache off and remains unqualified.
 
-The earlier Z840 memory diagnostic reported corrected DRAM read errors. A clean workload observation window does not resolve the platform's broader memory issue. Qualification observes raw machine-check events and stops on a new event.
+The earlier host memory diagnostic reported corrected DRAM read errors. A clean workload observation window does not resolve the platform's broader memory issue. Qualification observes raw machine-check events and stops on a new event.
 
 Machine-readable screen results and the frozen candidate are in `receipts/r6-linux-sm89-4090/`. The public first full release remains unfinished until the required gates and final artifacts pass.
 
@@ -61,7 +61,7 @@ A libc general-protection-fault record followed during the abort/cleanup interva
 
 ## Qualification after the hardware change
 
-Z840 rebooted at2026-10-10 14:07UTC. The new inventory reports48GB installed RAM and only the expectedRTX4090. Both EDAC controllers started atCE0/UE0, with HardwareCorrupted0KiB. The boot helper was updated for the remaining4090 and its300W limit verified; the removed3060 backend and proxy socket were disabled. This workload qualification does not identify the physical cause of the earlier memory events or certify system-wide RAM health.
+The test host rebooted at2026-10-10 14:07UTC. The new inventory reports48GB installed RAM and only the expectedRTX4090. Both EDAC controllers started atCE0/UE0, with HardwareCorrupted0KiB. The boot helper was updated for the remaining4090 and its300W limit verified; the removed3060 backend and proxy socket were disabled. This workload qualification does not identify the physical cause of the earlier memory events or certify system-wide RAM health.
 
 The unchanged native files and sealed profile passed fresh serial/spec/restart greedy checks, per-mode seeded repeat checks, and the CPU OCR/color/shape fixture. Results match the pre-removal correctness oracle. Sampled serial/spec sequences remain different. The earlier paired150 quality review and balanced performance comparison apply to the same frozen runtime and are explicitly retained as measurements before the hardware change.
 
@@ -69,7 +69,7 @@ The new soak completed1925.20seconds,15full cycles,375requests and366matching re
 
 The archive `L0xRE-BeeLLama-Low-R6-sm89-linux-rtx4090-certified.tar.zst` is986319840bytes, SHA256 `5bb052aa07c6158d2ab71a80d77aa1c0f547f76ef2c71a5f161d49ddb83633c2`. Fresh extraction verified160inventory files and55native files. Target, draft and CPUvision model hashes were checked again. Only the named4090 profile is qualified; genericSM89 remains unqualified.
 
-A separate persistent installation at `/home/sean/work/l0xre-r6-4090-20261010/package-certified` matches that extraction. Its actual launcher ran without the qualification bypass flag, matched the greedy oracle, completed a cold10K request and77825input+4091output tokens(total81916) without truncation, retainedCPU0-7 affinity and the expected libraries, passedCPU OCR, and exited0. The private raw-event watcher was then archived and removed; no GPU compute process remains.
+A separate persistent installation matches that extraction. Its actual launcher ran without the qualification bypass flag, matched the greedy oracle, completed a cold10K request and77825input+4091output tokens(total81916) without truncation, retainedCPU0-7 affinity and the expected libraries, passedCPU OCR, and exited0. The private raw-event watcher was then archived and removed; no GPU compute process remains.
 
 The shutdown logs retain the existing CUDA_Host compute-buffer accounting warning(3.2041MiB versus0.8448MiB); it appears in both the pre-removal and fresh logs. Clean exit and zero CUDA-error observations do not imply zero warning lines.
 
@@ -89,7 +89,7 @@ The latest requested baseline is an official unmodified BeeLlama v0.4.7 package 
 
 ## Full-power re-qualification on the repaired host — 2026-10-11
 
-The Strata service on the RTX4090 was stopped and disabled (`strata-qwen-flash-next-4090`, `strata-cpu-performance`), freeing the card. Z840 rebooted 2026-10-11 17:27 PDT (boot `cba21c13-68c8-4b48-914f-25be95667c51`) with **78 GB RAM** and both the RTX4090 and the RTX3060 present; the RTX3060 L0xRE service remained running and idle throughout. The RTX4090 stayed at its **450 W** persistent limit, which is also this card's **maximum supported power limit** (`Max Power Limit 450 W`), so full power is the hardware ceiling.
+The Strata service on the RTX4090 was stopped and disabled (`strata-qwen-flash-next-4090`, `strata-cpu-performance`), freeing the card. The test host rebooted 2026-10-11 17:27 PDT (boot `cba21c13-68c8-4b48-914f-25be95667c51`) with **78 GB RAM** and both the RTX4090 and the RTX3060 present; the RTX3060 L0xRE service remained running and idle throughout. The RTX4090 stayed at its **450 W** persistent limit, which is also this card's **maximum supported power limit** (`Max Power Limit 450 W`), so full power is the hardware ceiling.
 
 Per the operator's instruction, no RAM/memory gate was applied to this run: exported EDAC counters on this boot read mc1 CE=39 / mc3 CE=13 corrected events with UE=0, and the raw machine-check watcher used on October 10 was removed from the controller. Corrected-ECC activity is therefore **disclosed, not gated**, and this run does not certify system-wide RAM health. GPU-side guards (CUDA error scan, 82 C guard, clean-exit check, affinity check, frozen-sampler attestation) remained active.
 

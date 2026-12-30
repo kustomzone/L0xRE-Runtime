@@ -17,4 +17,4 @@
 
 3. **RTX 3060 12 GB Check & Speed-Floor Waiver**
    - **RTX 3060 12 GB (`sm86` Linux release kit, 262,144 sparse context + Q8_0 vision):** Booted cleanly at **11,175 MiB / 12,288 MiB** VRAM. `bench.sh` measured **55.73 tok/s** narrative decode (wall 54.94 tok/s, CV 0.1%), **100.17 tok/s** code decode (wall 96.52 tok/s, CV 0.0%), **839.41 tok/s** prefill at 10K (`76.64 tok/s` decode), and **687.86 tok/s** prefill at 90K (`78.46 tok/s` decode).
-   - **Speed-floor waiver:** Cold prefill at 90K is −13% on the z840 host (`2,199` vs `2,535` t/s); 10K prefill and decode are unchanged, and the `n - 4` checkpoint fix saves ~1,020 tokens per agent step. Explicitly waived for v0.1.6.5.
+   - **Speed-floor waiver:** Cold prefill at 90K is −13% on the Linux test host (`2,199` vs `2,535` t/s); 10K prefill and decode are unchanged, and the `n - 4` checkpoint fix saves ~1,020 tokens per agent step. Explicitly waived for v0.1.6.5.

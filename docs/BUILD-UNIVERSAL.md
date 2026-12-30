@@ -6,7 +6,7 @@ Linux SM86 retains its qualified original server/CUDA backend and loads the exac
 
 Windows rebuilds only ggml-cuda.cu, escha-moe.cu and fattn-kvarn-dispatch.cu from the retained CUDA13.3/MSVC universal object cache. The qualifying attention branch runs before the original dispatch; fallback follows the original implementation. INT8 scratch/cuBLAS initialization is an explicit export called by the backend during initialization, before graph capture, never from DllMain. The separate bridge DLL carries SM86 device code; other architecture routes use their original bridges. Existing executable provenance remains be30274; changed backend/bridge source identity is pinned separately in the r4 manifest. Build/PE/launcher/architecture checks do not imply Windows GPU performance.
 
-r4 updates only SM86 optimization/config defaults. SM89/SM120 keep r3 payloads/settings. No GGUF changes. Roll back by extracting the earlier immutable release into a separate directory and using the same model files. Z840 production uses the qualified staged paths and retains its prior launcher for rollback.
+r4 updates only SM86 optimization/config defaults. SM89/SM120 keep r3 payloads/settings. No GGUF changes. Roll back by extracting the earlier immutable release into a separate directory and using the same model files. The reference Linux host uses the qualified staged paths and retains its prior launcher for rollback.
 
 # Universal B84 source and build provenance
 
@@ -20,7 +20,7 @@ The [committed SM86 / Windows source](https://github.com/seanyourhighness/L0xRE-
 
 SM86 preserves the measured champion: BeeLLama baseline `ab1698c739b3bc13b9e06fb8febdc774ff106d23` plus the opt-in model-head patch, B74 bridge and vector cubin. The server itself remains the measured baseline executable; the head change resides in its CUDA backend. The portable launcher incorporates the current 80K/KVarN3/3/Q4-draft-cache defaults. Every component hash is in the Linux manifest and SM86 receipt.
 
-Original SM86 compiler: CUDA 12.8.93 / GCC 13.3.0; Release, shared libraries, `CMAKE_CUDA_ARCHITECTURES=86`, `GGML_CUDA_FA=ON`, `GGML_CUDA_KVARN=ON`, `GGML_BACKEND_DL=OFF`, `GGML_NATIVE=ON`, prebuilt UI enabled. The original host was Z840. Native CPU compilation is a portability constraint; the release target requires AVX2-capable x86-64 hosts.
+Original SM86 compiler: CUDA 12.8.93 / GCC 13.3.0; Release, shared libraries, `CMAKE_CUDA_ARCHITECTURES=86`, `GGML_CUDA_FA=ON`, `GGML_CUDA_KVARN=ON`, `GGML_BACKEND_DL=OFF`, `GGML_NATIVE=ON`, prebuilt UI enabled. Built on an AVX2-capable x86-64 Linux workstation. Native CPU compilation is a portability constraint; the release target requires AVX2-capable x86-64 hosts.
 
 To build the committed source with an explicit compiler and portable CPU setting:
 

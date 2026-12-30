@@ -13,9 +13,9 @@ Existing v0.1.8 and v0.1.8.1 model files work with this runtime. Stop the old se
 
 ## Measured speeds
 
-### Z840 Linux single-slot 1M (R4 → R6)
+### Linux single-slot 1M (R4 → R6)
 
-Median decode rates (tokens/s) across six measurements per workload, version and GPU on pinned four-thread Z840 trials (1M context, Qwen4 DFlash2 depth 3, seed 54). Prefill is the mean of two 10,008-token prompts per arm. All 72 benchmark token arrays and 10 sampler smoke arrays matched exactly.
+Median decode rates (tokens/s) across six measurements per workload, version and GPU on pinned four-thread Linux host trials (1M context, Qwen4 DFlash2 depth 3, seed 54). Prefill is the mean of two 10,008-token prompts per arm. All 72 benchmark token arrays and 10 sampler smoke arrays matched exactly.
 
 | GPU | Workload | R4 | R6 (v0.1.8.2) | Gain |
 | --- | --- | ---: | ---: | ---: |

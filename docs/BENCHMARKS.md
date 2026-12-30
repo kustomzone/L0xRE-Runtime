@@ -65,7 +65,7 @@ Measured with the published v0.2.0 package against v0.2.1, each through its own 
 
 ## v0.1.8.2
 
-R6 single-slot runtime optimizations, CUDA 13.3 `top-k` prefill fix, and embedded WebUI. Z840 Linux 1M median decode rates (six measurements per workload, version and GPU) and 10,008-token prefill means (tokens/s):
+R6 single-slot runtime optimizations, CUDA 13.3 `top-k` prefill fix, and embedded WebUI. Linux 1M median decode rates (six measurements per workload, version and GPU) and 10,008-token prefill means (tokens/s):
 
 | GPU & OS | Model & Profile | Story decode (R4 → R6) | Code decode (R4 → R6) | 10K prefill (R4 → R6) |
 | --- | --- | ---: | ---: | ---: |
