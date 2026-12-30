@@ -1,11 +1,11 @@
 # Guided L0xRE install
 
-The [public catalog](catalog.json) pins **L0xRE v0.3.3**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace (including **Qwen4-35B-A3B V4-Low/V4-Mid/V4-High** with `Q8_0` Engram and ragged MoE hybrid offload, **Muse Glimmer 1.5 30B V3 Low / Mid-v2 / High**, **Inkling 2 Mini V4.1**, and **Qwen3.8 27B Low/Mid**).
+The [public catalog](catalog.json) pins **L0xRE v0.3.4**: six platform/architecture runtime archives (Linux `sm86`/`sm89`/`sm120` and native Windows `sm86`/`sm89`/`sm120`) plus SHA-256 pinned model assets on HuggingFace (including **Qwen4-35B-A3B V4-Low/V4-Mid/V4-High** with `Q8_0` Engram and ragged MoE hybrid offload, **Muse Glimmer 1.5 30B V3 Low / Mid-v2 / High**, **Inkling 2 Mini V4.1**, and **Qwen3.8 27B Low/Mid**).
 
 Four model families are supported out of the box across **17 launcher profiles**:
 
 - **Qwen4-35B-A3B V4** (`qwen4-1m`/`512k`, `qwen4-8gb`, `qwen4-reduced-12gb`, aliases `qwen4`/`qwen`; `qwen4-mid-1m`/`512k`, `qwen4-mid-12gb`, alias `qwen4-mid`; `qwen4-high-1m`/`512k`, `qwen4-high-16gb`, alias `qwen4-high`): 1D ragged `PAIR1-W18`/`W16` + host-mapped `Q8_0` Engram (`21.76 GB`) + BF16 vision, linear DFlash2 (`n_max=3`). Supports both all-GPU (`-ngl 99`) and ragged hybrid CPU-expert offload (`8 GB` `qwen4-8gb`, `12 GB` `qwen4-reduced-12gb` & `qwen4-mid-12gb`, `16 GB` `qwen4-high-16gb`).
-- **Muse Glimmer 1.5 30B V3** (`glimmer-low`, `glimmer-mid`, `glimmer-high`): `PAIR1-W18`/`W16` `1/8`-bpw STQ ESCHA (`escha_version=2`) + DFlash2 v2 + INT4 vision. `glimmer-low` fits 12 GB (`8.99 GiB` GPU), `glimmer-mid` (`V3-Mid-v2`) fits 16 GB+ (`12.51 GiB` GPU), and `glimmer-high` fits 24 GB+ (`16.08 GiB` GPU).
+- **Muse Glimmer 1.5 30B V3** (`glimmer-low`, `glimmer-mid`, `glimmer-high`): `PAIR1-W18`/`W16` `1/8`-bpw STQ ESCHA (`escha_version=2`) + DFlash2 (`Q2K-FFN-v2` on `glimmer-low`, `INT4-Q4_K-v2` on `glimmer-mid`/`glimmer-high`) + INT4 vision. `glimmer-low` fits 12 GB (`8.99 GiB` GPU, `13.74 GB` download), `glimmer-mid` (`V3-Mid-v2`) fits 16 GB+ (`12.51 GiB` GPU), and `glimmer-high` fits 24 GB+ (`16.08 GiB` GPU).
 - **Inkling 2 Mini V4.1** (`inkling-1m` default, alias `inkling`; `inkling-512k`): smallest download (`11.00 GB` w/ vision, `10.76 GiB` peak on 12 GB), tree DFlash2 (`n_max=7`), `Q8_0` on-demand vision.
 - **Qwen3.8 27B QSA** (`qwen38-low`, `qwen38-mid`): dense 27B with GPU `Q8_0` vision (`11.45 GiB` peak on 12 GB, `15.67 GiB` peak on 16 GB).
 - **Legacy uniform-K Qwen4 and Glimmer V1/V2 checkpoints** remain preserved in their HuggingFace repositories for older installs. See [Legacy quants](../docs/LEGACY-QUANTS.md).
@@ -92,6 +92,6 @@ If an old updater fails, download the current installer from the [quickstart](..
 
 ## Verify a manual download
 
-Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.3). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.3-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.3-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
+Download the matching archive and `SHA256SUMS` from the [same release](https://github.com/seanyourhighness/L0xRE-Runtime/releases/tag/l0xre-v0.3.4). For example, for RTX 30 series on Linux, run `sha256sum L0xRE-v0.3.4-linux-sm86.tar.zst`. On Windows use `Get-FileHash .\L0xRE-v0.3.4-windows-sm86.zip -Algorithm SHA256`. Compare the full digest with the line for that exact filename. The guided installer does this automatically.
 
 [Client setup](../docs/API.md) · [Legacy quants](../docs/LEGACY-QUANTS.md) · [FAQ](../docs/FAQ.md) · [Report a problem](../docs/FEEDBACK.md)

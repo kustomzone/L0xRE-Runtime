@@ -1,6 +1,6 @@
 # L0xRE-27b-Low model files (historical `v0.1.x`)
 
-> **Historical checkpoint:** This page documents the early `v0.1.x` `L0xRE-27b-Low` release. For current `v0.3.3` models see the [main model table](../README.md#choose-a-model); for preserved legacy quants see [LEGACY-QUANTS.md](LEGACY-QUANTS.md).
+> **Historical checkpoint:** This page documents the early `v0.1.x` `L0xRE-27b-Low` release. For current `v0.3.4` models see the [main model table](../README.md#choose-a-model); for preserved legacy quants see [LEGACY-QUANTS.md](LEGACY-QUANTS.md).
 
 [Download the model](https://huggingface.co/YourHighnessLA/L0xRE-27b-Low). The recommended setup uses these two files:
 

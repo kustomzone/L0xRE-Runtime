@@ -212,7 +212,7 @@ class SelectionTests(unittest.TestCase):
                 (["--profile", "qwen4-mid-1m"], 37329101344),
                 (["--profile", "qwen4-high-1m"], 40324833824),
                 (["--profile", "qwen4-high-16gb"], 40324833824),
-                (["--profile", "glimmer-low"], 14264068416),
+                (["--profile", "glimmer-low"], 13741439296),
                 (["--profile", "glimmer-mid"], 18058184768),
                 (["--profile", "glimmer-high"], 21878253952),
                 (["--runtime-only"], 0),
@@ -425,7 +425,7 @@ class IntegrationTests(unittest.TestCase):
 
 class PublishedV011CatalogTests(unittest.TestCase):
     def test_live_routes_cover_supported_presets_without_certifying_other_cards(self):
-        # v0.3.3 archives are build- and checksum-verified across all 6 routes (linux sm86/sm89 runtime-qualified on RTX 3060 / RTX 4090); certified_gpu_names stays empty to match prior convention.
+        # v0.3.4 archives are build- and checksum-verified across all 6 routes (linux sm86/sm89 & windows sm120 live-tested); certified_gpu_names stays empty to match prior convention.
         cards = [('sm86', 'NVIDIA GeForce RTX 3060', False),
                  ('sm86', 'NVIDIA GeForce RTX 3090', False),
                  ('sm89', 'NVIDIA GeForce RTX 4090', False),

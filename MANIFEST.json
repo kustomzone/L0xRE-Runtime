@@ -1,51 +1,51 @@
 {
   "schema_version": 2,
-  "release": "l0xre-v0.3.3",
-  "source_commit": "ee41a87546fff6aec8af9551ecad147aca100f5c",
+  "release": "l0xre-v0.3.4",
+  "source_commit": "b5cbec4223e2cfd9ea83a626288509a3336a421a",
   "l0xre_kv_commit": "9c7591c31bf0cb9683385aab52b65bc8e0f3a0da",
-  "timestamp_utc": "2026-12-29T19:15:10Z",
+  "timestamp_utc": "2026-12-30T23:26:52Z",
   "assets": [
     {
       "platform": "linux",
       "arch": "sm86",
-      "filename": "L0xRE-v0.3.3-linux-sm86.tar.zst",
-      "bytes": 436051852,
-      "sha256": "e068b97f0d58eacce439ac4103bad1136a686330e7cb49ebb9bca60d79256d18"
+      "filename": "L0xRE-v0.3.4-linux-sm86.tar.zst",
+      "bytes": 431539537,
+      "sha256": "1da287bffc24f807b219669f38bb6c8ab5f7a6212487a6ac5943da55fc87bef6"
     },
     {
       "platform": "linux",
       "arch": "sm89",
-      "filename": "L0xRE-v0.3.3-linux-sm89.tar.zst",
-      "bytes": 436322562,
-      "sha256": "f92e76896adb5a27bdce20ad348f8cff8787cec608197f47477f822f5fe5e19f"
+      "filename": "L0xRE-v0.3.4-linux-sm89.tar.zst",
+      "bytes": 431604498,
+      "sha256": "a33f9d2e341355f91c2a614e633ad6610f9b2aa82a925496fbe4edc56bb1d842"
     },
     {
       "platform": "linux",
       "arch": "sm120",
-      "filename": "L0xRE-v0.3.3-linux-sm120.tar.zst",
-      "bytes": 474665527,
-      "sha256": "2c632f8ec4e4bf314f7076875fb3c5d9e626f0ba676dde82ebf91c6922389759"
+      "filename": "L0xRE-v0.3.4-linux-sm120.tar.zst",
+      "bytes": 435676489,
+      "sha256": "1a38e93230c90f885e173698c8bff7956883284194639209794be1354de6a433"
     },
     {
       "platform": "windows",
       "arch": "sm86",
-      "filename": "L0xRE-v0.3.3-windows-sm86.zip",
-      "bytes": 432944715,
-      "sha256": "acf744dd8bdc4b6b7a5ff71e49afb8a1108c534c2ee074ce25ee1edfd2432573"
+      "filename": "L0xRE-v0.3.4-windows-sm86.zip",
+      "bytes": 433030206,
+      "sha256": "34371d1927b26c50ab3cdeda29ce8f885bd8fa0e83d42dfd435d5990dea967ff"
     },
     {
       "platform": "windows",
       "arch": "sm89",
-      "filename": "L0xRE-v0.3.3-windows-sm89.zip",
-      "bytes": 434134733,
-      "sha256": "18d98bfbaf1aa5dae2971c1d750eccbacc2bd197906da3aaa664b3772f7f9382"
+      "filename": "L0xRE-v0.3.4-windows-sm89.zip",
+      "bytes": 434219962,
+      "sha256": "30e9ba7026c8214e231888118912412227e7fdd747f3c5e0e5a18ff437a82fb5"
     },
     {
       "platform": "windows",
       "arch": "sm120",
-      "filename": "L0xRE-v0.3.3-windows-sm120.zip",
-      "bytes": 471496599,
-      "sha256": "baeb944568204be3256744640690f21fb8570039946dd8eb219d0e8b551b7725"
+      "filename": "L0xRE-v0.3.4-windows-sm120.zip",
+      "bytes": 437197817,
+      "sha256": "36aa8b6f95c9ec8508a289b541e7ba73d8a4d93951103da61fbe619deda1b1d4"
     }
   ],
   "hf_models": {
@@ -205,13 +205,13 @@
           "repo_id": "YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA",
           "commit": "24a1baedcf7571e49188acf4bac21f48a09d23d6"
         },
-        "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf": {
-          "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
-          "bytes": 1780146592,
-          "sha256": "4f8e531e1037670bb88fcc464952dee3a0bc24928cb517f840ce3025aa4f0853",
-          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/24a1baedcf7571e49188acf4bac21f48a09d23d6/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf",
+        "dflash-Muse-Glimmer-1.5-30B-Q2K-FFN-v2.gguf": {
+          "filename": "dflash-Muse-Glimmer-1.5-30B-Q2K-FFN-v2.gguf",
+          "bytes": 1257517472,
+          "sha256": "55c02700cd621abe5955283f90a4aabebe49038967910ec722518dc0e34a5380",
+          "url": "https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/c3a3d58b35a69c7ecafa754ef45fd5655021e5f0/dflash-Muse-Glimmer-1.5-30B-Q2K-FFN-v2.gguf",
           "repo_id": "YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA",
-          "commit": "24a1baedcf7571e49188acf4bac21f48a09d23d6"
+          "commit": "c3a3d58b35a69c7ecafa754ef45fd5655021e5f0"
         },
         "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf": {
           "filename": "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",

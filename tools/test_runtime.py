@@ -4,6 +4,7 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -136,21 +137,22 @@ class TestReleaseSync(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = copy_release_fixture(Path(tmp))
             manifest = json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))
-            old_draft = manifest["hf_models"]["glimmer_low"]["files"].pop("dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf")
+            old_name = next(k for k in manifest["hf_models"]["glimmer_mid"]["files"] if "dflash" in k.lower())
+            old_draft = manifest["hf_models"]["glimmer_mid"]["files"].pop(old_name)
             new_commit = "c" * 40
             new_sha = "d" * 64
-            new_name = "dflash-Muse-Glimmer-1.5-30B-Q2K-FFN-v2.gguf"
-            manifest["release"] = "l0xre-v0.3.4"
-            manifest["hf_models"]["glimmer_low"]["files"][new_name] = {
+            new_name = "dflash-Muse-Glimmer-1.5-30B-TEST-v9.gguf"
+            manifest["release"] = "l0xre-v9.9.9"
+            manifest["hf_models"]["glimmer_mid"]["files"][new_name] = {
                 "filename": new_name,
                 "bytes": 999999,
                 "sha256": new_sha,
-                "url": f"https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA/resolve/{new_commit}/{new_name}",
-                "repo_id": "YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Low-QSA",
+                "url": f"https://huggingface.co/YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA/resolve/{new_commit}/{new_name}",
+                "repo_id": "YourHighnessLA/L0xRE-Muse-Glimmer-1.5-30B-Mid-16GB-QSA",
                 "commit": new_commit,
             }
             for asset in manifest["assets"]:
-                asset["filename"] = asset["filename"].replace("v0.3.3", "v0.3.4")
+                asset["filename"] = re.sub(r"v\d+\.\d+\.\d+", "v9.9.9", asset["filename"])
             raw_manifest = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
             (root / "MANIFEST.json").write_bytes(raw_manifest)
 
@@ -165,21 +167,20 @@ class TestReleaseSync(unittest.TestCase):
             validate(root)
 
             catalog = json.loads(first_catalog)
-            self.assertEqual(catalog["release"], "l0xre-v0.3.4")
+            self.assertEqual(catalog["release"], "l0xre-v9.9.9")
             self.assertEqual(
                 catalog["packages"]["linux"]["sm86"]["manifest_sha256"],
                 hashlib.sha256(raw_manifest).hexdigest(),
             )
             _, current_entries, legacy_entries = parse_model_sha256sums(first_sums)
             self.assertIn((new_sha, new_name), current_entries)
-            # Old draft stays current for glimmer_mid/glimmer_sweetspot; verify legacy pins kept intact.
+            # Old draft stays current via glimmer_sweetspot; verify legacy pins kept intact.
             self.assertIn((old_draft["sha256"], old_draft["filename"]), current_entries)
-            # Replace ALL glimmer drafts so the old draft must move into legacy.
-            for fam in ("glimmer_mid", "glimmer_sweetspot"):
-                manifest["hf_models"][fam]["files"].pop("dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K-v2.gguf")
-                manifest["hf_models"][fam]["files"][new_name] = copy.deepcopy(
-                    manifest["hf_models"]["glimmer_low"]["files"][new_name]
-                )
+            # Replace glimmer_sweetspot too so the old draft must move into legacy.
+            manifest["hf_models"]["glimmer_sweetspot"]["files"].pop(old_name)
+            manifest["hf_models"]["glimmer_sweetspot"]["files"][new_name] = copy.deepcopy(
+                manifest["hf_models"]["glimmer_mid"]["files"][new_name]
+            )
             (root / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
             sync_files(root)
             _, current_after, legacy_after = parse_model_sha256sums((root / "MODEL-SHA256SUMS").read_text(encoding="utf-8"))
